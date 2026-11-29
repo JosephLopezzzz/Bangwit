@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-bulacan-paombong-san-isidro-river-name-homonym-review-20261128",
+  "reviewedOn": "2026-11-28",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "provinceId": "0301400000",
+  "provinceName": "Bulacan",
+  "localityNamesAsReported": [
+    "San Isidro River (Paombong)",
+    "Paombong-San Isidro River System",
+    "San Isidro River (Perrelos, Carcar City, Cebu; excluded homonym)"
+  ],
+  "waterbodyNameAsReported": "San Isidro River (Paombong)",
+  "status": "official-plan-waterbody-lead;denr-indexed-context-only;carcar-cebu-homonym-excluded;no-bulacan-fish-roster;geometry-unresolved;research-only",
+  "question": "Do public source leads establish a Paombong, Bulacan San Isidro river system and site-specific fish evidence, and can a same-name EMB fish-survey report be safely assigned to it?",
+  "sourceIds": [
+    "bulacan-pdpfp-2024-2036-river-network",
+    "denr-r3-paombong-san-isidro-river-system-2024",
+    "emb-ncmi-carcar-san-isidro-river-eprmp-2022"
+  ],
+  "inputs": {
+    "sourceRegistrySha256": "fd6262d676f87bfbc82e5f4621718bc20997a6f14be1f29ff3416d15c25dc45e",
+    "centralLuzonCheckpoint": "data/research/philippines/central-luzon-discovery-checkpoint-20261024.json",
+    "priorBulacanPlanReview": "data/research/philippines/central-luzon-bulacan-waterbody-source-review-20261024.json"
+  },
+  "snapshotHashes": {
+    "sourceRegistry": "fd6262d676f87bfbc82e5f4621718bc20997a6f14be1f29ff3416d15c25dc45e"
+  },
+  "sourceAccess": {
+    "provincialPlan": "Opened the official Bulacan Provincial Development and Physical Framework Plan 2024-2036 PDF and reviewed Table 3.3.7; it names San Isidro River (Paombong) and reports dimensions as planning context. No GIS geometry was downloaded or extracted.",
+    "denrVideo": "Search-index metadata for the official DENR channel page gave the title and a broad ecological description. Direct video-page fetch failed; no video frames, audio, or full description were independently reviewed.",
+    "carcarEprmp": "Official EMB-indexed search text identifies the New Carcar project in Perrelos, Carcar City, Cebu and a fish table for a San Isidro River. Direct PDF fetch was denied; used only to establish the false-positive locality, not to review or reuse fish results."
+  },
+  "findings": {
+    "waterbodyNameContext": {
+      "sourceId": "bulacan-pdpfp-2024-2036-river-network",
+      "table": "PDPFP Table 3.3.7",
+      "nameAsPrinted": "San Isidro River (Paombong)",
+      "sourceReportedLengthKm": 30,
+      "sourceReportedVolumeCubicMeters": 3000000,
+      "sourceReportedAreaKm2": 0.6,
+      "decision": "Retain the exact name and dimensions as a dated planning-source lead only. They are not a verified route, legal boundary, current flow condition, or fish habitat polygon."
+    },
+    "alternateNameLead": {
+      "sourceId": "denr-r3-paombong-san-isidro-river-system-2024",
+      "titleAsIndexed": "Paombong-San Isidro River System",
+      "descriptionAsIndexed": "Located in Paombong and broadly described as having freshwater and estuarine organisms; the indexed description says the river was revitalized.",
+      "relationship": "Candidate correspondence to the PDPFP name because both name San Isidro and Paombong; the video page itself could not be opened and no river-route or station crosswalk was reviewed.",
+      "decision": "Record as an unresolved name variant only. Do not merge geometries, define a freshwater/brackish boundary, or interpret “teems with life” as a species record."
+    },
+    "localityAndGeometry": {
+      "municipality": "Paombong, Bulacan",
+      "riverReach": null,
+      "coordinates": null,
+      "geometryAdded": false,
+      "decision": "Neither reviewed lead supplies coordinates or a usable GIS centerline. No geometry or precise route can be generated from the source-reported 30 km length."
+    },
+    "speciesEvidence": {
+      "siteResolvedFishSurveyFound": false,
+      "fishTaxaAdmitted": 0,
+      "occurrenceRowsAdded": 0,
+      "decision": "The plan table and indexed DENR description provide no fish species roster or specimen-level evidence. The bounded search did not identify a fish survey attributable to this Paombong river; this is not evidence of fish absence."
+    },
+    "homonymExclusion": {
+      "sourceId": "emb-ncmi-carcar-san-isidro-river-eprmp-2022",
+      "projectLocalityAsReported": "Barangay Perrelos, Carcar City, Cebu",
+      "searchedRiverName": "San Isidro River",
+      "decision": "Exclude the NCM EPRMP fish table and every associated species, catch, method, coordinate, and habitat claim from Paombong, Bulacan. The identical river name is a geographic false positive."
+    },
+    "publicDataDecision": {
+      "speciesRowsAdded": 0,
+      "occurrenceRowsAdded": 0,
+      "catchLogRowsAdded": 0,
+      "imageRowsAdded": 0,
+      "geometryRowsAdded": 0,
+      "safetyOrCatchabilityClaimsAdded": 0,
+      "publicAppRowsAdded": 0
+    }
+  },
+  "method": {
+    "approach": "Reviewed the official provincial plan table, the indexed metadata for the official DENR Paombong-San Isidro video, and an official EMB EPRMP returned by exact-name search. The EPRMP project locality was checked before excluding it. Search was bounded to exact-name and Paombong-specific fish-survey queries on 2026-11-28.",
+    "limits": "The DENR video page was not directly retrieved, and no video content was watched. The EPRMP PDF was not retrieved; its indexed title and locality support only a geographic homonym exclusion. No exhaustive literature or field survey was conducted. A zero result in this bounded search is not a fish-absence claim."
+  },
+  "disposition": {
+    "researchOnly": true,
+    "waterbodyLeadRecorded": true,
+    "aliasResolved": false,
+    "fishTaxaResolved": 0,
+    "scientificSpeciesAssertionsAdmitted": 0,
+    "publicSpeciesOrOccurrenceRowsAdded": 0,
+    "geometryAdded": false,
+    "sourceContentReused": false,
+    "publicationApproval": false
+  },
+  "nextActions": [
+    "Search for a Paombong-specific fish survey with identifiable stations, dates, sampling methods, and verified taxa; distinguish river captures from aquaculture pond and Manila Bay fishery data.",
+    "Resolve whether the provincial-plan name and DENR indexed video title refer to the same channel/reach using an accessible official map, project report, or station coordinates.",
+    "Keep the Cebu San Isidro EPRMP permanently excluded from Bulacan species evidence."
+  ],
+  "sources": [
+    {
+      "sourceId": "bulacan-pdpfp-2024-2036-river-network",
+      "supports": "Official Bulacan PDPFP Table 3.3.7 names San Isidro River (Paombong) and reports planning dimensions; no georeferenced route is supplied."
+    },
+    {
+      "sourceId": "denr-r3-paombong-san-isidro-river-system-2024",
+      "supports": "Official DENR channel indexed title and description identify the Paombong-San Isidro River System; direct video page was unavailable and no species evidence was reviewed."
+    },
+    {
+      "sourceId": "emb-ncmi-carcar-san-isidro-river-eprmp-2022",
+      "supports": "Official EMB indexed EPRMP source hit for San Isidro River was identified as Carcar City, Cebu, and is excluded from Paombong."
+    }
+  ]
+}
