@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-bulacan-bubog-historical-fishery-context-review-20261129",
+  "reviewedOn": "2026-11-29",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "provinceId": "0301400000",
+  "provinceName": "Bulacan",
+  "localityNamesAsReported": [
+    "Bubog",
+    "barrio of San Isidro, Paombong, Bulacan (source-era political description)",
+    "Pinagtulayan Creek (mentioned as a route, not as a fish-capture station)",
+    "Paombong municipality"
+  ],
+  "waterbodyNameAsReported": "Bubog creek network and seasonal wet-rice-field waters",
+  "status": "historical-community-catch-context;two-source-reported-scientific-name-candidates;one-ambiguous-local-fish-name;municipal-profile-unavailable;no-current-fish-survey;research-only",
+  "question": "Does historical literature provide locality-resolved fish catch context for Bubog in Paombong, and can its source-reported names be safely treated as current, waterbody-specific species evidence?",
+  "sourceIds": [
+    "evangelista-bubog-1973-historical-fishery-context",
+    "calacademy-catalog-bubog-osphronemus-goramy-20261129",
+    "calacademy-catalog-bubog-tilapia-mossambica-20261129",
+    "fishbase-bubog-tilapia-mossambica-synonym-crosscheck-20261129",
+    "alapaap-paombong-ecological-profile-index-lead-20261129"
+  ],
+  "inputs": {
+    "sourceRegistrySha256": "b5cd9dcc5b8daa50c9758c1e70655fe3287c07b9184dcbfbdf66316e92175eac",
+    "centralLuzonCheckpoint": "data/research/philippines/central-luzon-discovery-checkpoint-20261024.json",
+    "priorPaombongReview": "data/research/philippines/national/reviews/central-luzon-bulacan-paombong-san-isidro-river-name-homonym-review-20261128.json"
+  },
+  "snapshotHashes": {
+    "sourceRegistry": "b5cd9dcc5b8daa50c9758c1e70655fe3287c07b9184dcbfbdf66316e92175eac"
+  },
+  "sourceAccess": {
+    "historicalArticle": "Opened the PSSC-hosted 1973 Philippine Sociological Review PDF and reviewed its study locality, creek/rice-field description, fish-catch passages, and map caption. The article is ethnographic rather than a fish survey. No local PDF or source image was downloaded.",
+    "catalogGoramy": "Catalog of Fishes indexed taxon result states current status as valid Osphronemus goramy; direct page fetch returned 403.",
+    "tilapiaCrosswalk": "Catalog of Fishes indexed result and FishBase synonym metadata connect Tilapia mossambica to Oreochromis mossambicus. The direct Catalog page fetch returned 403. This is nomenclature only.",
+    "paombongProfile": "The search-index snippet surfaced a Paombong ecological-profile page that listed catch common names and cultured taxa. Direct page fetch returned 403; authorship, version, survey method, and text were not available."
+  },
+  "findings": {
+    "studyContext": {
+      "citation": "Evangelista (1973), Philippine Sociological Review 21(1):5–28.",
+      "sourceLocality": "The paper identifies Bubog as a sitio in the source-era barrio of San Isidro, Paombong, Bulacan, in the Pampanga River delta.",
+      "dateContext": "Table 1 is labeled Bubog, Paombong, Bulacan, 1958, and the article describes a nine-month community study. It does not date individual fish-catch observations; retain them as historical and undated within the study context.",
+      "methods": "Ethnographic observation and community-life account; no standardized fish sampling, identification protocol, stations, vouchers, or per-fish capture dates are provided."
+    },
+    "fishCatchCandidates": [
+      {
+        "sourceName": "Osphronemus goramy Lacepède",
+        "currentNameCrosscheck": "Osphronemus goramy Lacepède, 1801",
+        "reportContext": "Named among fish caught in shallow water in the Bubog setting.",
+        "identityStatus": "source-reported historical taxon; no voucher or fish-identification method; nomenclature cross-checked only",
+        "appAdmission": "research-only; no public species assertion"
+      },
+      {
+        "sourceName": "Tilapia mossambica",
+        "currentNameCrosscheck": "Oreochromis mossambicus (Peters, 1852)",
+        "reportContext": "Named among fish caught in shallow water in the Bubog setting.",
+        "identityStatus": "source-reported historical taxon; no voucher or fish-identification method; synonymy cross-checked only",
+        "appAdmission": "research-only; no public species assertion"
+      },
+      {
+        "sourceName": "mudfish; dalág or bulíg",
+        "currentNameCrosscheck": null,
+        "reportContext": "The article describes mudfish caught from pools as rice fields dried after the harvest.",
+        "identityStatus": "local/common-name conflict or ambiguity; do not infer Channa striata or any other scientific taxon",
+        "appAdmission": "held; no species assertion"
+      }
+    ],
+    "aquacultureExclusion": {
+      "sourceName": "Chanos chanos (bangús)",
+      "context": "The article separately says nearby fishponds were created to raise milkfish.",
+      "decision": "Exclude from wild creek/rice-field catch evidence; this is explicit pond culture context."
+    },
+    "localityAndHydrology": {
+      "site": "Bubog, identified by the paper with the source-era barrio of San Isidro, Paombong.",
+      "catchHabitats": "Creeks, shallow waters, and rice-field pools are described at the community level.",
+      "namedCreek": "Pinagtulayan Creek is named as a route to the highway, but the source does not assign any listed fish to it.",
+      "geometryAdded": false,
+      "decision": "No station, coordinate, modern barangay crosswalk, named capture reach, creek centerline, or digitized geometry is supported."
+    },
+    "inaccessibleProfileLead": {
+      "sourceId": "alapaap-paombong-ecological-profile-index-lead-20261129",
+      "indexedListStatus": "A snippet displayed local catch common names including bangus, tilapia, sapsap, kanduli, and others, plus cultured species. The page is inaccessible and the list’s date, methods, scientific identifications, and wild/aquaculture distinctions are unverified.",
+      "decision": "Keep as an access lead only. Admit no list item or taxon from the snippet."
+    },
+    "publicDataDecision": {
+      "scientificSpeciesAssertionsAdded": 0,
+      "occurrenceRowsAdded": 0,
+      "catchLogRowsAdded": 0,
+      "imageRowsAdded": 0,
+      "geometryRowsAdded": 0,
+      "safetyOrCatchabilityClaimsAdded": 0,
+      "publicAppRowsAdded": 0
+    }
+  },
+  "method": {
+    "approach": "Reviewed the PSSC-hosted Evangelista article directly, checked taxon names against Eschmeyer’s Catalog of Fishes and FishBase indexed records, screened the apparent Paombong ecological profile, and ran bounded exact-name/locality searches for fish surveys and catch tables.",
+    "limits": "This is a historical ethnographic account, not a taxonomic survey; catches are undated and not assigned to individual waterways. The ecological-profile page was unavailable. Search-result snippets are leads only, and no bounded search can establish absence of additional fish records."
+  },
+  "disposition": {
+    "researchOnly": true,
+    "historicalLocalityCatchContextRecorded": true,
+    "sourceReportedScientificNameCandidates": 2,
+    "ambiguousLocalNamesHeld": 1,
+    "currentPresenceEstablished": false,
+    "exactCatchWaterbodyResolved": false,
+    "geometryAdded": false,
+    "publicationRightsEstablished": false,
+    "publicSpeciesOrOccurrenceRowsAdded": 0
+  },
+  "nextActions": [
+    "Seek a recent, station-resolved fish survey or voucher record for Paombong creeks, the Paombong-San Isidro River System, and Manila Bay rivermouth habitats.",
+    "Resolve the source-era Bubog/San Isidro locality and named creek network against accessible official hydrography; do not digitize from the schematic paper map.",
+    "If the Paombong ecological profile becomes accessible, verify issuing office, publication date, methods, list provenance, taxonomic identities, aquaculture separation, and reuse terms before adding any row."
+  ],
+  "sources": [
+    {
+      "sourceId": "evangelista-bubog-1973-historical-fishery-context",
+      "supports": "Historical catch narrative and Bubog locality in the Pampanga delta; no standardized survey or species-specific waterbody reach."
+    },
+    {
+      "sourceId": "calacademy-catalog-bubog-osphronemus-goramy-20261129",
+      "supports": "Nomenclatural status of the reported Osphronemus goramy name only."
+    },
+    {
+      "sourceId": "calacademy-catalog-bubog-tilapia-mossambica-20261129",
+      "supports": "Catalog indexed nomenclature for Tilapia mossambica / Oreochromis mossambicus only."
+    },
+    {
+      "sourceId": "fishbase-bubog-tilapia-mossambica-synonym-crosscheck-20261129",
+      "supports": "Independent FishBase synonym cross-check only."
+    },
+    {
+      "sourceId": "alapaap-paombong-ecological-profile-index-lead-20261129",
+      "supports": "Inaccessible search-index lead for a Paombong ecological-profile list; no taxon evidence admitted."
+    }
+  ]
+}
