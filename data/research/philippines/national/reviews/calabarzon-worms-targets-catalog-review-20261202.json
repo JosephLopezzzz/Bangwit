@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-worms-targets-catalog-review-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "exact-Catalog-crosscheck-for-current-WoRMS-targets;aggregate-nomenclature-review;research-only",
+  "question": "Do the 24 accepted WoRMS targets for the CALABARZON non-accepted-name queue have exact matching entries in the same-rank Catalog of Fishes records?",
+  "sourceIds": [
+    "worms-aphia-rest-api",
+    "calacademy-catalog-classification"
+  ],
+  "inputArtifacts": [
+    "national/reviews/calabarzon-worms-nonaccepted-refresh-20261202.json"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-worms-nonaccepted-refresh-20261202.json",
+      "sha256": "a9b60c38a8203acbdd5f4a078172d4071cbf1ac646698571e95ba46227bf02f8",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-worms-targets-catalog-20261202/manifest.json",
+      "sha256": "9dc2d36e1199d53a012a5db04582f67659e1a4bda7cbca3a53b9d466d0bb6255",
+      "gitIgnored": true
+    }
+  ],
+  "method": {
+    "authority": "Eschmeyer's Catalog of Fishes species/genus search and hierarchical classification, California Academy of Sciences",
+    "speciesSearchUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatmain.asp",
+    "speciesInstructions": "https://researcharchive.calacademy.org/research/ichthyology/catalog/instr_spec.html",
+    "genusInstructions": "https://researcharchive.calacademy.org/research/ichthyology/catalog/instr_gen.html",
+    "classificationUrl": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
+    "catalogProjectPage": "https://www.calacademy.org/scientists/projects/catalog-of-fishes/",
+    "classificationVersion": "2026-10-20",
+    "searchPageVersionHeaders": {
+      "18 Nov. 2026": 8
+    },
+    "queryConstruction": "Exact quoted accepted WoRMS target names grouped by same rank with Catalog-documented OR syntax; queries are bounded to the search form length.",
+    "resultCompleteness": "Every result page was parsed only when its displayed record count equaled the parsed result-block count.",
+    "exactEntryPolicy": "Only Catalog result headings exactly equal to the current WoRMS target name are counted. Non-exact substring matches are excluded.",
+    "targetRanks": {
+      "Species": 21,
+      "Genus": 1,
+      "Subfamily": 2
+    },
+    "targetSetSha256": "1ce7e67edd198786370abc86e3ba4faf7bcfaae3453231fe910fac443bf3b927",
+    "batchCount": 8,
+    "resultBatches": [
+      {
+        "batch": 1,
+        "table": "Species",
+        "targetCount": 3,
+        "reportedResultCount": 8,
+        "parsedResultCount": 8,
+        "cached": false,
+        "responseSha256": "327d2e0916654ad5affd714dba799c650483b4164e32a6d110134c1ac7a1acb0"
+      },
+      {
+        "batch": 2,
+        "table": "Species",
+        "targetCount": 3,
+        "reportedResultCount": 13,
+        "parsedResultCount": 13,
+        "cached": false,
+        "responseSha256": "724b43b48c4e6aea1b7c860ea9c545823397f866105e3724fd673c82cc647bf4"
+      },
+      {
+        "batch": 3,
+        "table": "Species",
+        "targetCount": 3,
+        "reportedResultCount": 6,
+        "parsedResultCount": 6,
+        "cached": false,
+        "responseSha256": "8a40fa67db6437dd9e26e84af3038e66aaa7a3231bbbcd626a7adb67ae288ccb"
+      },
+      {
+        "batch": 4,
+        "table": "Species",
+        "targetCount": 3,
+        "reportedResultCount": 10,
+        "parsedResultCount": 10,
+        "cached": false,
+        "responseSha256": "a766a6d355838d44aa736f9066125c583ca50afdbf6273fbbd2f648327712d35"
+      },
+      {
+        "batch": 5,
+        "table": "Species",
+        "targetCount": 4,
+        "reportedResultCount": 18,
+        "parsedResultCount": 18,
+        "cached": false,
+        "responseSha256": "bee202a75ef9ae73375ff886df17f2e3fe34c38eb706e8c827bfffe00895546a"
+      },
+      {
+        "batch": 6,
+        "table": "Species",
+        "targetCount": 4,
+        "reportedResultCount": 4,
+        "parsedResultCount": 4,
+        "cached": false,
+        "responseSha256": "edfdf71f8543979e11ffa70c3d3cce36ab15de39411d64b3c758950dde1c40af"
+      },
+      {
+        "batch": 7,
+        "table": "Species",
+        "targetCount": 1,
+        "reportedResultCount": 2,
+        "parsedResultCount": 2,
+        "cached": false,
+        "responseSha256": "0a2b50f308fd2fc9e6d11a3b2d20a142155ae22c756e7c9e8e9303ea4d60ca86"
+      },
+      {
+        "batch": 1,
+        "table": "Genus",
+        "targetCount": 1,
+        "reportedResultCount": 7,
+        "parsedResultCount": 7,
+        "cached": false,
+        "responseSha256": "a9263c4b9898f92d555de9fc8a52231da16ffa339c231b4439ab41475970d422"
+      }
+    ],
+    "targetOutcomeCountsByRank": {
+      "Species": {
+        "targetCount": 21,
+        "outcomeCounts": {
+          "no-exact-catalog-record": 18,
+          "single-exact-catalog-record": 3
+        },
+        "singleExactRecordStatusCounts": {
+          "other-current-status": 1,
+          "valid": 2
+        }
+      },
+      "Genus": {
+        "targetCount": 1,
+        "outcomeCounts": {
+          "single-exact-catalog-record": 1
+        },
+        "singleExactRecordStatusCounts": {
+          "valid": 1
+        }
+      },
+      "Subfamily": {
+        "targetCount": 2,
+        "exactNameAndRankMatches": 2,
+        "unmatched": 0
+      }
+    },
+    "trackedTaxonNameDisclosure": false
+  },
+  "findings": {
+    "currentWoRMSTargetsCrosschecked": 24,
+    "exactCatalogNameAndRankMatches": 6,
+    "outcomesByRank": {
+      "Species": {
+        "targetCount": 21,
+        "outcomeCounts": {
+          "no-exact-catalog-record": 18,
+          "single-exact-catalog-record": 3
+        },
+        "singleExactRecordStatusCounts": {
+          "other-current-status": 1,
+          "valid": 2
+        }
+      },
+      "Genus": {
+        "targetCount": 1,
+        "outcomeCounts": {
+          "single-exact-catalog-record": 1
+        },
+        "singleExactRecordStatusCounts": {
+          "valid": 1
+        }
+      },
+      "Subfamily": {
+        "targetCount": 2,
+        "exactNameAndRankMatches": 2,
+        "unmatched": 0
+      }
+    },
+    "catalogSearchStatusCountsForSingleExactRecordsByRank": {
+      "Species": {
+        "other-current-status": 1,
+        "valid": 2
+      },
+      "Genus": {
+        "valid": 1
+      }
+    },
+    "currentWoRMSTargetsWithoutExactCatalogRecord": 18,
+    "currentWoRMSTargetsWithMultipleExactCatalogRecords": 0,
+    "specimenOrOccurrenceIdentitiesResolved": 0,
+    "speciesPromotions": 0,
+    "appRowsAdded": 0,
+    "interpretation": "Exact same-rank Catalog entries corroborate only a nomenclatural label. They do not validate the source publisher's determination, connect an OBIS record to a physical specimen, or establish a CALABARZON occurrence.",
+    "unresolvedHandling": "Keep any no-match or multi-record target unresolved. Even a single valid Catalog entry does not independently verify the WoRMS synonym/rank relationship or the original specimen."
+  },
+  "reuseConditions": {
+    "catalogTerms": "No separate Catalog content-reuse license or permission to redistribute search text was verified.",
+    "trackedContent": "The review contains only aggregate match/status counts and a target-set digest; it omits all taxon names, IDs, and copied Catalog text.",
+    "rawContent": "Exact target names, complete Catalog pages, and per-query receipts remain in Git-ignored local storage.",
+    "publicationApproval": false
+  },
+  "limitations": [
+    "Catalog search is a secondary nomenclatural source, not a Philippine regional checklist or occurrence source.",
+    "WoRMS target status and Catalog name status may differ; the two authorities are summarized separately rather than forced into a single accepted-name assertion.",
+    "The Catalog search results do not establish physical identity for any CAS record.",
+    "Two source records have no current WoRMS accepted-name pointer and are outside this 24-target comparison.",
+    "The eight genus labels with multiple exact Catalog records remain a separate ambiguity queue."
+  ],
+  "nextActions": [
+    "Review the two WoRMS records without accepted-name pointers and the eight multiply matched genus labels using direct source citations or authoritative taxonomic references.",
+    "Keep all record-name and occurrence relationships research-only until locality, date, original determination, and reuse evidence are independently resolved."
+  ]
+}
