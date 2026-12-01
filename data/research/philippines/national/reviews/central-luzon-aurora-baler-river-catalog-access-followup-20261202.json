@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-aurora-baler-river-catalog-access-followup-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "waterbodyNames": ["Baler River (2017 study source label)"],
+  "status": "public-title-search-rechecked;official-clsu-opac-entrypoint-confirmed;current-and-historical-catalog-routes-timeout;no-catalog-result;research-only",
+  "question": "Did a follow-up public search or CLSU's official library catalog expose the full Baler River fish report, thesis, specimen data, or an item-level catalog record?",
+  "sourceIds": ["ijat-aatsea-2017-baler-river-fish-abstract"],
+  "relatedReviews": [
+    "central-luzon-aurora-baler-river-abstract-taxonomy-review-20261127",
+    "central-luzon-aurora-baler-river-name-scope-crosscheck-20261127"
+  ],
+  "titleSearch": {
+    "queries": [
+      "\"Taxonomic Classification and Identification of Class Actinopterygii found in Baler River\"",
+      "site:clsu.edu.ph \"Baler River\" fish Santiago",
+      "site:ulis.clsu.edu.ph OR site:clsu.edu.ph \"Actinopterygii\" \"Baler\" \"Aurora\"",
+      "\"Jaec C. Santiago\" fish Baler River"
+    ],
+    "result": "The searches surfaced the same 2017 proceedings abstract as the only directly relevant Baler River fish study. They did not surface a separate full report, thesis manuscript, fish table, dataset, diagnostic record, voucher list, or accession trail. Search-index results are not a comprehensive repository or catalog search.",
+    "absenceInference": false
+  },
+  "catalogRoute": {
+    "officialLibraryPage": "https://ulis.clsu.edu.ph/index.html",
+    "officialServicesPage": "https://ulis.clsu.edu.ph/services.html",
+    "finding": "The current CLSU University Library and Information Services site links to the Online Public Access Catalog and says its catalog searches library collections by section. It identifies a Filipiniana and Theses section. Its services page describes reference assistance by email or library chat.",
+    "currentCatalogEndpoint": "https://opac.clsu.edu.ph/",
+    "currentEndpointAttempt": {
+      "method": "GET via official page link",
+      "result": "The catalog endpoint timed out before a page or catalog result was returned.",
+      "catalogSearchCompleted": false,
+      "authenticationAttempted": false,
+      "accessControlsBypassed": false
+    },
+    "historicalOfficialNotice": "https://clsu.edu.ph/news-and-updates/article/clsu-library-web-opac",
+    "historicalCatalogAddress": "http://122.54.161.144/",
+    "historicalEndpointAttempt": {
+      "method": "HEAD",
+      "timeoutSeconds": 18,
+      "result": "The request timed out without an HTTP response.",
+      "catalogSearchCompleted": false
+    },
+    "interpretation": "The official library confirms a catalog route and a theses collection, but neither current nor historical endpoint yielded a searchable catalog page. No title-level catalog result was obtained."
+  },
+  "decision": {
+    "fullReportLocated": false,
+    "thesisLocated": false,
+    "catalogRecordLocated": false,
+    "catalogSearchCompleted": false,
+    "absenceInference": false,
+    "sourceLabelsCorrected": 0,
+    "specimenIdentitiesVerified": 0,
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "geometryAdded": false,
+    "publicProjectionAdded": false,
+    "contactOrAccessRequestSent": false,
+    "interpretation": "This is an access limitation, not evidence that CLSU has no matching catalog record or that the underlying study does not exist. Retain the 2017 abstract's four source labels as historical research-only material; no taxon, occurrence, locality alias, or public app row is added."
+  },
+  "nextStep": "Retry the catalog from the current official CLSU Library page when its endpoint is reachable. If it remains unavailable, prepare a short, user-reviewed catalog inquiry using the library's published reference channel; do not send it without explicit authorization. Continue the wider Aurora river inventory independently.",
+  "sources": [
+    {
+      "url": "https://www.ijat-aatsea.com/aatsea/icist2017/CIENTFIC%20PROGRAM%20and%20BOOK%20OF%20ABSTRACTS.pdf",
+      "supports": "The 2017 Baler River fish conference abstract and its source-reported fish labels; it does not provide a separate full report, station table, or voucher record."
+    },
+    {
+      "url": "https://ulis.clsu.edu.ph/index.html",
+      "supports": "Current CLSU University Library page linking to the OPAC, describing catalog search, and identifying the Filipiniana and Theses section."
+    },
+    {
+      "url": "https://ulis.clsu.edu.ph/services.html",
+      "supports": "CLSU Library reference-assistance channels and its description of OPAC access. No inquiry was sent."
+    },
+    {
+      "url": "https://opac.clsu.edu.ph/",
+      "supports": "Catalog endpoint linked from the current official library page; the request timed out before any title search or result."
+    },
+    {
+      "url": "https://clsu.edu.ph/news-and-updates/article/clsu-library-web-opac",
+      "supports": "Official 2021 CLSU Web OPAC notice, including a historical catalog address. The published legacy address timed out in a read-only HEAD request during this follow-up."
+    },
+    {
+      "url": "http://122.54.161.144/",
+      "supports": "Historical address printed in the official 2021 OPAC notice; it did not respond before the 18-second request timeout on 2026-12-02. This is not the current official linked endpoint."
+    }
+  ]
+}
