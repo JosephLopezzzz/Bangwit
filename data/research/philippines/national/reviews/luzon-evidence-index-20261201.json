@@ -1286,7 +1286,7 @@
     },
     {
       "path": "data/research/philippines/luzon-completion-manifest.json",
-      "sha256": "c9f1a9a7ee63086494ccf113730fbd1614f94efa26fb08497720c6082928a304"
+      "sha256": "b55e4b205557cb452001ab7721113fd07a027f7165ff24acccd92d65d6e41f8c"
     },
     {
       "path": "data/research/philippines/makiling-gbif-source-review.json",
@@ -2499,6 +2499,10 @@
     {
       "path": "data/research/philippines/national/reviews/calabarzon-canas-obis-fishnet2-monitoring-station-proximity-review-20261121.json",
       "sha256": "15cdfa274ea82f350b34d7374418da07f5c84eba75d3b3fd486e104400a6057a"
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-cas-ipt-primary-archive-crosswalk-20261201.json",
+      "sha256": "12169a531c50df049f8b851e05457d173e1d8909026da3fb9b99b26baba3b3f2"
     },
     {
       "path": "data/research/philippines/national/reviews/calabarzon-cavite-island-d-afe-fishery-records-review-20261121.json",
@@ -4366,24 +4370,24 @@
     }
   ],
   "summary": {
-    "reviewArtifactsScanned": 449,
+    "reviewArtifactsScanned": 450,
     "regionCount": 8,
     "sourceRegistryUniqueIds": 1328,
     "sourceIdentityCrosswalkGroups": 10,
     "reviewClassifications": {
-      "directly-linked": 387,
+      "directly-linked": 388,
       "indirectly-linked": 25,
       "national-context-only": 2,
       "shared-across-regions": 35
     },
     "brokenOrUnresolvedJsonReferences": 0,
     "missingSourceIdLinks": 0,
-    "localRawReferenceCount": 849,
-    "localRawReferencesAvailable": 849,
+    "localRawReferenceCount": 852,
+    "localRawReferencesAvailable": 852,
     "localRawReferencesUnresolved": 0,
     "localRawHashMismatchReferences": 0,
     "localRawNonmatchingBasenameCandidates": 3,
-    "uniqueLocalRawInputsMatched": 799,
+    "uniqueLocalRawInputsMatched": 802,
     "manuallyReviewedRegionalAssociations": 32,
     "nationalContextArtifacts": 3,
     "unlinkedManualAssociations": 0,
@@ -4395,10 +4399,10 @@
       "rolloutKey": "L1",
       "regionId": "0400000000",
       "name": "Region IV-A (CALABARZON)",
-      "manifestReferenceCount": 88,
-      "directlyLinkedReviewCount": 78,
+      "manifestReferenceCount": 89,
+      "directlyLinkedReviewCount": 79,
       "indirectlyLinkedReviewCount": 24,
-      "declaredOrLinkedReviewCount": 107,
+      "declaredOrLinkedReviewCount": 108,
       "unaccountedExplicitReviewCount": 0,
       "baselineReviewed": false,
       "scopeFrozen": false
@@ -4652,6 +4656,33 @@
       "sourceIds": [
         "emb-calabarzon-annual-report-2021",
         "obis-fishnet2-marine-data"
+      ],
+      "missingSourceIds": [],
+      "explicitSuccessorReferences": []
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-cas-ipt-primary-archive-crosswalk-20261201.json",
+      "sha256": "12169a531c50df049f8b851e05457d173e1d8909026da3fb9b99b26baba3b3f2",
+      "reviewId": "calabarzon-cas-ipt-primary-archive-crosswalk-20261201",
+      "reviewedOn": "2026-12-01",
+      "phaseId": "L1",
+      "declaredRegionIds": [
+        "0400000000"
+      ],
+      "manualAssociation": null,
+      "nationalContextDisposition": null,
+      "directRegionIds": [
+        "0400000000"
+      ],
+      "indirectRegionIds": [],
+      "relatedRegionIds": [
+        "0400000000"
+      ],
+      "classification": "directly-linked",
+      "publicationApproval": null,
+      "sourceIds": [
+        "calacademy-cas-ichthyology-gbif-dataset-efh2ib",
+        "obis-cas-ichthyology-historical"
       ],
       "missingSourceIds": [],
       "explicitSuccessorReferences": []
@@ -19173,6 +19204,45 @@
         "nonmatchingCandidates": []
       },
       {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-ipt-primary-archive-crosswalk-20261201.json",
+        "field": "$.inputs[3].path",
+        "referencedPath": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-001.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-001.json",
+            "sha256": "b37bc302014b43ca84c0167ec82709b2ac6e7ae3d8265afc0a7e34e778a2f569"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-ipt-primary-archive-crosswalk-20261201.json",
+        "field": "$.inputs[4].path",
+        "referencedPath": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-002.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-002.json",
+            "sha256": "7af963c0d3e78becc425bbb0c28f9558133b709471363bd235ac948918224e74"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-ipt-primary-archive-crosswalk-20261201.json",
+        "field": "$.inputs[5].path",
+        "referencedPath": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-003.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-003.json",
+            "sha256": "567eab74f858d3c98eef7703c3a76f192e216fb3cb5ddca97532978da0bb6215"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
         "from": "data/research/philippines/national/reviews/calabarzon-manila-bay-national-museum-obis-refresh-20261116.json",
         "field": "$.query.rawSnapshot",
         "referencedPath": "raw/ncr-manila-bay-national-museum-refresh-20261116/obis-occurrences.json",
@@ -31052,6 +31122,21 @@
       {
         "path": "data/research/philippines/raw/national/minalin-catalog-taxonomy-20261126/25-ambassidae-genera.html",
         "sha256": "2f004d42731015ad54d359ad7be44fba180feeebfd3c9f5d59021abc379bb4c0",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-001.json",
+        "sha256": "b37bc302014b43ca84c0167ec82709b2ac6e7ae3d8265afc0a7e34e778a2f569",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-002.json",
+        "sha256": "7af963c0d3e78becc425bbb0c28f9558133b709471363bd235ac948918224e74",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-003.json",
+        "sha256": "567eab74f858d3c98eef7703c3a76f192e216fb3cb5ddca97532978da0bb6215",
         "referenceCount": 1
       },
       {

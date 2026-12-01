@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-cas-ipt-primary-archive-crosswalk-20261201",
+  "reviewedOn": "2026-12-01",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "primary-archive-crosswalk-complete;taxon-name-crosswalk-open;locality-conflicts-unresolved;research-only",
+  "question": "Do the 72 current OBIS records underlying the CALABARZON province-boundary flags resolve to matching source records in the current California Academy of Sciences Ichthyology IPT archive?",
+  "sourceIds": [
+    "calacademy-cas-ichthyology-gbif-dataset-efh2ib",
+    "obis-cas-ichthyology-historical"
+  ],
+  "source": {
+    "provider": "California Academy of Sciences, Ichthyology collection",
+    "officialResourcePage": "http://ipt.calacademy.org:8080/resource?r=ich",
+    "archiveUrl": "http://ipt.calacademy.org:8080/archive.do?r=ich&v=150.551",
+    "archiveVersion": "150.551",
+    "datasetId": "d6af0fac-8a21-4d77-8872-f10d471fc0cf",
+    "resourcePageLastModified": null,
+    "archiveLastModified": "Mon, 30 Nov 2026 22:36:55 GMT",
+    "archiveContentLength": null,
+    "archiveSha256": "e241d0fa9fda91fe25c1a045e3892820e3993d27491e6d3e013eacf419435b09",
+    "archiveBytes": 21396827,
+    "archiveTable": {
+      "memberNames": [
+        "meta.xml",
+        "occurrence.txt",
+        "eml.xml",
+        "multimedia.txt"
+      ],
+      "coreFile": "occurrence.txt",
+      "coreFieldCount": 68,
+      "coreUsesHeaderRow": true,
+      "emlSha256": "8dfd0cfe27243745714a7871e1e0af6d0f9ec773f4fb6eb3d5c2646f9b93cd34",
+      "sourceRightsTextPresent": true,
+      "sourceRightsTextRetained": false,
+      "rowCount": 220997,
+      "matchingTargetIdentityRows": 72
+    }
+  },
+  "method": {
+    "identityRule": "Match by institutionCode + collectionCode + catalogNumber, then compare the direct CAS occurrenceID with the OBIS occurrenceID.",
+    "recordComparisonFields": [
+      "scientificName",
+      "taxonRank",
+      "stateProvince",
+      "locality",
+      "higherGeography",
+      "eventDate",
+      "basisOfRecord",
+      "decimalLatitude",
+      "decimalLongitude",
+      "coordinateUncertaintyInMeters",
+      "waterBody"
+    ],
+    "numericTolerance": 1e-09,
+    "workflow": "Download the version-pinned publisher Darwin Core Archive, parse its occurrence core using meta.xml, and compare only the 72 matching collection-qualified records against the private current OBIS response cache.",
+    "rawHandling": "The 21 MB source archive and all occurrence-level crosswalk values remain under Git-ignored research storage; this tracked review contains no catalog numbers, identifiers, locality strings, or coordinates."
+  },
+  "inputs": [
+    {
+      "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-review-queue-v1.jsonl",
+      "sha256": "b307ddb940431c3adbd2a68a45d15066e42118cfeec5cc0e4d3db9a50d424351",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/national/reviews/obis-cas-ich-calabarzon-geoboundaries-20261107.json",
+      "sha256": "c791383fb6e606e45c9eba5995a9843124383948490c4a407e79cd25c2073940",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/sources.json",
+      "sha256": "1f355950023197423c47e308856e7713f8901cf058bbf099f1c6aa62d7cf879b",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-001.json",
+      "sha256": "b37bc302014b43ca84c0167ec82709b2ac6e7ae3d8265afc0a7e34e778a2f569",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-002.json",
+      "sha256": "7af963c0d3e78becc425bbb0c28f9558133b709471363bd235ac948918224e74",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-003.json",
+      "sha256": "567eab74f858d3c98eef7703c3a76f192e216fb3cb5ddca97532978da0bb6215",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/raw/national/cas-ipt-ichthyology-150.551-20261201/cas-ichthyology-150.551.zip",
+      "sha256": "e241d0fa9fda91fe25c1a045e3892820e3993d27491e6d3e013eacf419435b09",
+      "gitIgnored": true
+    }
+  ],
+  "crosswalk": {
+    "queueRows": 72,
+    "matchedCollectionQualifiedCatalogNumber": 72,
+    "exactOccurrenceIdMatch": 72,
+    "missingCatalogIdentity": 0,
+    "duplicateCatalogIdentity": 0,
+    "catalogMatchedOccurrenceIdDifferent": 0,
+    "sourceArchiveRows": 220997,
+    "fieldComparisons": {
+      "scientificName": {
+        "compared": 72,
+        "match": 48,
+        "different": 24,
+        "sourceMissing": 0,
+        "obisMissing": 0
+      },
+      "taxonRank": {
+        "compared": 72,
+        "match": 72,
+        "different": 0,
+        "sourceMissing": 4,
+        "obisMissing": 4
+      },
+      "stateProvince": {
+        "compared": 72,
+        "match": 72,
+        "different": 0,
+        "sourceMissing": 0,
+        "obisMissing": 0
+      },
+      "locality": {
+        "compared": 72,
+        "match": 72,
+        "different": 0,
+        "sourceMissing": 0,
+        "obisMissing": 0
+      },
+      "higherGeography": {
+        "compared": 72,
+        "match": 72,
+        "different": 0,
+        "sourceMissing": 0,
+        "obisMissing": 0
+      },
+      "eventDate": {
+        "compared": 72,
+        "match": 72,
+        "different": 0,
+        "sourceMissing": 2,
+        "obisMissing": 2
+      },
+      "basisOfRecord": {
+        "compared": 72,
+        "match": 72,
+        "different": 0,
+        "sourceMissing": 0,
+        "obisMissing": 0
+      },
+      "decimalLatitude": {
+        "compared": 72,
+        "match": 72,
+        "different": 0,
+        "sourceMissing": 0,
+        "obisMissing": 0
+      },
+      "decimalLongitude": {
+        "compared": 72,
+        "match": 72,
+        "different": 0,
+        "sourceMissing": 0,
+        "obisMissing": 0
+      },
+      "coordinateUncertaintyInMeters": {
+        "compared": 72,
+        "match": 72,
+        "different": 0,
+        "sourceMissing": 0,
+        "obisMissing": 0
+      },
+      "waterBody": {
+        "compared": 72,
+        "match": 72,
+        "different": 0,
+        "sourceMissing": 70,
+        "obisMissing": 70
+      }
+    },
+    "differentFieldValues": 24,
+    "recordsWithAnyFieldDifference": 24
+  },
+  "queueProfile": {
+    "rows": 72,
+    "basisOfRecord": {
+      "PreservedSpecimen": 72
+    },
+    "sourceProvinceText": {
+      "Batangas": 17,
+      "Laguna": 2,
+      "Rizal": 53
+    },
+    "coarsePolygonMatches": {
+      "NCR, Fourth District": 3,
+      "NCR, Third District": 52,
+      "Quezon": 17
+    },
+    "uncertaintyCanReachReportedProvinceBoundary": 2,
+    "uncertaintyCannotReachReportedProvinceBoundary": 70
+  },
+  "interpretation": [
+    "The current CAS IPT archive contains 72 of the 72 collection-qualified records with an exact occurrenceID match to OBIS.",
+    "For all 72 matched records, CAS and OBIS agree on stateProvince, locality, higherGeography, eventDate (including both jointly missing dates), basisOfRecord, coordinates, and coordinate uncertainty. This confirms archived field consistency, not the real-world geographic correctness of the specimen locality.",
+    "The CAS source scientificName differs from the OBIS indexed scientificName for 24 records; this review does not choose an accepted name or rewrite the source string.",
+    "All rows remain research-only because a province-polygon conflict is not resolved by matching archive fields, and record-level reuse terms remain outside this locality review."
+  ],
+  "decision": {
+    "rowsAdmitted": 0,
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "localityAssignmentsChanged": 0,
+    "publicProjectionChanged": false,
+    "publicationApproval": false,
+    "rationale": "The crosswalk reconciles publisher archive identifiers and source fields only. It does not resolve locality or record-level reuse eligibility."
+  },
+  "privacy": {
+    "occurrenceIdentifiersIncluded": false,
+    "catalogNumbersIncluded": false,
+    "exactLocalityStringsIncluded": false,
+    "exactCoordinatesIncluded": false,
+    "privateArchiveAndObisCacheIncludedInGit": false
+  },
+  "limitations": [
+    "CAS source records are historical preserved specimens, not evidence of present-day presence or fishery availability.",
+    "The coarse polygon screen uses simplified 2020 provincial boundaries and cannot determine municipal-water, river-reach, or marine locality.",
+    "Source field equality cannot establish that a georeference correctly maps to the original field label or waterbody.",
+    "Existing CAS terms and aggregator reuse metadata require separate review; this archive crosswalk grants no redistribution rights."
+  ],
+  "nextActions": [
+    "Resolve the 24 source-versus-OBIS scientificName differences against a pinned fish-taxonomy authority; preserve both names and do not infer a change in the specimen's locality.",
+    "For the two uncertainty radii that can reach a reported provincial boundary, compare the publisher locality and georeference protocol with the field-label or collection note before assigning locality.",
+    "Keep all 72 records held from public CALABARZON projections until taxon, source locality, date, waterbody, uncertainty, and record-specific reuse are independently resolved."
+  ]
+}
