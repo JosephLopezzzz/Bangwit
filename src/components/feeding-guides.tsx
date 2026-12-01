@@ -7,7 +7,7 @@ import { DropdownSelect } from "@/components/dropdown-select";
 import { SpeciesImage } from "@/components/species-image";
 import guides from "@/data/feeding-guides.json";
 import { filterFeedingGuides } from "@/lib/species-research";
-import { speciesImageRegistry } from "@/lib/species-images";
+import { getSpeciesImageForTaxon } from "@/lib/species-images";
 
 const foodCategories = [
   "fish",
@@ -112,7 +112,7 @@ export function FeedingGuides() {
                 </div>
                 <div className="mt-3 grid min-w-0 gap-4 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)] sm:items-start">
                   <SpeciesImage
-                    image={speciesImageRegistry[`worms:${guide.aphiaId}`]}
+                    image={getSpeciesImageForTaxon(`worms:${guide.aphiaId}`, guide.scientificName)}
                     labels={{
                       unavailable: copy.imageUnavailable,
                       source: copy.imageSourceLabel,

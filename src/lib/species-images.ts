@@ -226,3 +226,19 @@ export const speciesImageRegistry = {
     },
   },
 } satisfies Record<string, SpeciesImageRecord>;
+
+function normalizeTaxonName(name: string): string {
+  return name.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+/**
+ * Resolve a photo only when both its stable taxon key and accepted name match
+ * the species entry. A bad or stale ID/name pairing stays on the neutral UI
+ * fallback instead of showing a different fish's photo.
+ */
+export function getSpeciesImageForTaxon(taxonKey: string, scientificName: string): SpeciesImageRecord | undefined {
+  const image = speciesImageRegistry[taxonKey as keyof typeof speciesImageRegistry];
+
+  if (!image || image.taxonKey !== taxonKey) return undefined;
+  return normalizeTaxonName(image.taxonName) === normalizeTaxonName(scientificName) ? image : undefined;
+}
