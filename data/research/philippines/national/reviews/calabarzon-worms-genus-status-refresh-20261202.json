@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-worms-genus-status-refresh-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "eight-genus-source-records-live-refreshed;one-source-status-change;accepted-target-matches-Catalog;research-only",
+  "question": "Have the eight WoRMS genus source records changed since the pinned crosswalk and authority/year comparison?",
+  "sourceIds": [
+    "worms-aphia-rest-api",
+    "calacademy-catalog-classification"
+  ],
+  "inputArtifacts": [
+    "national/reviews/obis-cas-ich-calabarzon-worms-crosswalk-20261107.json",
+    "national/reviews/calabarzon-worms-genus-authority-review-20261202.json"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-worms-genus-authority-review-20261202.json",
+      "sha256": "949221df321712953d83c393b3eea30df31b4c7e9b18eecdb7c66c81b3f32c65",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-worms-genus-live-status-20261202/manifest.json",
+      "sha256": "763752329393b5fa265440fd51f704db720dd2472f8915b25904b4d35dfd1c7a",
+      "gitIgnored": true
+    }
+  ],
+  "method": {
+    "authority": "WoRMS Aphia REST API, one bounded request for the eight already-reviewed AphiaIDs",
+    "endpoint": "https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs",
+    "apiDocumentation": "https://www.marinespecies.org/aphia.php?p=webservice",
+    "termsUrl": "https://www.marinespecies.org/about.php",
+    "requestIdCount": 8,
+    "returnedExactRequestSet": true,
+    "acceptedNameTargetRequestCount": 1,
+    "acceptedNameTargetSetComplete": true,
+    "sourceStatusCountsAtPinnedSnapshot": {
+      "accepted": 8
+    },
+    "currentStatusCounts": {
+      "accepted": 7,
+      "junior homonym": 1
+    },
+    "currentRankCounts": {
+      "Genus": 8
+    },
+    "currentAcceptedNameTargetStatusCounts": {
+      "accepted": 1
+    },
+    "currentAcceptedNameTargetRankCounts": {
+      "Genus": 1
+    },
+    "changedFieldsSincePinnedSnapshot": {
+      "authorityChanged": 0,
+      "rankChanged": 0,
+      "scientificnameChanged": 0,
+      "statusChanged": 1,
+      "valid_AphiaIDChanged": 1,
+      "valid_nameChanged": 0
+    },
+    "currentRecordSetSha256": "820bbce1918ba33e86bdc8b5156af277815a6f4fd9c247d7022f565258c53e83",
+    "catalogResponseVersion": {
+      "18 Nov. 2026": 2
+    },
+    "catalogStatusComparisonCounts": {
+      "accepted__valid-as": 7,
+      "junior homonym__synonym-of": 1
+    },
+    "currentWormsAcceptedVsCatalogSynonymDisagreements": 0,
+    "catalogSynonymTargetsComparedToCurrentWormsTargets": 1,
+    "catalogSynonymTargetsMatchingCurrentWormsTargets": 1,
+    "catalogSynonymTargetsWithoutExactTargetMatch": 0,
+    "previousWormsAcceptedVsCatalogSynonymDisagreements": 1,
+    "trackedTaxonNameDisclosure": false
+  },
+  "findings": {
+    "sourceRecordsRefreshed": 8,
+    "sourceRecordIdSetChanges": 0,
+    "sourceStatusesChanged": 1,
+    "sourceRanksChanged": 0,
+    "sourceAuthoritiesChanged": 0,
+    "acceptedNamePointersChanged": 1,
+    "validNamesChanged": 0,
+    "currentWormsAcceptedVsCatalogSynonymDisagreements": 0,
+    "catalogSynonymTargetsMatchingCurrentWormsTargets": 1,
+    "catalogSynonymTargetsWithoutExactTargetMatch": 0,
+    "acceptedNameAssignments": 0,
+    "specimenOrOccurrenceIdentitiesResolved": 0,
+    "speciesPromotions": 0,
+    "appRowsAdded": 0,
+    "interpretation": "The live API response was compared field-by-field with the pinned source snapshot for the eight records already selected by author/year. The source record that changed is now a junior homonym and points to one current accepted genus record; that target's name, author, and year match the target cited by the selected Catalog synonym entry. The current name-level target is aligned across the authorities, while their status history remains dated; this does not resolve a specimen, occurrence, locality, or species-level identification.",
+    "unresolvedHandling": "Preserve the WoRMS and Catalog status history separately with retrieval dates and citations. Do not rewrite collection source names, infer a voucher or locality, or promote occurrence/species/app rows."
+  },
+  "reuseConditions": {
+    "worms": "WoRMS must be cited and linked; recheck current terms before distributing its data. This report carries aggregate status counts and hashes only.",
+    "catalog": "No separate Catalog content-reuse license or publication permission was verified; no Catalog names or copied text are included.",
+    "rawContent": "Names, identifiers, complete WoRMS responses, and per-record Catalog pairings remain in Git-ignored local storage.",
+    "publicationApproval": false
+  },
+  "limitations": [
+    "WoRMS source and accepted-name records were checked against the selected Catalog synonym target for exact genus name, author, and year; this does not establish specimen identity or biological occurrence.",
+    "The selected Catalog results were returned from pages updated 18 November 2026; this report does not claim a live Catalog check on the WoRMS retrieval date.",
+    "No collection, voucher, label, locality, habitat, sampling date, or occurrence evidence was checked.",
+    "No permission to redistribute underlying source records or Catalog content is established."
+  ],
+  "nextActions": [
+    "Keep the dated WoRMS/Catalog name-level status history explicit; seek a direct editorial treatment if the project's taxonomy policy requires selecting one authority.",
+    "Continue independent source-locality, specimen, and reuse-rights review for the held CALABARZON records."
+  ]
+}
