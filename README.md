@@ -264,3 +264,7 @@ The city-hosted DRRM plan lists the same 11 rivers and 15 creeks as the third-pa
 ### GBIF-hosted CAS Banay comparison — 2 December 2026
 
 Two exact GBIF-hosted CAS records were compared with the pinned publisher archive and GBIF verbatim endpoint. The reviewed source fields match; the publisher and verbatim geodetic-datum fields are blank while GBIF interprets the coordinates as WGS84. GBIF returned zero media, and no primary locality evidence was added. Both remain research-only and unassigned. See [the review](data/research/philippines/national/reviews/calabarzon-cas-banay-gbif-hosted-records-review-20261202.json). The next bounded check is the direct CAS collection record for a public label or collection note.
+
+### CAS public collection-portal follow-up — 2 December 2026
+
+The public Specify portal returned one matching CAS-SU record for each held catalog item. Locality, water-body, province, and uncertainty repeat the pinned archive; no populated record remarks or datum were exposed, and an image-only filter returned zero results. No label image or new primary locality support was found. CAS states its collection data/images may not be repackaged or redistributed; no Bangwit publication permission is approved. The pair remains held and research-only. See [the portal review](data/research/philippines/national/reviews/calabarzon-cas-banay-direct-portal-review-20261202.json) and [CAS terms](https://www.calacademy.org/scientists/ichthyology-collections).

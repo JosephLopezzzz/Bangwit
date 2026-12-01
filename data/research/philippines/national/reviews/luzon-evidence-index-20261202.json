@@ -1286,7 +1286,7 @@
     },
     {
       "path": "data/research/philippines/luzon-completion-manifest.json",
-      "sha256": "e35f4609eedb4d705fdf8d2d0d1b85c6dd0e888e0b071ab4ef9d8b24d94bbc0f"
+      "sha256": "ba7cae73c38a4824d81713e970f74ae07226ea42100a12ea9100bf4b59587d90"
     },
     {
       "path": "data/research/philippines/makiling-gbif-source-review.json",
@@ -2499,6 +2499,10 @@
     {
       "path": "data/research/philippines/national/reviews/calabarzon-canas-obis-fishnet2-monitoring-station-proximity-review-20261121.json",
       "sha256": "15cdfa274ea82f350b34d7374418da07f5c84eba75d3b3fd486e104400a6057a"
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-cas-banay-direct-portal-review-20261202.json",
+      "sha256": "d8bdda79d244625bad20e2c9bb8b9081af4380d560606d6f1d62ad1c532163f1"
     },
     {
       "path": "data/research/philippines/national/reviews/calabarzon-cas-banay-gbif-hosted-records-review-20261202.json",
@@ -4326,7 +4330,7 @@
     },
     {
       "path": "data/research/philippines/sources.json",
-      "sha256": "d7607717ea24b936b03a38db22e20328414cfe571400f96389fc6aae045bbacd"
+      "sha256": "c27a335908312fdc9d114dfae893a269e8c2f376a100b167981f85e8bcf2bcb6"
     },
     {
       "path": "data/research/philippines/taal-checklist-decisions.json",
@@ -4386,24 +4390,24 @@
     }
   ],
   "summary": {
-    "reviewArtifactsScanned": 454,
+    "reviewArtifactsScanned": 455,
     "regionCount": 8,
     "sourceRegistryUniqueIds": 1329,
     "sourceIdentityCrosswalkGroups": 10,
     "reviewClassifications": {
-      "directly-linked": 392,
+      "directly-linked": 393,
       "indirectly-linked": 25,
       "national-context-only": 2,
       "shared-across-regions": 35
     },
     "brokenOrUnresolvedJsonReferences": 0,
     "missingSourceIdLinks": 0,
-    "localRawReferenceCount": 917,
-    "localRawReferencesAvailable": 917,
+    "localRawReferenceCount": 920,
+    "localRawReferencesAvailable": 920,
     "localRawReferencesUnresolved": 0,
     "localRawHashMismatchReferences": 0,
     "localRawNonmatchingBasenameCandidates": 3,
-    "uniqueLocalRawInputsMatched": 864,
+    "uniqueLocalRawInputsMatched": 866,
     "manuallyReviewedRegionalAssociations": 32,
     "nationalContextArtifacts": 3,
     "unlinkedManualAssociations": 0,
@@ -4415,10 +4419,10 @@
       "rolloutKey": "L1",
       "regionId": "0400000000",
       "name": "Region IV-A (CALABARZON)",
-      "manifestReferenceCount": 93,
-      "directlyLinkedReviewCount": 83,
+      "manifestReferenceCount": 94,
+      "directlyLinkedReviewCount": 84,
       "indirectlyLinkedReviewCount": 24,
-      "declaredOrLinkedReviewCount": 112,
+      "declaredOrLinkedReviewCount": 113,
       "unaccountedExplicitReviewCount": 0,
       "baselineReviewed": false,
       "scopeFrozen": false
@@ -4672,6 +4676,32 @@
       "sourceIds": [
         "emb-calabarzon-annual-report-2021",
         "obis-fishnet2-marine-data"
+      ],
+      "missingSourceIds": [],
+      "explicitSuccessorReferences": []
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-cas-banay-direct-portal-review-20261202.json",
+      "sha256": "d8bdda79d244625bad20e2c9bb8b9081af4380d560606d6f1d62ad1c532163f1",
+      "reviewId": "calabarzon-cas-banay-direct-portal-review-20261202",
+      "reviewedOn": "2026-12-02",
+      "phaseId": "L1",
+      "declaredRegionIds": [
+        "0400000000"
+      ],
+      "manualAssociation": null,
+      "nationalContextDisposition": null,
+      "directRegionIds": [
+        "0400000000"
+      ],
+      "indirectRegionIds": [],
+      "relatedRegionIds": [
+        "0400000000"
+      ],
+      "classification": "directly-linked",
+      "publicationApproval": null,
+      "sourceIds": [
+        "calacademy-cas-ichthyology-gbif-dataset-efh2ib"
       ],
       "missingSourceIds": [],
       "explicitSuccessorReferences": []
@@ -19329,6 +19359,45 @@
         "nonmatchingCandidates": []
       },
       {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-banay-direct-portal-review-20261202.json",
+        "field": "$.inputs[2].path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-banay-gbif-hosted-records-20261202/gbif-exact-search-responses.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-banay-gbif-hosted-records-20261202/gbif-exact-search-responses.json",
+            "sha256": "ca5922a7c82e07c8fbbe93beecacc0f8326c6ddc1f950f414adb2a44346d0722"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-banay-direct-portal-review-20261202.json",
+        "field": "$.inputs[3].path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-banay-direct-portal-20261202/portal-record-responses.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-banay-direct-portal-20261202/portal-record-responses.json",
+            "sha256": "4b08108fcacf483c20db578c0f51ebd156ae43c92043aa09bfea3af3581f9c64"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-banay-direct-portal-review-20261202.json",
+        "field": "$.inputs[4].path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-banay-direct-portal-20261202/portal-image-filter-responses.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-banay-direct-portal-20261202/portal-image-filter-responses.json",
+            "sha256": "237def6baebd83aeca16d078199b7456dabd8fd006133736b35a57369931b2f1"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
         "from": "data/research/philippines/national/reviews/calabarzon-cas-banay-gbif-hosted-records-review-20261202.json",
         "field": "$.inputs[3].path",
         "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-banay-gbif-hosted-records-20261202/gbif-exact-search-responses.json",
@@ -31325,9 +31394,19 @@
         "referenceCount": 1
       },
       {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-banay-direct-portal-20261202/portal-image-filter-responses.json",
+        "sha256": "237def6baebd83aeca16d078199b7456dabd8fd006133736b35a57369931b2f1",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-banay-direct-portal-20261202/portal-record-responses.json",
+        "sha256": "4b08108fcacf483c20db578c0f51ebd156ae43c92043aa09bfea3af3581f9c64",
+        "referenceCount": 1
+      },
+      {
         "path": "data/research/philippines/raw/national/calabarzon-cas-banay-gbif-hosted-records-20261202/gbif-exact-search-responses.json",
         "sha256": "ca5922a7c82e07c8fbbe93beecacc0f8326c6ddc1f950f414adb2a44346d0722",
-        "referenceCount": 1
+        "referenceCount": 2
       },
       {
         "path": "data/research/philippines/raw/national/calabarzon-cas-banay-gbif-hosted-records-20261202/gbif-verbatim-responses.json",

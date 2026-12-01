@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-cas-banay-direct-portal-review-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "direct-CAS-public-portal-records-matched;no-public-remarks-or-image-hit;reuse-restricted;locality-unresolved;research-only",
+  "question": "Does the public CAS Specify portal add a label image, collection note, or locality support for the two held records?",
+  "sourceIds": [
+    "calacademy-cas-ichthyology-gbif-dataset-efh2ib"
+  ],
+  "inputArtifacts": [
+    "national/reviews/calabarzon-cas-banay-georeference-remarks-review-20261202.json",
+    "national/reviews/calabarzon-cas-banay-gbif-hosted-records-review-20261202.json"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/raw/national/cas-ipt-ichthyology-150.551-20261201/cas-ichthyology-150.551.zip",
+      "sha256": "e241d0fa9fda91fe25c1a045e3892820e3993d27491e6d3e013eacf419435b09",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-review-queue-v1.jsonl",
+      "sha256": "b307ddb940431c3adbd2a68a45d15066e42118cfeec5cc0e4d3db9a50d424351",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-cas-banay-gbif-hosted-records-20261202/gbif-exact-search-responses.json",
+      "sha256": "ca5922a7c82e07c8fbbe93beecacc0f8326c6ddc1f950f414adb2a44346d0722",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-cas-banay-direct-portal-20261202/portal-record-responses.json",
+      "sha256": "4b08108fcacf483c20db578c0f51ebd156ae43c92043aa09bfea3af3581f9c64",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-cas-banay-direct-portal-20261202/portal-image-filter-responses.json",
+      "sha256": "237def6baebd83aeca16d078199b7456dabd8fd006133736b35a57369931b2f1",
+      "gitIgnored": true
+    }
+  ],
+  "method": {
+    "collectionPortal": "https://specify-portal.calacademy.org/ich/",
+    "termsPage": "https://www.calacademy.org/scientists/ichthyology-collections",
+    "selection": "Select the two held rows from the pinned CAS archive; identify each in the public Specify portal using the source catalog number and its SU/CAS-SU collection code, then run an image-only portal filter.",
+    "requests": {
+      "exactRecordSearches": 2,
+      "imageOnlySearches": 2
+    },
+    "fieldsCompared": [
+      "localityName/locality",
+      "water-body field",
+      "province",
+      "coordinate-uncertainty value and unit"
+    ],
+    "privacyHandling": "Catalog numbers, internal portal IDs, full response records, and all coordinates remain in Git-ignored raw responses. The tracked report contains only aggregate field checks.",
+    "imageHandling": "Only the portal image-presence filter was queried. No specimen image was opened, downloaded, copied, or redistributed.",
+    "reuseTerms": "CAS states collection data/images are generally for non-profit research, education, and conservation; no commercial use without express written consent; no repackaging, resale, or redistribution. This portal review does not grant Bangwit publication rights."
+  },
+  "findings": {
+    "exactPortalRecordsMatched": 2,
+    "allSelectedLocalityWaterbodyProvinceAndUncertaintyFieldsMatchPublisherArchive": true,
+    "recordsWithPopulatedCollectionRemarks": 0,
+    "recordsWithPopulatedDeterminationRemarks": 0,
+    "recordsWithPopulatedDatum": 0,
+    "recordsWithImageField": 0,
+    "recordsReturnedByImageOnlyFilter": 0,
+    "perRecordChecks": [
+      {
+        "recordIndex": 1,
+        "uniqueCodeAndCatalogMatch": true,
+        "publisherFieldMatches": {
+          "locality": true,
+          "waterBody": true,
+          "province": true,
+          "uncertainty": true
+        },
+        "collectionRemarksPopulated": false,
+        "determinationRemarksPopulated": false,
+        "datumPopulated": false,
+        "imageFieldPopulated": false,
+        "imageOnlyQueryResultCount": 0
+      },
+      {
+        "recordIndex": 2,
+        "uniqueCodeAndCatalogMatch": true,
+        "publisherFieldMatches": {
+          "locality": true,
+          "waterBody": true,
+          "province": true,
+          "uncertainty": true
+        },
+        "collectionRemarksPopulated": false,
+        "determinationRemarksPopulated": false,
+        "datumPopulated": false,
+        "imageFieldPopulated": false,
+        "imageOnlyQueryResultCount": 0
+      }
+    ],
+    "labelImageOrAdditionalPrimaryLocalityEvidenceFound": false
+  },
+  "interpretation": [
+    "The portal returns one exact SU collection record for each selected catalog item. Its locality, water-body, province, and uncertainty fields match the version-pinned CAS publisher archive; this repeats source data rather than independently resolving the named river.",
+    "The returned records have no populated collection-remarks, determination-remarks, or datum fields, and the public image-only filter returns no result for either item. No label image or additional collection note was found in this portal route.",
+    "A zero image-filter result is limited to this public portal query. It does not prove that an uncataloged label image or another internal/provider image route does not exist.",
+    "The CAS collection page restricts redistribution and commercial reuse. No data or images were copied to the app, and no publication approval is inferred from the public search result or GBIF CC0 metadata."
+  ],
+  "decision": {
+    "BanayRiverAssignmentChanged": false,
+    "ProvinceAssignmentChanged": false,
+    "GeometryAdded": false,
+    "OccurrenceRowsAdded": 0,
+    "SpeciesAssertionsAdded": 0,
+    "PublicProjectionChanged": false,
+    "PublicationApproval": false,
+    "allRecordsRemainResearchOnly": true
+  },
+  "limitations": [
+    "The portal is an online collection database record, not an inspection of a physical specimen label or a separate georeferencing source.",
+    "The exact public portal query and response snapshot are retained only in Git-ignored research storage; catalog IDs and coordinates are excluded from this tracked report.",
+    "CAS's official terms prohibit repackaging and redistribution without permission; no app-facing use is approved by this review."
+  ],
+  "nextActions": [
+    "Keep both records research-only and unassigned to Banay River, Laguna, or NCR.",
+    "Do not reuse CAS record content or images in Bangwit without resolving the publisher-specific redistribution terms; continue the next independent CALABARZON fish/waterbody source task."
+  ]
+}
