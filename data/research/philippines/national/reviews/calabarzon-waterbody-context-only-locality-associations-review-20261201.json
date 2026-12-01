@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-waterbody-context-only-locality-associations-review-20261201",
+  "reviewedOn": "2026-12-01",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "unit-association-reconciled;source-facts-not-reverified;research-only",
+  "question": "What does the selected CALABARZON waterbody ledger actually say about the 22 denominator units linked only by non-exact locality/context relationships?",
+  "sourceIds": [
+    "calabarzon-rpfp-2017-2046-critical-watersheds-table-3-11",
+    "denr-bmb-inland-wetlands-atlas-2016",
+    "denr-calabarzon-matandang-sabang-wcva-presentation-2025",
+    "denr-dao-2025-28-classified-waterbodies",
+    "dpwh-2022-principal-river-basins-annex-d2",
+    "dpwh-2025-catanauan-river-package-b-flood-control",
+    "emb-iyam-dumacaa-profile",
+    "emb-national-sober-2016-2021-silongin-river",
+    "nfrdi-tayabas-bay-fisheries-assessment-2018",
+    "nfrdi-tayabas-bay-profile",
+    "psa-calabarzon-municipalities-list",
+    "quezon-pdrrmo-2026-flood-advisory-14-watercourses",
+    "quezon-province-tourism-directory"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/calabarzon-scope.json",
+      "sha256": "0c327893f8a0540846d8bcd78b38a3df17176e064939fd9e3b5c031367245ec3"
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-administrative-denominator-reconciliation-20261117.json",
+      "sha256": "0688d4bf58dd848571c23cbc09f2bbb71244aace0f5842bb59ee473f483f7ce0"
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-waterbody-lead-locality-coverage-audit-20261201.json",
+      "sha256": "83fee653d5c87e8e17e43fbab2bd2b4d31e9a3c6fa9f563d186def181d7738c4"
+    },
+    {
+      "path": "data/research/philippines/sources.json",
+      "sha256": "1f355950023197423c47e308856e7713f8901cf058bbf099f1c6aa62d7cf879b"
+    }
+  ],
+  "method": {
+    "denominator": "The 5-province, 120-municipality, 21-component-city and separately assigned Lucena City working denominator in the 17 November PSA reconciliation.",
+    "exactRelationshipRule": "Only a municipalityId/cityId association whose relationship is exactly source-described-locality counts in this ledger audit. Planning clusters, watershed assessment areas, city context, atlas/historical locality labels and reach-unverified crosswalks remain separate context categories.",
+    "reviewScope": "Recomputed associations from the selected 164-lead CALABARZON scope and matched them to the 142-unit working denominator. Checked that every referenced source ID exists in the shared registry. This reconciles ledger labels and links; it does not independently re-read the source publications or validate fish localities."
+  },
+  "findings": {
+    "counts": {
+      "denominatorUnits": 142,
+      "unitsWithAnyMunicipalityOrCityAssociation": 69,
+      "unitsWithExactSourceDescribedLocalityAssociation": 47,
+      "contextOnlyUnitsWithoutExactRelationship": 22,
+      "unitsWithoutAnyMunicipalityOrCityAssociation": 73,
+      "waterbodyResearchLeads": 164,
+      "sourceIdsChecked": 13,
+      "unknownSourceIds": 0
+    },
+    "contextOnlyUnitCountsByProvinceOrGrouping": {
+      "Batangas": 9,
+      "Laguna": 3,
+      "Quezon": 9,
+      "separately assigned": 1
+    },
+    "relationshipBreakdown": {
+      "source-described-planning-cluster": {
+        "associationCount": 9,
+        "unitCount": 9,
+        "waterbodyCount": 1
+      },
+      "historical-atlas-listed-locality": {
+        "associationCount": 4,
+        "unitCount": 4,
+        "waterbodyCount": 1
+      },
+      "source-described-watershed-assessment-area": {
+        "associationCount": 3,
+        "unitCount": 3,
+        "waterbodyCount": 1
+      },
+      "official-Atlas-river-name-and-locality-crosswalk-to-historical-advisory;exact-reach-unverified;DPWH-basin-not-merged": {
+        "associationCount": 3,
+        "unitCount": 3,
+        "waterbodyCount": 1
+      },
+      "atlas-named-river-and-municipality-context": {
+        "associationCount": 1,
+        "unitCount": 1,
+        "waterbodyCount": 1
+      },
+      "official-river-name-locality-crosswalked-to-advisory-at-San-Andres-level;reach-unverified": {
+        "associationCount": 1,
+        "unitCount": 1,
+        "waterbodyCount": 1
+      },
+      "official-EMB-waterbody-name-and-municipality-context": {
+        "associationCount": 1,
+        "unitCount": 1,
+        "waterbodyCount": 1
+      },
+      "historical-report-source-described-locality;reach-unverified": {
+        "associationCount": 1,
+        "unitCount": 1,
+        "waterbodyCount": 1
+      },
+      "river-city": {
+        "associationCount": 2,
+        "unitCount": 1,
+        "waterbodyCount": 2
+      },
+      "coastal-city": {
+        "associationCount": 1,
+        "unitCount": 1,
+        "waterbodyCount": 1
+      }
+    },
+    "contextOnlyUnits": [
+      {
+        "name": "Agoncillo",
+        "psgcCode": "0401001000",
+        "level": "municipality",
+        "province": "Batangas",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-taal-lake",
+            "waterbodyName": "Taal Lake",
+            "relationship": "source-described-planning-cluster",
+            "sourceIds": [
+              "calabarzon-rpfp-2017-2046-critical-watersheds-table-3-11",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Alitagtag",
+        "psgcCode": "0401002000",
+        "level": "municipality",
+        "province": "Batangas",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-taal-lake",
+            "waterbodyName": "Taal Lake",
+            "relationship": "source-described-planning-cluster",
+            "sourceIds": [
+              "calabarzon-rpfp-2017-2046-critical-watersheds-table-3-11",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Balete",
+        "psgcCode": "0401004000",
+        "level": "municipality",
+        "province": "Batangas",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-taal-lake",
+            "waterbodyName": "Taal Lake",
+            "relationship": "source-described-planning-cluster",
+            "sourceIds": [
+              "calabarzon-rpfp-2017-2046-critical-watersheds-table-3-11",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cuenca",
+        "psgcCode": "0401009000",
+        "level": "municipality",
+        "province": "Batangas",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-taal-lake",
+            "waterbodyName": "Taal Lake",
+            "relationship": "source-described-planning-cluster",
+            "sourceIds": [
+              "calabarzon-rpfp-2017-2046-critical-watersheds-table-3-11",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Laurel",
+        "psgcCode": "0401011000",
+        "level": "municipality",
+        "province": "Batangas",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-taal-lake",
+            "waterbodyName": "Taal Lake",
+            "relationship": "source-described-planning-cluster",
+            "sourceIds": [
+              "calabarzon-rpfp-2017-2046-critical-watersheds-table-3-11",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Lemery",
+        "psgcCode": "0401012000",
+        "level": "municipality",
+        "province": "Batangas",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-taal-lake",
+            "waterbodyName": "Taal Lake",
+            "relationship": "source-described-planning-cluster",
+            "sourceIds": [
+              "calabarzon-rpfp-2017-2046-critical-watersheds-table-3-11",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Mataasnakahoy",
+        "psgcCode": "0401018000",
+        "level": "municipality",
+        "province": "Batangas",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-taal-lake",
+            "waterbodyName": "Taal Lake",
+            "relationship": "source-described-planning-cluster",
+            "sourceIds": [
+              "calabarzon-rpfp-2017-2046-critical-watersheds-table-3-11",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Santa Teresita",
+        "psgcCode": "0401027000",
+        "level": "municipality",
+        "province": "Batangas",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-taal-lake",
+            "waterbodyName": "Taal Lake",
+            "relationship": "source-described-planning-cluster",
+            "sourceIds": [
+              "calabarzon-rpfp-2017-2046-critical-watersheds-table-3-11",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Taal",
+        "psgcCode": "0401029000",
+        "level": "municipality",
+        "province": "Batangas",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-taal-lake",
+            "waterbodyName": "Taal Lake",
+            "relationship": "source-described-planning-cluster",
+            "sourceIds": [
+              "calabarzon-rpfp-2017-2046-critical-watersheds-table-3-11",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Famy",
+        "psgcCode": "0403408000",
+        "level": "municipality",
+        "province": "Laguna",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-labayat-river-quezon-laguna",
+            "waterbodyName": "Labayat River",
+            "relationship": "historical-atlas-listed-locality",
+            "sourceIds": [
+              "denr-bmb-inland-wetlands-atlas-2016",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Santa Maria",
+        "psgcCode": "0403427000",
+        "level": "municipality",
+        "province": "Laguna",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-labayat-river-quezon-laguna",
+            "waterbodyName": "Labayat River",
+            "relationship": "historical-atlas-listed-locality",
+            "sourceIds": [
+              "denr-bmb-inland-wetlands-atlas-2016",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Siniloan",
+        "psgcCode": "0403429000",
+        "level": "municipality",
+        "province": "Laguna",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-labayat-river-quezon-laguna",
+            "waterbodyName": "Labayat River",
+            "relationship": "historical-atlas-listed-locality",
+            "sourceIds": [
+              "denr-bmb-inland-wetlands-atlas-2016",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Buenavista",
+        "psgcCode": "0405605000",
+        "level": "municipality",
+        "province": "Quezon",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-matandang-sabang-river-watershed-quezon",
+            "waterbodyName": "Matandang Sabang River Watershed",
+            "relationship": "source-described-watershed-assessment-area",
+            "sourceIds": [
+              "denr-calabarzon-matandang-sabang-wcva-presentation-2025"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Burdeos",
+        "psgcCode": "0405606000",
+        "level": "municipality",
+        "province": "Quezon",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-anibawan-river-quezon",
+            "waterbodyName": "Anibawan River",
+            "relationship": "official-Atlas-river-name-and-locality-crosswalk-to-historical-advisory;exact-reach-unverified;DPWH-basin-not-merged",
+            "sourceIds": [
+              "denr-bmb-inland-wetlands-atlas-2016",
+              "dpwh-2022-principal-river-basins-annex-d2",
+              "quezon-pdrrmo-2026-flood-advisory-14-watercourses"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Catanauan",
+        "psgcCode": "0405610000",
+        "level": "municipality",
+        "province": "Quezon",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-catanauan-river-quezon",
+            "waterbodyName": "Catanauan River",
+            "relationship": "atlas-named-river-and-municipality-context",
+            "sourceIds": [
+              "denr-bmb-inland-wetlands-atlas-2016",
+              "dpwh-2025-catanauan-river-package-b-flood-control",
+              "quezon-pdrrmo-2026-flood-advisory-14-watercourses"
+            ]
+          },
+          {
+            "waterbodyId": "ph-wb-matandang-sabang-river-watershed-quezon",
+            "waterbodyName": "Matandang Sabang River Watershed",
+            "relationship": "source-described-watershed-assessment-area",
+            "sourceIds": [
+              "denr-calabarzon-matandang-sabang-wcva-presentation-2025"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "General Luna",
+        "psgcCode": "0405616000",
+        "level": "municipality",
+        "province": "Quezon",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-matandang-sabang-river-watershed-quezon",
+            "waterbodyName": "Matandang Sabang River Watershed",
+            "relationship": "source-described-watershed-assessment-area",
+            "sourceIds": [
+              "denr-calabarzon-matandang-sabang-wcva-presentation-2025"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Panukulan",
+        "psgcCode": "0405631000",
+        "level": "municipality",
+        "province": "Quezon",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-anibawan-river-quezon",
+            "waterbodyName": "Anibawan River",
+            "relationship": "official-Atlas-river-name-and-locality-crosswalk-to-historical-advisory;exact-reach-unverified;DPWH-basin-not-merged",
+            "sourceIds": [
+              "denr-bmb-inland-wetlands-atlas-2016",
+              "dpwh-2022-principal-river-basins-annex-d2",
+              "quezon-pdrrmo-2026-flood-advisory-14-watercourses"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Polillo",
+        "psgcCode": "0405636000",
+        "level": "municipality",
+        "province": "Quezon",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-anibawan-river-quezon",
+            "waterbodyName": "Anibawan River",
+            "relationship": "official-Atlas-river-name-and-locality-crosswalk-to-historical-advisory;exact-reach-unverified;DPWH-basin-not-merged",
+            "sourceIds": [
+              "denr-bmb-inland-wetlands-atlas-2016",
+              "dpwh-2022-principal-river-basins-annex-d2",
+              "quezon-pdrrmo-2026-flood-advisory-14-watercourses"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Real",
+        "psgcCode": "0405638000",
+        "level": "municipality",
+        "province": "Quezon",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-labayat-river-quezon-laguna",
+            "waterbodyName": "Labayat River",
+            "relationship": "historical-atlas-listed-locality",
+            "sourceIds": [
+              "denr-bmb-inland-wetlands-atlas-2016",
+              "psa-calabarzon-municipalities-list"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "San Andres",
+        "psgcCode": "0405640000",
+        "level": "municipality",
+        "province": "Quezon",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-yabahan-river-quezon",
+            "waterbodyName": "Yabahan River",
+            "relationship": "official-river-name-locality-crosswalked-to-advisory-at-San-Andres-level;reach-unverified",
+            "sourceIds": [
+              "denr-dao-2025-28-classified-waterbodies",
+              "emb-national-sober-2016-2021-silongin-river",
+              "quezon-pdrrmo-2026-flood-advisory-14-watercourses"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "San Francisco",
+        "psgcCode": "0405642000",
+        "level": "municipality",
+        "province": "Quezon",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-silongin-river-san-francisco-quezon",
+            "waterbodyName": "Silongin River",
+            "relationship": "official-EMB-waterbody-name-and-municipality-context",
+            "sourceIds": [
+              "emb-national-sober-2016-2021-silongin-river",
+              "quezon-province-tourism-directory"
+            ]
+          },
+          {
+            "waterbodyId": "ph-wb-yabahan-river-quezon",
+            "waterbodyName": "Yabahan River",
+            "relationship": "historical-report-source-described-locality;reach-unverified",
+            "sourceIds": [
+              "emb-national-sober-2016-2021-silongin-river"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "City of Lucena",
+        "psgcCode": "0431200000",
+        "level": "city",
+        "province": "separately assigned",
+        "associations": [
+          {
+            "waterbodyId": "ph-wb-dumacaa-lucena-river",
+            "waterbodyName": "Dumacaa River",
+            "relationship": "river-city",
+            "sourceIds": [
+              "emb-iyam-dumacaa-profile"
+            ]
+          },
+          {
+            "waterbodyId": "ph-wb-iyam-lucena-river",
+            "waterbodyName": "Iyam River",
+            "relationship": "river-city",
+            "sourceIds": [
+              "emb-iyam-dumacaa-profile"
+            ]
+          },
+          {
+            "waterbodyId": "ph-wb-tayabas-bay",
+            "waterbodyName": "Tayabas Bay",
+            "relationship": "coastal-city",
+            "sourceIds": [
+              "nfrdi-tayabas-bay-fisheries-assessment-2018",
+              "nfrdi-tayabas-bay-profile"
+            ]
+          }
+        ]
+      }
+    ],
+    "interpretation": [
+      "The 22 units have a municipality/city-coded waterbody association, but none has an association labeled exactly source-described-locality in this scope snapshot.",
+      "The associations remain useful discovery and geographic-context leads; they are not evidence that fish were observed or caught in the named municipality, nor do they establish waterbody boundaries or permission to fish.",
+      "The remaining 73 units have no municipality/city code association in this selected lead set; that is an inventory gap, not evidence of biological absence or of no waterbody."
+    ]
+  },
+  "decision": {
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "scopeWaterbodyRowsChanged": false,
+    "geometryAdded": false,
+    "publicProjectionChanged": false,
+    "publicationApproval": false,
+    "rationale": "This follow-up closes only the review of 22 non-exact locality/context associations. Existing relationships are retained as context; no fish-distribution or biological-completeness claim is made."
+  },
+  "limitations": [
+    "The working administrative denominator still awaits row-level verification against the PSA 3Q 2026 workbook.",
+    "The 164 scoped waters are selected research leads, not a complete CALABARZON waterbody inventory.",
+    "The review validates current ledger relationships and source-registry IDs only; underlying publications and any reach geometry require their own source and locality review before a relationship can be strengthened.",
+    "A missing source-described-locality edge is not evidence of absence."
+  ],
+  "nextActions": [
+    "Continue source discovery for the 73 denominator units with no municipality/city code association; do not call them biologically unsurveyed without checking source literature.",
+    "For the 22 context-only units, only strengthen a relationship after a separate source review supports the more precise locality claim.",
+    "Keep CALABARZON and Luzon incomplete until all regional source and waterbody coverage gates are met."
+  ]
+}
