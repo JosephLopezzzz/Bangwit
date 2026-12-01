@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-cas-banay-gbif-hosted-records-review-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "exact-gbif-hosted-records-and-verbatim-compared;interpreted-datum-not-present-in-verbatim;no-media-indexed;locality-unresolved;research-only",
+  "question": "Does GBIF's hosted CAS route provide extra source or label evidence that resolves the two held Banay locality records?",
+  "sourceIds": [
+    "calacademy-cas-ichthyology-gbif-dataset-efh2ib"
+  ],
+  "inputArtifacts": [
+    "data/research/philippines/national/reviews/calabarzon-cas-banay-georeference-remarks-review-20261202.json"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/raw/national/cas-ipt-ichthyology-150.551-20261201/cas-ichthyology-150.551.zip",
+      "sha256": "e241d0fa9fda91fe25c1a045e3892820e3993d27491e6d3e013eacf419435b09",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-review-queue-v1.jsonl",
+      "sha256": "b307ddb940431c3adbd2a68a45d15066e42118cfeec5cc0e4d3db9a50d424351",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-cas-banay-georeference-remarks-review-20261202.json",
+      "sha256": "e8da3202083a9e4eb1538894bf003c60bc00c86d5f9cc380875e3c0d26ca3815",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-cas-banay-gbif-hosted-records-20261202/gbif-exact-search-responses.json",
+      "sha256": "ca5922a7c82e07c8fbbe93beecacc0f8326c6ddc1f950f414adb2a44346d0722",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-cas-banay-gbif-hosted-records-20261202/gbif-verbatim-responses.json",
+      "sha256": "2dd5d92e90f41f419c7ba6988897a6167d27ffe48ea678ca89c920374f7c6ecf",
+      "gitIgnored": true
+    }
+  ],
+  "method": {
+    "publisherArchive": "California Academy of Sciences, CAS Ichthyology DwC-A v150.551",
+    "providerRoute": "GBIF Occurrence API exact dataset/occurrence search followed by the documented occurrence verbatim endpoint",
+    "apiDocumentation": "https://techdocs.gbif.org/en/openapi/v1/occurrence",
+    "selection": "Reuse only the two rows flagged by the prior boundary-uncertainty screen; exact source occurrence identifiers were matched against the pinned publisher archive and then queried in the same GBIF dataset.",
+    "requests": {
+      "exactSearches": 2,
+      "verbatimFetches": 2
+    },
+    "fieldsCompared": [
+      "stateProvince",
+      "locality",
+      "waterBody",
+      "eventDate",
+      "coordinateUncertaintyInMeters",
+      "georeferenceProtocol",
+      "georeferenceRemarks"
+    ],
+    "privacyHandling": "Occurrence identifiers, GBIF keys, catalogue values, verbatim remarks, and coordinates remain only in ignored raw responses; none are copied into this tracked report.",
+    "sourceRights": "The publisher archive declares CC0-1.0. This bounded metadata review is not approval to publish app rows or coordinates."
+  },
+  "findings": {
+    "exactRecordsMatched": 2,
+    "publisherGeographicAndGeoreferenceFieldsMatchGbifVerbatim": true,
+    "publisherAndGbifVerbatimDatumAbsent": true,
+    "gbifInterpretedDatumValues": [
+      "WGS84"
+    ],
+    "gbifMediaCounts": [
+      0
+    ],
+    "perRecordFieldComparisons": [
+      {
+        "recordIndex": 1,
+        "exactDatasetOccurrenceMatch": true,
+        "publisherFieldsMatchingGbifVerbatim": {
+          "stateProvince": true,
+          "locality": true,
+          "waterBody": true,
+          "eventDate": true,
+          "coordinateUncertaintyInMeters": true,
+          "georeferenceProtocol": true,
+          "georeferenceRemarks": true
+        },
+        "publisherDatumMissing": true,
+        "gbifVerbatimDatumMissing": true,
+        "gbifInterpretedDatum": "WGS84",
+        "gbifMediaCount": 0
+      },
+      {
+        "recordIndex": 2,
+        "exactDatasetOccurrenceMatch": true,
+        "publisherFieldsMatchingGbifVerbatim": {
+          "stateProvince": true,
+          "locality": true,
+          "waterBody": true,
+          "eventDate": true,
+          "coordinateUncertaintyInMeters": true,
+          "georeferenceProtocol": true,
+          "georeferenceRemarks": true
+        },
+        "publisherDatumMissing": true,
+        "gbifVerbatimDatumMissing": true,
+        "gbifInterpretedDatum": "WGS84",
+        "gbifMediaCount": 0
+      }
+    ],
+    "additionalLabelOrCollectionNoteEvidenceFound": false,
+    "gbifVerbatimAddsPrimaryLocalitySupport": false
+  },
+  "interpretation": [
+    "The two exact GBIF records return source-locality, waterbody, date, uncertainty, and georeference fields that match the pinned CAS archive's values. The GBIF verbatim route therefore supplies no new primary locality evidence.",
+    "The original CAS archive and GBIF verbatim record both omit geodeticDatum, while the GBIF interpreted search result supplies WGS84. Treat that as a GBIF interpretation, not a datum stated in the publisher's original record.",
+    "GBIF reports no attached occurrence media for these records. This does not prove that images are unavailable through a direct CAS collection page or another route.",
+    "GBIF indexing is a hosted representation of the publisher records, not an independent examination of specimens, labels, or collection notes."
+  ],
+  "decision": {
+    "BanayRiverAssignmentChanged": false,
+    "ProvinceAssignmentChanged": false,
+    "GeometryAdded": false,
+    "OccurrenceRowsAdded": 0,
+    "SpeciesAssertionsAdded": 0,
+    "PublicProjectionChanged": false,
+    "PublicationApproval": false,
+    "allRecordsRemainResearchOnly": true
+  },
+  "limitations": [
+    "This API comparison checks GBIF's indexed and verbatim representations only; it does not inspect the physical specimens or original labels.",
+    "A zero media count in GBIF is not evidence that a collection image is absent from CAS or another provider.",
+    "The georeference note already documented in the parent review explicitly leaves the named river unresolved; no new primary evidence was found here."
+  ],
+  "nextActions": [
+    "Keep both records research-only and unassigned to a confirmed waterbody or province.",
+    "Check the direct CAS collection-record route for a label image or primary collection note; if none is publicly available, retain the unresolved hold and continue other CALABARZON sources."
+  ]
+}
