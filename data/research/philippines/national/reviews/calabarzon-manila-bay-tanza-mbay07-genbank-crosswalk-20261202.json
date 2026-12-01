@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-manila-bay-tanza-mbay07-genbank-crosswalk-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "waterbodyId": "ph-wb-manila-bay",
+  "status": "peer-reviewed-manila-bay-blackchin-tilapia-sample-reviewed;Tanza-and-Paranaque-landings-pooled;GenBank-voucher-locality-conflict;no-Tanza-capture-assignment;research-only",
+  "question": "Do Ordoñez et al. (2015) and GenBank KM212015 establish a blackchin tilapia capture specifically in Tanza, Cavite?",
+  "sourceIds": [
+    "ordonez-et-al-2015-hagonoy-cichlids",
+    "ncbi-genbank-km212015-mbay07"
+  ],
+  "sourceAccess": {
+    "article": {
+      "sourceId": "ordonez-et-al-2015-hagonoy-cichlids",
+      "citation": "Ordoñez, J. F. F., Asis, A. M. J. M., Catacutan, B. J., dela Pena, J., & Santos, M. D. (2015). First report on the occurrence of invasive black-chin tilapia Sarotherodon melanotheron (Ruppell, 1852) in Manila Bay and of Mayan cichlid Cichlasoma urophthalmus (Gunther, 1892) in the Philippines. BioInvasions Records, 4(2), 115–124. https://doi.org/10.3391/bir.2015.4.2.08",
+      "officialPdf": "https://www.reabic.net/journals/bir/2015/2/BIR_2015_Ordonez_etal.pdf",
+      "reviewedSections": "Abstract; Materials and methods; Tanza and Parañaque collection context; barcoding description; limitations; conclusion.",
+      "access": "The official publisher PDF and journal issue page were readable in this review. The article reports Manila Bay specimens collected at landing sites in Tanza, Cavite and Parañaque City on 2013-10-31. The previously logged 2026-11-27 author-copy review remains a dated historical access note.",
+      "license": "The journal policy states CC BY 4.0 for published articles. No figure or photograph was copied or reused."
+    },
+    "genbank": {
+      "sourceId": "ncbi-genbank-km212015-mbay07",
+      "accession": "KM212015.1",
+      "retrieval": "NCBI E-utilities GenBank flatfile retrieved directly and saved in Git-ignored local research storage.",
+      "rawPath": "raw/national/ordonez-mbaysample-genbank-km212015-20261202/KM212015.gb",
+      "rawBytes": 3605,
+      "sha256": "5c1ff072cff8a2f8c40db429a193bf950b178c4ccaeef14b076dfb2adec7c758b"
+    }
+  },
+  "findings": {
+    "paperSampling": {
+      "taxonAsReported": "Sarotherodon melanotheron",
+      "bayGroup": "Manila Bay (MBAY)",
+      "landingLocalities": [
+        "Tanza, Cavite",
+        "Fisherman's Wharf, Parañaque City"
+      ],
+      "landingDate": "2013-10-31",
+      "siteLinkage": "The paper groups the sampled fish under MBAY and does not assign the MBAY07 sample to either landing locality or identify the water where that individual fish was caught. A landing locality is not a capture-water coordinate.",
+      "identification": "The paper reports morphological comparisons and COI barcoding of selected fish, including sample MBAY07. Its abstract still says further genetic work is required to confirm the identifications; retain that source limitation alongside the sequence record."
+    },
+    "sequenceRecord": {
+      "accession": "KM212015.1",
+      "lengthBp": 683,
+      "marker": "Partial mitochondrial cytochrome c oxidase subunit I (COI)",
+      "recordTaxon": "Sarotherodon melanotheron",
+      "sampleLabel": "MBAY07",
+      "identifiedBy": "Juny F. Ordonez",
+      "genbankGeoLocName": "Philippines: Manila, Manila City, National Capital Region",
+      "localityDiscrepancy": "The sequence record's Manila City locality does not identify the Tanza landing site, and the article does not provide a sample-level crosswalk between MBAY07 and its Tanza versus Parañaque landings. Do not interpret the voucher/sample label as a museum accession or as proof of a wild capture point."
+    },
+    "coordinateAssessment": "The longitude printed beside the Tanza landing site was malformed in the retrieved article text and was not converted into coordinates. Neither the article nor the GenBank record gives a defensible MBAY07 capture-water point."
+  },
+  "decision": {
+    "historicalManilaBayGroupEvidenceRetained": true,
+    "TanzaSpecificCaptureAssertionsAdded": 0,
+    "CaviteSiteAssignmentsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "geometryAdded": false,
+    "publicAppRowsAdded": 0,
+    "speciesImagesAdded": 0,
+    "dietOrBaitClaimsAdded": 0,
+    "currentPresenceInferred": false,
+    "publicationApproval": false,
+    "regionalBaselineComplete": false,
+    "disposition": "Retain as historical, pooled Manila Bay sample evidence with a linked public COI accession. Hold any Tanza-specific occurrence until the MBAY07-to-landing/capture-site crosswalk is independently resolved."
+  },
+  "nonClaims": [
+    "The paper does not assign MBAY07 specifically to Tanza or Parañaque.",
+    "A fish landed in Tanza is not necessarily a fish captured in Tanza municipal waters.",
+    "The GenBank Manila City locality does not validate the paper's Tanza landing coordinate or establish a capture point.",
+    "This historical record does not establish current presence, abundance, catchability, safety, access, legality, or diet/bait advice.",
+    "The sequence accession and paper provide no independently verified museum collection number or item-specific photo reuse right."
+  ],
+  "nextActions": [
+    "Keep the MBAY07 record in the shared Manila Bay evidence lane and exclude it from Tanza-specific public occurrence rows.",
+    "Continue seeking a published sample ledger, repository catalog record, or independent field survey that links a taxon to a dated Tanza capture site; do not infer the link from landing-site labels."
+  ]
+}

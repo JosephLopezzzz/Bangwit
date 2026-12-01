@@ -3,7 +3,7 @@
   "checkedOn": "2026-12-02",
   "status": "research-only-source-registry",
   "scope": "National acquisition references, freshwater spatial-source leads, shared Manila Bay marine evidence, MIMAROPA/CALABARZON/Central Luzon identity and inland-water source reviews, and Mindanao regional freshwater survey reviews. Listing is not blanket publication approval; explicitly named projection batches have separate field-level decisions.",
-  "sourceCount": 1334,
+  "sourceCount": 1335,
   "sources": [
     {
       "id": "aoyama-et-al-2015-cagayan-glass-eel-recruitment",
@@ -44848,18 +44848,22 @@
       "provider": "BioInvasions Records; Ordoñez, Asis, Catacutan, dela Pena, and Santos",
       "url": "https://doi.org/10.3391/bir.2015.4.2.08",
       "additionalUrls": [
-        "https://reabic.net/journals/bir/2015/Issue2.aspx"
+        "https://reabic.net/journals/bir/2015/Issue2.aspx",
+        "https://www.reabic.net/journals/bir/2015/2/BIR_2015_Ordonez_etal.pdf"
       ],
-      "role": "Peer-reviewed 2015 fish report with Hagonoy, Bulacan taxon claims. The blackchin tilapia samples from San Sebastian were collected from a local public market, and Mayan-cichlid specimens were collected from connected fishponds; these methods do not establish capture from the EMB-listed Hagonoy River.",
-      "checkedOn": "2026-11-27",
+      "role": "Peer-reviewed 2015 Manila Bay report with historical blackchin tilapia claims, including fish sampled at Tanza and Parañaque landing sites. The MBAY sample group and GenBank sample label MBAY07 are not crosswalked to one landing locality or a capture waterbody.",
+      "checkedOn": "2026-12-02",
       "sourceYear": 2015,
       "citation": "Ordoñez, J. F. F., Asis, A. M. J. M., Catacutan, B. J., dela Pena, J., & Santos, M. D. (2015). First report on the occurrence of invasive black-chin tilapia Sarotherodon melanotheron (Ruppell, 1852) in Manila Bay and of Mayan cichlid Cichlasoma urophthalmus (Gunther, 1892) in the Philippines. BioInvasions Records, 4(2), 115–124. https://doi.org/10.3391/bir.2015.4.2.08",
       "access": {
-        "status": "official-REABIC-issue-page-reviewed;linked-article-PDF-404;full-text-methods-reviewed-via-author-upload",
+        "status": "official-REABIC-issue-page-and-linked-article-PDF-reviewed;Tanza-and-Paranaque-samples-pooled;MBAY07-GenBank-accession-crosschecked;research-only",
         "reviewFiles": [
-          "national/reviews/central-luzon-hagonoy-cichlid-paper-locality-screen-20261127.json"
+          "national/reviews/central-luzon-hagonoy-cichlid-paper-locality-screen-20261127.json",
+          "national/reviews/calabarzon-manila-bay-tanza-mbay07-genbank-crosswalk-20261202.json"
         ],
-        "reviewedSections": "Abstract; Materials and methods; Hagonoy sample descriptions; taxonomic limitations; conclusion."
+        "reviewedSections": "Abstract; Materials and methods; Tanza and Parañaque collection context; barcoding description; taxonomic limitations; conclusion.",
+        "fullTextRetrieved": true,
+        "checkedOn": "2026-12-02"
       },
       "reuse": {
         "metadata": "Retain full attribution, DOI, publication details, and separate collection-context caveats.",
@@ -44869,12 +44873,15 @@
       "publicationApproval": false,
       "license": "CC BY 4.0 (journal policy)",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "researchStatus": "central-luzon;bulacan;hagonoy;blackchin-tilapia;mayan-cichlid;market-and-pond-samples;river-site-unresolved;research-only",
+      "researchStatus": "manila-bay;historical-2013-sampling;Tanza-and-Paranaque-landings-pooled;MBAY07-GenBank-crosschecked;site-and-capture-waterbody-unresolved;research-only",
       "caveats": [
         "The abstract describes blackchin tilapia in a Hagonoy river tributary, but the methods locate the Hagonoy samples at a local public market and do not identify the fish capture waterbody.",
         "The Mayan-cichlid samples were captured in fishponds connected to river tributaries, not documented as river captures.",
         "The authors state that further genetic work is required for taxonomic confirmation; reported competition impacts are anecdotal rather than empirically verified.",
-        "Do not use the public-market coordinate as a wild-fish observation point or assign either taxon to a named river reach."
+        "Do not use the public-market coordinate as a wild-fish observation point or assign either taxon to a named river reach.",
+        "The article groups samples from Tanza and Parañaque as Manila Bay (MBAY) and does not map MBAY07 to either landing site or to an individual capture waterbody.",
+        "GenBank KM212015.1 identifies the voucher/sample label MBAY07 but its geo_loc_name is Manila City, National Capital Region; this does not establish a Tanza occurrence.",
+        "The longitude printed for the Tanza landing location was malformed in the retrieved article text and is not used as a coordinate."
       ]
     },
     {
@@ -46673,6 +46680,41 @@
       "caveats": [
         "The paper supports generic/type nomenclature only; it does not explicitly cross-reference the exact unassessed WoRMS source record to an accepted Aphia record.",
         "No specimen, occurrence, locality, or habitat evidence is drawn from this taxonomic paper."
+      ]
+    },
+    {
+      "id": "ncbi-genbank-km212015-mbay07",
+      "title": "NCBI GenBank accession KM212015.1: Sarotherodon melanotheron voucher/sample label MBAY07, partial COI sequence",
+      "provider": "NCBI GenBank",
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/KM212015",
+      "role": "Primary sequence record for the paper-linked MBAY07 sample label. The record reports Manila City, National Capital Region; it does not resolve the sample to the paper’s Tanza or Parañaque landing site or to a wild capture point.",
+      "checkedOn": "2026-12-02",
+      "sourceYear": 2015,
+      "citation": "NCBI GenBank. KM212015.1, Sarotherodon melanotheron voucher MBAY07 cytochrome oxidase subunit 1 (COI) gene, partial cds; mitochondrial. Retrieved 2026-12-02.",
+      "access": {
+        "status": "direct-NCBI-E-utilities-GenBank-flatfile-retrieved;683bp-partial-COI;voucher-label-and-submitter-locality-reviewed;research-only",
+        "reviewFiles": [
+          "national/reviews/calabarzon-manila-bay-tanza-mbay07-genbank-crosswalk-20261202.json"
+        ],
+        "accession": "KM212015.1",
+        "rawPath": "raw/national/ordonez-mbaysample-genbank-km212015-20261202/KM212015.gb",
+        "rawBytes": 3605,
+        "rawSha256": "5c1ff072cff8a2f8c40db429a193bf950b178c4ccaeef14b076dfb2adec7c758b",
+        "fullTextRetrieved": true
+      },
+      "reuse": {
+        "metadata": "Accession, sequence length, marker, voucher/sample label, identifier and submitted locality are retained with a direct NCBI link.",
+        "raw": "One public GenBank flatfile is kept only in Git-ignored local research storage; it is not copied into application or public projection data.",
+        "content": "NCBI states GenBank data have no general use/distribution restrictions while noting that submitters may claim rights. No application projection or site-specific occurrence reuse is approved."
+      },
+      "publicationApproval": false,
+      "license": null,
+      "licenseUrl": "https://www.ncbi.nlm.nih.gov/genbank/",
+      "researchStatus": "calabarzon;shared-manila-bay;KM212015.1;blackchin-tilapia;pooled-sample-locality-conflict;no-Tanza-assignment;research-only",
+      "caveats": [
+        "Voucher/sample label MBAY07 is not a verified public museum catalogue number.",
+        "The record’s geo_loc_name is Philippines: Manila, Manila City, National Capital Region; it does not identify Tanza or the fish capture water.",
+        "The NCBI identified_by field names the study author; the sequence record is not an independent taxonomic review."
       ]
     }
   ],
