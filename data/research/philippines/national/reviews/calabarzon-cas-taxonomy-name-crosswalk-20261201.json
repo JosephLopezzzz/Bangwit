@@ -1,0 +1,1312 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-cas-taxonomy-name-crosswalk-20261201",
+  "reviewedOn": "2026-12-01",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "pinned-fish-taxonomy-crosscheck-complete;catalog-unresolved-pairs-held;specimen-identity-unverified;research-only",
+  "question": "Do the 24 CAS-versus-OBIS scientificName differences in the 72 cross-province boundary-flag records map to the same current fish names under Eschmeyer's Catalog of Fishes?",
+  "sourceIds": [
+    "calacademy-catalog-calabarzon-cas-ich-name-crosswalk-20261201",
+    "calacademy-cas-ichthyology-gbif-dataset-efh2ib",
+    "obis-cas-ichthyology-historical"
+  ],
+  "inputArtifacts": [
+    "data/research/philippines/national/reviews/calabarzon-cas-ipt-primary-archive-crosswalk-20261201.json"
+  ],
+  "inputHashes": {
+    "parentArchiveCrosswalk": "5b083cb006d4e6d6f51240ca6ca50ad0cc0b272ef4d8b540e7a8e2af25607d9a",
+    "publisherArchive": "e241d0fa9fda91fe25c1a045e3892820e3993d27491e6d3e013eacf419435b09",
+    "sourceRegistry": "d1c3ac82848923b602017489d71f6e462aa34eef3ef391f6be6e3a75429d33ee",
+    "obisBatches": [
+      {
+        "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-001.json",
+        "sha256": "b37bc302014b43ca84c0167ec82709b2ac6e7ae3d8265afc0a7e34e778a2f569",
+        "gitIgnored": true
+      },
+      {
+        "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-002.json",
+        "sha256": "7af963c0d3e78becc425bbb0c28f9558133b709471363bd235ac948918224e74",
+        "gitIgnored": true
+      },
+      {
+        "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-003.json",
+        "sha256": "567eab74f858d3c98eef7703c3a76f192e216fb3cb5ddca97532978da0bb6215",
+        "gitIgnored": true
+      }
+    ]
+  },
+  "method": {
+    "authority": "California Academy of Sciences, Eschmeyer's Catalog of Fishes Species search.",
+    "endpoint": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatmain.asp",
+    "queryMethod": "HTTP POST with tbl=Species and an exact source-name string; parse exact-heading/current-status records only; retain full HTML responses in ignored research storage.",
+    "comparison": "The 72 collection-qualified CAS and OBIS name fields were joined only to identify mismatches. The tracked report groups duplicate name pairs and contains no occurrenceID, catalog number, locality, date, coordinate, or original record row.",
+    "catalogVersions": [
+      "18 Nov. 2026"
+    ],
+    "sourceNameFields": [
+      "CAS archive scientificName",
+      "OBIS indexed scientificName"
+    ]
+  },
+  "findings": {
+    "comparedRecords": 72,
+    "differentNameRecords": 24,
+    "uniqueNamePairs": 22,
+    "uniqueNameQueries": 44,
+    "pairsWithSharedCurrentNameTarget": 4,
+    "pairsWithDifferentCurrentNameTargets": 1,
+    "pairsWithoutSufficientCatalogEvidence": 17,
+    "recordWeightedRelations": {
+      "sharedCurrentName": 4,
+      "differentCurrentNameTargets": 1,
+      "unresolved": 19
+    }
+  },
+  "interpretation": [
+    "Four of the 22 unique name pairs have a shared current-name target in the Catalog; this supports a nomenclatural crosswalk only, not specimen identification.",
+    "One pair has different current-name targets in the queried Catalog evidence; preserve the disagreement without selecting a name for the specimen.",
+    "Seventeen pairs lack enough exact-heading/current-status evidence from these focused searches. This is an unresolved search result, not evidence that either name is absent or invalid.",
+    "The Catalog result pages report an 18 November 2026 update, while the landing page describes its edition as 20 October 2026; both dates are retained as presented by the publisher."
+  ],
+  "pairReviews": [
+    {
+      "sourceName": "Archamia zosterophora",
+      "indexedName": "Taeniamia zosterophora",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Taeniamia zosterophora"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Arius bilineatus",
+      "indexedName": "Netuma bilineata",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Netuma bilineata"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Creisson janthinopterus",
+      "indexedName": "Acentrogobius janthinopterus",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Acentrogobius janthinopterus"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Ctenogobius criniger",
+      "indexedName": "Yongeichthys criniger",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Dendrophysa russelli",
+      "indexedName": "Dendrophysa russelii",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Dendrophysa russelii"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Euryglossa macrolepis",
+      "indexedName": "Brachirus macrolepis",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Brachirus macrolepis"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Gerres punctatus",
+      "indexedName": "Gerres filamentosus",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [
+        "Gerres filamentosus"
+      ],
+      "indexedCurrentNameTargets": [
+        "Gerres filamentosus"
+      ],
+      "sharedCurrentNameTargets": [
+        "Gerres filamentosus"
+      ],
+      "relation": "catalog-supports-shared-current-name"
+    },
+    {
+      "sourceName": "Glossogobius giurus",
+      "indexedName": "Glossogobius giuris",
+      "recordCount": 2,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Glossogobius giuris"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Gobius ornatus",
+      "indexedName": "Istigobius ornatus",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [
+        "Istigobius ornatus"
+      ],
+      "indexedCurrentNameTargets": [
+        "Istigobius ornatus"
+      ],
+      "sharedCurrentNameTargets": [
+        "Istigobius ornatus"
+      ],
+      "relation": "catalog-supports-shared-current-name"
+    },
+    {
+      "sourceName": "Hemipteronotus pentadactylus",
+      "indexedName": "Iniistius pentadactylus",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Iniistius pentadactylus"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Lactoria cornutus",
+      "indexedName": "Lactoria cornuta",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Lactoria cornuta"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Leiognathus blochi",
+      "indexedName": "Nuchequula blochii",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Nuchequula blochii"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Leiognathus equulus",
+      "indexedName": "Leiognathus equula",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Leiognathus equula"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Moringua robusta",
+      "indexedName": "Moringua raitaborua",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [
+        "Moringua raitaborua"
+      ],
+      "indexedCurrentNameTargets": [
+        "Moringua raitaborua"
+      ],
+      "sharedCurrentNameTargets": [
+        "Moringua raitaborua"
+      ],
+      "relation": "catalog-supports-shared-current-name"
+    },
+    {
+      "sourceName": "Mugil engeli",
+      "indexedName": "Osteomugil engeli",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [
+        "Osteomugil engeli"
+      ],
+      "indexedCurrentNameTargets": [
+        "Osteomugil engeli"
+      ],
+      "sharedCurrentNameTargets": [
+        "Osteomugil engeli"
+      ],
+      "relation": "catalog-supports-shared-current-name"
+    },
+    {
+      "sourceName": "Oligolepis acutipinnis",
+      "indexedName": "Oligolepis acutipennis",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Oligolepis acutipennis"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Pomadasys hasta",
+      "indexedName": "Pomadasys argenteus",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Pomadasys argenteus"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Sebastapistes tristis",
+      "indexedName": "Sebastapistes strongia",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Sebastapistes strongia"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Stolephorus rex",
+      "indexedName": "Stolephorus commersonnii",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [
+        "Stolephorus rex"
+      ],
+      "indexedCurrentNameTargets": [
+        "Stolephorus commersonnii"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-current-name-targets-differ"
+    },
+    {
+      "sourceName": "Therapon jarbua",
+      "indexedName": "Terapon jarbua",
+      "recordCount": 2,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Terapon jarbua"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Tripodichthys blochi",
+      "indexedName": "Tripodichthys blochii",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Tripodichthys blochii"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    },
+    {
+      "sourceName": "Upeneoides tragula",
+      "indexedName": "Upeneus tragula",
+      "recordCount": 1,
+      "sourceCurrentNameTargets": [],
+      "indexedCurrentNameTargets": [
+        "Upeneus tragula"
+      ],
+      "sharedCurrentNameTargets": [],
+      "relation": "catalog-name-relation-unresolved"
+    }
+  ],
+  "querySummaries": [
+    {
+      "queriedName": "Acentrogobius janthinopterus",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 13501,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 4,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Acentrogobius janthinopterus"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/d7528ea96a9d43369a74.html",
+        "sha256": "6887148ac67c3b7453facd812ef9df764a803c522097b854910dcc1a45fbc9b3",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Archamia zosterophora",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 11425,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/a2d033f1da8e9cc50f5f.html",
+        "sha256": "deae5d79db2073733b521141c3c66275371f30ac2e2708027df3967b1722f964",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Arius bilineatus",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 19893,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 6,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/6b1a4db6ea6c3ba1e0a7.html",
+        "sha256": "e7a086d81f581749e7656e73b3b07f84e417f95a88c0927e8baf90ac5e193780",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Brachirus macrolepis",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 9336,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Brachirus macrolepis"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/b1e255ff3a79a5ffaffa.html",
+        "sha256": "10539e650f87bd76585b96c6e40c2645d550ad4281a159c6a4472f6f45a48b8b",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Creisson janthinopterus",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 12001,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 2,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/3c6a153f350719b5d983.html",
+        "sha256": "a2d35fbab98d9b2df4a24da63ea41f5487a9208a00ccfafd854ea984fa492a86",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Ctenogobius criniger",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 10586,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/3d3fed30ef76192d629e.html",
+        "sha256": "0481e6a716a9dd2e5914f972aa04f1f3a0ba362f50a2d899985c1d0d4f8431ad",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Dendrophysa russelii",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 12594,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 2,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Dendrophysa russelii"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f768ec8f3cc11a7a0c4e.html",
+        "sha256": "0db5d19c0e04ad4a356f0c3d26a3aa25da9cb9eef4d62f50c4d406ec63f22170",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Dendrophysa russelli",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 12594,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 2,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/42d21c6a524736f6d3d6.html",
+        "sha256": "cdcbe6b8760a3731760b700f2fb31936309d9caffedd2f7ffc704693ae52066c",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Euryglossa macrolepis",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 9337,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/a0f5d72675715f37152e.html",
+        "sha256": "b6429d90a9072fff1c17accd35d7fa65e1a62db69028443dffbe14978d847dfd",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Gerres filamentosus",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 17666,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 3,
+      "exactCombinationCount": 1,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Gerres filamentosus"
+      ],
+      "exactRecords": [
+        {
+          "directRecordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=15647",
+          "currentStatus": "Valid as Gerres filamentosus Cuvier 1829. Gerreidae.",
+          "currentNameTarget": "Gerres filamentosus",
+          "statusRelation": "valid as"
+        }
+      ],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/1f96800c9e8aaa0a10ee.html",
+        "sha256": "60f052b9c7b59b538abbb3fa3bbef7c2174c4f053782e5d75f8ee03461cede0d",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Gerres punctatus",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 9349,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 1,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [
+        "Gerres filamentosus"
+      ],
+      "exactRecords": [
+        {
+          "directRecordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=35944",
+          "currentStatus": "Synonym of Gerres filamentosus Cuvier 1829. Gerreidae.",
+          "currentNameTarget": "Gerres filamentosus",
+          "statusRelation": "synonym of"
+        }
+      ],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/e1105a59dd4b14654eaa.html",
+        "sha256": "e915f287dd888ffeec9da92acd38b86cf64d968a854e9c00ccf308c19bf23f92",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Glossogobius giuris",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 40677,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 16,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Glossogobius giuris"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/c5a508511fa9ec395262.html",
+        "sha256": "ab6f067b91dd2a2570d108f140137248f694765beb2e3cca656c72c5a791c92a",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Glossogobius giurus",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 19289,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/ea28204de382ffbc5eaa.html",
+        "sha256": "e68d7542a2ab0bdc86b17e5c9c1042d036595a5d08249993782c4012f7030db2",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Gobius ornatus",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 27273,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 13,
+      "exactCombinationCount": 2,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [
+        "Istigobius ornatus"
+      ],
+      "exactRecords": [
+        {
+          "directRecordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=18612",
+          "currentStatus": "Valid as Istigobius ornatus (Rüppell 1830). Gobiidae: Gobiinae.",
+          "currentNameTarget": "Istigobius ornatus",
+          "statusRelation": "valid as"
+        },
+        {
+          "directRecordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=50091",
+          "currentStatus": "Synonym of Istigobius ornatus (Rüppell 1830). Gobiidae: Gobiinae.",
+          "currentNameTarget": "Istigobius ornatus",
+          "statusRelation": "synonym of"
+        }
+      ],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/0211aaefb28e0c465017.html",
+        "sha256": "9f9e142d5ed13174e8450d0c11056129f3b3bbb10c23a569c128b6bfbcb59014",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Hemipteronotus pentadactylus",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 10069,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 2,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/a61abd370673f2161723.html",
+        "sha256": "2c14fde748adb908c0014859dd4e21b81000fa9eb63d79fe73d485e026357616",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Iniistius pentadactylus",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 16933,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 7,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Iniistius pentadactylus"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f5322d636e84c3f51fbc.html",
+        "sha256": "4d828def925adea70c5d2e6e6ae677a67ab31d97520b3071338525399ea03929",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Istigobius ornatus",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 25813,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 13,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Istigobius ornatus"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/de68e74a98d72314c897.html",
+        "sha256": "3274884c744d6e9683d21ef5986e68ab2515e54fd5f17fae52119e7e965fb590",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Lactoria cornuta",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 16589,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 4,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Lactoria cornuta"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/970ede9077da3d49be0d.html",
+        "sha256": "6b0fdad29ef82a8f2a20bed7de07ad8eeeacfb6be1e4b6452062a2172211a427",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Lactoria cornutus",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 14635,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/50b9b6b7f84ccffc7dc2.html",
+        "sha256": "44ef34bd4753800a4fea96bd83ef7ea2c7b6ee974190c51de5bb7af3088b79cd",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Leiognathus blochi",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 8238,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 0,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/b9f7cf8a70ae7ed52b4e.html",
+        "sha256": "7a0e153738736a31401938825c0e6dbfeabbfe9ec5335959b5463b26a81aa890",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Leiognathus equula",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 98129,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 44,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Leiognathus equula"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/33af867e9ef4d1e8a77d.html",
+        "sha256": "511fb4c3f8e529dabcab6396c9904f2f0f11a2172a7e9bfffdbf00d5c7a6422f",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Leiognathus equulus",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 21356,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 6,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/85b947f0c44bc3b013fc.html",
+        "sha256": "919aaf89d14c99f0ab17cfa26a5e8f8523538d4c24e74012232c127769743d27",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Moringua raitaborua",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 23909,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 21,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Moringua raitaborua"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/d05d3aa290567fe76ee8.html",
+        "sha256": "aead26aad3c8119ed2c007424d40d139f26abeada20eb3595690a3aa159f3459",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Moringua robusta",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 8824,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 1,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [
+        "Moringua raitaborua"
+      ],
+      "exactRecords": [
+        {
+          "directRecordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=55194",
+          "currentStatus": "Synonym of Moringua raitaborua (Hamilton 1822). Moringuidae.",
+          "currentNameTarget": "Moringua raitaborua",
+          "statusRelation": "synonym of"
+        }
+      ],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/7b9782b14fe432ab36ba.html",
+        "sha256": "4f47a01ef8ca6677140ff027aa1768d004e5f1947360849c253fb44843741c07",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Mugil engeli",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 13798,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 3,
+      "exactCombinationCount": 1,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [
+        "Osteomugil engeli"
+      ],
+      "exactRecords": [
+        {
+          "directRecordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=16954",
+          "currentStatus": "Valid as Osteomugil engeli (Bleeker 1858). Mugilidae.",
+          "currentNameTarget": "Osteomugil engeli",
+          "statusRelation": "valid as"
+        }
+      ],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/0f93e63ef86a769e5b1c.html",
+        "sha256": "250559e1c588c5a936e69979183f2644beee63cf40ee99ebb7ea2f882f729c89",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Netuma bilineata",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 17945,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 5,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Netuma bilineata"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/6fda4632eef4ade8a26c.html",
+        "sha256": "9608a3cc2573149939e13647f97471adfd1920343bca17cd263631eaacddc0fd",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Nuchequula blochii",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 12457,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 2,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Nuchequula blochii"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f784455025185cdce830.html",
+        "sha256": "071f27668c8e55c1ff2b13065233e1c26dadb613accbb303bfb1ba58d2a5a52c",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Oligolepis acutipennis",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 18722,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 8,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Oligolepis acutipennis"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/c4fbcf2f1ff30cf6beda.html",
+        "sha256": "bf6d78eede1f1f3e53c507e7c0bc3bdda969e5c95eb3cb932b01c03681c66535",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Oligolepis acutipinnis",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 8242,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 0,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/37dea738fc9fb35d39e1.html",
+        "sha256": "f85ad0e50b40994a1b4dd6979cb3e9f90f9c345e18c445560f0a3c8021ba7d60",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Osteomugil engeli",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 14971,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 4,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Osteomugil engeli"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/413dadfeda8c9c82064f.html",
+        "sha256": "1850291f2002a597375a140f7733c86ab0a0b3908a092c8cdd7c1c515996211b",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Pomadasys argenteus",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 26669,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 14,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Pomadasys argenteus"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f66bc8c0b754fa569a7e.html",
+        "sha256": "79201dd38ae5763121bb4384493f804c9573b904ab92fda1a76fce48838ef355",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Pomadasys hasta",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 21697,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 7,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/0bd32442cdeb06ffd3ed.html",
+        "sha256": "2389c667b192e0ad9ba849ebfa19c92eb3ad04c98cfa45606c1df306113c97db",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Sebastapistes strongia",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 22425,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 10,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Sebastapistes strongia"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/b3afb672ee14fb207443.html",
+        "sha256": "b1e02c450e25fa65985487cb236c0e10a8535794f6f5f620e81b7799caa8622d",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Sebastapistes tristis",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 11087,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 2,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/75f52bd43495b0261d05.html",
+        "sha256": "2532bb006e068d9b7045d0f4e29c358db58a59a6abf1f04248aad291cc104d62",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Stolephorus commersonnii",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 15057,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 3,
+      "exactCombinationCount": 1,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Stolephorus commersonnii"
+      ],
+      "exactRecords": [
+        {
+          "directRecordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=1229",
+          "currentStatus": "Valid as Stolephorus commersonnii Lacepède 1803. Engraulidae: Engraulinae.",
+          "currentNameTarget": "Stolephorus commersonnii",
+          "statusRelation": "valid as"
+        }
+      ],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/6fabcd9fb82749020506.html",
+        "sha256": "fa41e93249281f9ff1d8d8e7be3be9b21292356e476daf75653cb5e9301c31a6",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Stolephorus rex",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 9606,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 1,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Stolephorus rex"
+      ],
+      "exactRecords": [
+        {
+          "directRecordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=25996",
+          "currentStatus": "Valid as Stolephorus rex Jordan & Seale 1926. Engraulidae: Engraulinae.",
+          "currentNameTarget": "Stolephorus rex",
+          "statusRelation": "valid as"
+        }
+      ],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/bab6836d6945a25cb69c.html",
+        "sha256": "d46c4094287755b07cd6b6dd1276e521951b16ca7356eec989175967690ebf1c",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Taeniamia zosterophora",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 11426,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Taeniamia zosterophora"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/7f325928e1f17dd3bb6f.html",
+        "sha256": "7b6dffae8d7c6f6eb6118981ead8fe0c5ca413a22bbde1d7b3a49f4156c0d17e",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Terapon jarbua",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 26325,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 8,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Terapon jarbua"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/153ae094726c2fd8ccdc.html",
+        "sha256": "ae420151703b6373ceb1fc2d066cecf9a77fff05308182a21918971ef35c993d",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Therapon jarbua",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 23887,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 5,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/9b0bb186ff6acceac2bd.html",
+        "sha256": "ed1e7910c62232ded906b936facba64121664f9f07cc759c64be9dd1a7c3567c",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Tripodichthys blochi",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 10122,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/358070a6c8f322668fd1.html",
+        "sha256": "c0ffcabf8ee53adaa8eb7698915c5e7b5f16dc6bbe40456ed82ffd17bb3274ff",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Tripodichthys blochii",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 10123,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Tripodichthys blochii"
+      ],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/78d8540cf670e41ba0ad.html",
+        "sha256": "9999f08f44994144da855204b1d1e29b4e65bb33c0a8a582f9dc2f97e41e2473",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Upeneoides tragula",
+      "observedNameRoles": [
+        "CAS-publisher-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 9259,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 1,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/fd0e2de509d2e07dfb00.html",
+        "sha256": "82e5cf93036079c8bfec89a909e3ee0d6181bfaba2775941bc9dceac3c34a3fd",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Upeneus tragula",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 22027,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 6,
+      "exactCombinationCount": 1,
+      "acceptedNameMentions": 1,
+      "acceptedNameTargets": [
+        "Upeneus tragula"
+      ],
+      "exactRecords": [
+        {
+          "directRecordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=37934",
+          "currentStatus": "Valid as Upeneus tragula Richardson 1846. Mullidae.",
+          "currentNameTarget": "Upeneus tragula",
+          "statusRelation": "valid as"
+        }
+      ],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/93510a1ac762a6c676e9.html",
+        "sha256": "ba90f60e468089e5ed6efa4ab32fb3c42af33dabe8470f61b6feee7bbd660e65",
+        "gitIgnored": true
+      }
+    },
+    {
+      "queriedName": "Yongeichthys criniger",
+      "observedNameRoles": [
+        "OBIS-indexed-scientificName"
+      ],
+      "httpStatus": 200,
+      "responseBytes": 11984,
+      "catalogVersion": "18 Nov. 2026",
+      "resultBlockCount": 2,
+      "exactCombinationCount": 0,
+      "acceptedNameMentions": 0,
+      "acceptedNameTargets": [],
+      "exactRecords": [],
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/4aa15febe27ca9260735.html",
+        "sha256": "43746ebd0a951240c549b26720806e0e3d4ab7733ead98c1880fae2fcf854777",
+        "gitIgnored": true
+      }
+    }
+  ],
+  "decision": {
+    "sourceNamesRewritten": 0,
+    "occurrenceRowsAdded": 0,
+    "speciesAssertionsAdded": 0,
+    "publicProjectionChanged": false,
+    "publicationApproval": false,
+    "allRecordsRemainResearchOnly": true,
+    "rationale": "Catalog nomenclature can connect names but cannot identify the preserved specimens, validate their georeferences, establish a CALABARZON waterbody, or approve reuse. Original CAS and OBIS name fields remain separately preserved."
+  },
+  "limitations": [
+    "Accepted-name matches establish nomenclatural relations only; they do not prove that the CAS specimen was identified correctly.",
+    "Catalog searches with no exact heading or current-status target remain unresolved; no fuzzy or genus-only result is promoted.",
+    "The cross-province polygon flags and two uncertainty-radius cases are not resolved by a name crosswalk.",
+    "Record-specific reuse terms and specimen-label/georeference notes require separate review."
+  ],
+  "nextActions": [
+    "Keep all 72 records held from public CALABARZON projections; review unresolved name pairs and exact CAS label/georeference documentation before any locality assignment.",
+    "Review record-specific reuse terms independently; a Catalog of Fishes name cross-check does not grant reuse rights."
+  ],
+  "privacy": {
+    "occurrenceIdentifiersIncluded": false,
+    "catalogNumbersIncluded": false,
+    "exactLocalityStringsIncluded": false,
+    "exactCoordinatesIncluded": false,
+    "occurrenceRowsIncluded": false,
+    "rawSearchResponsesIncludedInGit": false
+  }
+}

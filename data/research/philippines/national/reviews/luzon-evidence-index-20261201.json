@@ -1286,7 +1286,7 @@
     },
     {
       "path": "data/research/philippines/luzon-completion-manifest.json",
-      "sha256": "b55e4b205557cb452001ab7721113fd07a027f7165ff24acccd92d65d6e41f8c"
+      "sha256": "88e885f3ba89491b7e023a0b842ab81219aa560198e3eb3f7ba5eeb017b646e5"
     },
     {
       "path": "data/research/philippines/makiling-gbif-source-review.json",
@@ -2502,7 +2502,11 @@
     },
     {
       "path": "data/research/philippines/national/reviews/calabarzon-cas-ipt-primary-archive-crosswalk-20261201.json",
-      "sha256": "12169a531c50df049f8b851e05457d173e1d8909026da3fb9b99b26baba3b3f2"
+      "sha256": "5b083cb006d4e6d6f51240ca6ca50ad0cc0b272ef4d8b540e7a8e2af25607d9a"
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+      "sha256": "10fd41e4540f481b7995bf834e5ffd940032e651369c87ee61436e7ebe30c51d"
     },
     {
       "path": "data/research/philippines/national/reviews/calabarzon-cavite-island-d-afe-fishery-records-review-20261121.json",
@@ -4310,7 +4314,7 @@
     },
     {
       "path": "data/research/philippines/sources.json",
-      "sha256": "1f355950023197423c47e308856e7713f8901cf058bbf099f1c6aa62d7cf879b"
+      "sha256": "d1c3ac82848923b602017489d71f6e462aa34eef3ef391f6be6e3a75429d33ee"
     },
     {
       "path": "data/research/philippines/taal-checklist-decisions.json",
@@ -4370,24 +4374,24 @@
     }
   ],
   "summary": {
-    "reviewArtifactsScanned": 450,
+    "reviewArtifactsScanned": 451,
     "regionCount": 8,
-    "sourceRegistryUniqueIds": 1328,
+    "sourceRegistryUniqueIds": 1329,
     "sourceIdentityCrosswalkGroups": 10,
     "reviewClassifications": {
-      "directly-linked": 388,
+      "directly-linked": 389,
       "indirectly-linked": 25,
       "national-context-only": 2,
       "shared-across-regions": 35
     },
     "brokenOrUnresolvedJsonReferences": 0,
     "missingSourceIdLinks": 0,
-    "localRawReferenceCount": 852,
-    "localRawReferencesAvailable": 852,
+    "localRawReferenceCount": 899,
+    "localRawReferencesAvailable": 899,
     "localRawReferencesUnresolved": 0,
     "localRawHashMismatchReferences": 0,
     "localRawNonmatchingBasenameCandidates": 3,
-    "uniqueLocalRawInputsMatched": 802,
+    "uniqueLocalRawInputsMatched": 846,
     "manuallyReviewedRegionalAssociations": 32,
     "nationalContextArtifacts": 3,
     "unlinkedManualAssociations": 0,
@@ -4399,10 +4403,10 @@
       "rolloutKey": "L1",
       "regionId": "0400000000",
       "name": "Region IV-A (CALABARZON)",
-      "manifestReferenceCount": 89,
-      "directlyLinkedReviewCount": 79,
+      "manifestReferenceCount": 90,
+      "directlyLinkedReviewCount": 80,
       "indirectlyLinkedReviewCount": 24,
-      "declaredOrLinkedReviewCount": 108,
+      "declaredOrLinkedReviewCount": 109,
       "unaccountedExplicitReviewCount": 0,
       "baselineReviewed": false,
       "scopeFrozen": false
@@ -4662,7 +4666,7 @@
     },
     {
       "path": "data/research/philippines/national/reviews/calabarzon-cas-ipt-primary-archive-crosswalk-20261201.json",
-      "sha256": "12169a531c50df049f8b851e05457d173e1d8909026da3fb9b99b26baba3b3f2",
+      "sha256": "5b083cb006d4e6d6f51240ca6ca50ad0cc0b272ef4d8b540e7a8e2af25607d9a",
       "reviewId": "calabarzon-cas-ipt-primary-archive-crosswalk-20261201",
       "reviewedOn": "2026-12-01",
       "phaseId": "L1",
@@ -4682,6 +4686,34 @@
       "publicationApproval": null,
       "sourceIds": [
         "calacademy-cas-ichthyology-gbif-dataset-efh2ib",
+        "obis-cas-ichthyology-historical"
+      ],
+      "missingSourceIds": [],
+      "explicitSuccessorReferences": []
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+      "sha256": "10fd41e4540f481b7995bf834e5ffd940032e651369c87ee61436e7ebe30c51d",
+      "reviewId": "calabarzon-cas-taxonomy-name-crosswalk-20261201",
+      "reviewedOn": "2026-12-01",
+      "phaseId": "L1",
+      "declaredRegionIds": [
+        "0400000000"
+      ],
+      "manualAssociation": null,
+      "nationalContextDisposition": null,
+      "directRegionIds": [
+        "0400000000"
+      ],
+      "indirectRegionIds": [],
+      "relatedRegionIds": [
+        "0400000000"
+      ],
+      "classification": "directly-linked",
+      "publicationApproval": null,
+      "sourceIds": [
+        "calacademy-cas-ichthyology-gbif-dataset-efh2ib",
+        "calacademy-catalog-calabarzon-cas-ich-name-crosswalk-20261201",
         "obis-cas-ichthyology-historical"
       ],
       "missingSourceIds": [],
@@ -19243,6 +19275,617 @@
         "nonmatchingCandidates": []
       },
       {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.inputHashes.obisBatches[0].path",
+        "referencedPath": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-001.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-001.json",
+            "sha256": "b37bc302014b43ca84c0167ec82709b2ac6e7ae3d8265afc0a7e34e778a2f569"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.inputHashes.obisBatches[1].path",
+        "referencedPath": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-002.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-002.json",
+            "sha256": "7af963c0d3e78becc425bbb0c28f9558133b709471363bd235ac948918224e74"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.inputHashes.obisBatches[2].path",
+        "referencedPath": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-003.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-003.json",
+            "sha256": "567eab74f858d3c98eef7703c3a76f192e216fb3cb5ddca97532978da0bb6215"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[0].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/d7528ea96a9d43369a74.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/d7528ea96a9d43369a74.html",
+            "sha256": "6887148ac67c3b7453facd812ef9df764a803c522097b854910dcc1a45fbc9b3"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[1].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/a2d033f1da8e9cc50f5f.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/a2d033f1da8e9cc50f5f.html",
+            "sha256": "deae5d79db2073733b521141c3c66275371f30ac2e2708027df3967b1722f964"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[10].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/e1105a59dd4b14654eaa.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/e1105a59dd4b14654eaa.html",
+            "sha256": "e915f287dd888ffeec9da92acd38b86cf64d968a854e9c00ccf308c19bf23f92"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[11].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/c5a508511fa9ec395262.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/c5a508511fa9ec395262.html",
+            "sha256": "ab6f067b91dd2a2570d108f140137248f694765beb2e3cca656c72c5a791c92a"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[12].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/ea28204de382ffbc5eaa.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/ea28204de382ffbc5eaa.html",
+            "sha256": "e68d7542a2ab0bdc86b17e5c9c1042d036595a5d08249993782c4012f7030db2"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[13].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/0211aaefb28e0c465017.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/0211aaefb28e0c465017.html",
+            "sha256": "9f9e142d5ed13174e8450d0c11056129f3b3bbb10c23a569c128b6bfbcb59014"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[14].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/a61abd370673f2161723.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/a61abd370673f2161723.html",
+            "sha256": "2c14fde748adb908c0014859dd4e21b81000fa9eb63d79fe73d485e026357616"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[15].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f5322d636e84c3f51fbc.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f5322d636e84c3f51fbc.html",
+            "sha256": "4d828def925adea70c5d2e6e6ae677a67ab31d97520b3071338525399ea03929"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[16].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/de68e74a98d72314c897.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/de68e74a98d72314c897.html",
+            "sha256": "3274884c744d6e9683d21ef5986e68ab2515e54fd5f17fae52119e7e965fb590"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[17].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/970ede9077da3d49be0d.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/970ede9077da3d49be0d.html",
+            "sha256": "6b0fdad29ef82a8f2a20bed7de07ad8eeeacfb6be1e4b6452062a2172211a427"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[18].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/50b9b6b7f84ccffc7dc2.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/50b9b6b7f84ccffc7dc2.html",
+            "sha256": "44ef34bd4753800a4fea96bd83ef7ea2c7b6ee974190c51de5bb7af3088b79cd"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[19].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/b9f7cf8a70ae7ed52b4e.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/b9f7cf8a70ae7ed52b4e.html",
+            "sha256": "7a0e153738736a31401938825c0e6dbfeabbfe9ec5335959b5463b26a81aa890"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[2].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/6b1a4db6ea6c3ba1e0a7.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/6b1a4db6ea6c3ba1e0a7.html",
+            "sha256": "e7a086d81f581749e7656e73b3b07f84e417f95a88c0927e8baf90ac5e193780"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[20].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/33af867e9ef4d1e8a77d.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/33af867e9ef4d1e8a77d.html",
+            "sha256": "511fb4c3f8e529dabcab6396c9904f2f0f11a2172a7e9bfffdbf00d5c7a6422f"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[21].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/85b947f0c44bc3b013fc.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/85b947f0c44bc3b013fc.html",
+            "sha256": "919aaf89d14c99f0ab17cfa26a5e8f8523538d4c24e74012232c127769743d27"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[22].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/d05d3aa290567fe76ee8.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/d05d3aa290567fe76ee8.html",
+            "sha256": "aead26aad3c8119ed2c007424d40d139f26abeada20eb3595690a3aa159f3459"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[23].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/7b9782b14fe432ab36ba.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/7b9782b14fe432ab36ba.html",
+            "sha256": "4f47a01ef8ca6677140ff027aa1768d004e5f1947360849c253fb44843741c07"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[24].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/0f93e63ef86a769e5b1c.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/0f93e63ef86a769e5b1c.html",
+            "sha256": "250559e1c588c5a936e69979183f2644beee63cf40ee99ebb7ea2f882f729c89"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[25].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/6fda4632eef4ade8a26c.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/6fda4632eef4ade8a26c.html",
+            "sha256": "9608a3cc2573149939e13647f97471adfd1920343bca17cd263631eaacddc0fd"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[26].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f784455025185cdce830.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f784455025185cdce830.html",
+            "sha256": "071f27668c8e55c1ff2b13065233e1c26dadb613accbb303bfb1ba58d2a5a52c"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[27].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/c4fbcf2f1ff30cf6beda.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/c4fbcf2f1ff30cf6beda.html",
+            "sha256": "bf6d78eede1f1f3e53c507e7c0bc3bdda969e5c95eb3cb932b01c03681c66535"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[28].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/37dea738fc9fb35d39e1.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/37dea738fc9fb35d39e1.html",
+            "sha256": "f85ad0e50b40994a1b4dd6979cb3e9f90f9c345e18c445560f0a3c8021ba7d60"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[29].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/413dadfeda8c9c82064f.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/413dadfeda8c9c82064f.html",
+            "sha256": "1850291f2002a597375a140f7733c86ab0a0b3908a092c8cdd7c1c515996211b"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[3].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/b1e255ff3a79a5ffaffa.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/b1e255ff3a79a5ffaffa.html",
+            "sha256": "10539e650f87bd76585b96c6e40c2645d550ad4281a159c6a4472f6f45a48b8b"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[30].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f66bc8c0b754fa569a7e.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f66bc8c0b754fa569a7e.html",
+            "sha256": "79201dd38ae5763121bb4384493f804c9573b904ab92fda1a76fce48838ef355"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[31].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/0bd32442cdeb06ffd3ed.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/0bd32442cdeb06ffd3ed.html",
+            "sha256": "2389c667b192e0ad9ba849ebfa19c92eb3ad04c98cfa45606c1df306113c97db"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[32].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/b3afb672ee14fb207443.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/b3afb672ee14fb207443.html",
+            "sha256": "b1e02c450e25fa65985487cb236c0e10a8535794f6f5f620e81b7799caa8622d"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[33].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/75f52bd43495b0261d05.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/75f52bd43495b0261d05.html",
+            "sha256": "2532bb006e068d9b7045d0f4e29c358db58a59a6abf1f04248aad291cc104d62"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[34].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/6fabcd9fb82749020506.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/6fabcd9fb82749020506.html",
+            "sha256": "fa41e93249281f9ff1d8d8e7be3be9b21292356e476daf75653cb5e9301c31a6"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[35].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/bab6836d6945a25cb69c.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/bab6836d6945a25cb69c.html",
+            "sha256": "d46c4094287755b07cd6b6dd1276e521951b16ca7356eec989175967690ebf1c"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[36].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/7f325928e1f17dd3bb6f.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/7f325928e1f17dd3bb6f.html",
+            "sha256": "7b6dffae8d7c6f6eb6118981ead8fe0c5ca413a22bbde1d7b3a49f4156c0d17e"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[37].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/153ae094726c2fd8ccdc.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/153ae094726c2fd8ccdc.html",
+            "sha256": "ae420151703b6373ceb1fc2d066cecf9a77fff05308182a21918971ef35c993d"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[38].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/9b0bb186ff6acceac2bd.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/9b0bb186ff6acceac2bd.html",
+            "sha256": "ed1e7910c62232ded906b936facba64121664f9f07cc759c64be9dd1a7c3567c"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[39].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/358070a6c8f322668fd1.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/358070a6c8f322668fd1.html",
+            "sha256": "c0ffcabf8ee53adaa8eb7698915c5e7b5f16dc6bbe40456ed82ffd17bb3274ff"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[4].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/3c6a153f350719b5d983.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/3c6a153f350719b5d983.html",
+            "sha256": "a2d35fbab98d9b2df4a24da63ea41f5487a9208a00ccfafd854ea984fa492a86"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[40].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/78d8540cf670e41ba0ad.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/78d8540cf670e41ba0ad.html",
+            "sha256": "9999f08f44994144da855204b1d1e29b4e65bb33c0a8a582f9dc2f97e41e2473"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[41].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/fd0e2de509d2e07dfb00.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/fd0e2de509d2e07dfb00.html",
+            "sha256": "82e5cf93036079c8bfec89a909e3ee0d6181bfaba2775941bc9dceac3c34a3fd"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[42].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/93510a1ac762a6c676e9.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/93510a1ac762a6c676e9.html",
+            "sha256": "ba90f60e468089e5ed6efa4ab32fb3c42af33dabe8470f61b6feee7bbd660e65"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[43].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/4aa15febe27ca9260735.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/4aa15febe27ca9260735.html",
+            "sha256": "43746ebd0a951240c549b26720806e0e3d4ab7733ead98c1880fae2fcf854777"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[5].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/3d3fed30ef76192d629e.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/3d3fed30ef76192d629e.html",
+            "sha256": "0481e6a716a9dd2e5914f972aa04f1f3a0ba362f50a2d899985c1d0d4f8431ad"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[6].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f768ec8f3cc11a7a0c4e.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f768ec8f3cc11a7a0c4e.html",
+            "sha256": "0db5d19c0e04ad4a356f0c3d26a3aa25da9cb9eef4d62f50c4d406ec63f22170"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[7].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/42d21c6a524736f6d3d6.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/42d21c6a524736f6d3d6.html",
+            "sha256": "cdcbe6b8760a3731760b700f2fb31936309d9caffedd2f7ffc704693ae52066c"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[8].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/a0f5d72675715f37152e.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/a0f5d72675715f37152e.html",
+            "sha256": "b6429d90a9072fff1c17accd35d7fa65e1a62db69028443dffbe14978d847dfd"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+        "field": "$.querySummaries[9].rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/1f96800c9e8aaa0a10ee.html",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/1f96800c9e8aaa0a10ee.html",
+            "sha256": "60f052b9c7b59b538abbb3fa3bbef7c2174c4f053782e5d75f8ee03461cede0d"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
         "from": "data/research/philippines/national/reviews/calabarzon-manila-bay-national-museum-obis-refresh-20261116.json",
         "field": "$.query.rawSnapshot",
         "referencedPath": "raw/ncr-manila-bay-national-museum-refresh-20261116/obis-occurrences.json",
@@ -30355,6 +30998,226 @@
         "referenceCount": 1
       },
       {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/0211aaefb28e0c465017.html",
+        "sha256": "9f9e142d5ed13174e8450d0c11056129f3b3bbb10c23a569c128b6bfbcb59014",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/0bd32442cdeb06ffd3ed.html",
+        "sha256": "2389c667b192e0ad9ba849ebfa19c92eb3ad04c98cfa45606c1df306113c97db",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/0f93e63ef86a769e5b1c.html",
+        "sha256": "250559e1c588c5a936e69979183f2644beee63cf40ee99ebb7ea2f882f729c89",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/153ae094726c2fd8ccdc.html",
+        "sha256": "ae420151703b6373ceb1fc2d066cecf9a77fff05308182a21918971ef35c993d",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/1f96800c9e8aaa0a10ee.html",
+        "sha256": "60f052b9c7b59b538abbb3fa3bbef7c2174c4f053782e5d75f8ee03461cede0d",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/33af867e9ef4d1e8a77d.html",
+        "sha256": "511fb4c3f8e529dabcab6396c9904f2f0f11a2172a7e9bfffdbf00d5c7a6422f",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/358070a6c8f322668fd1.html",
+        "sha256": "c0ffcabf8ee53adaa8eb7698915c5e7b5f16dc6bbe40456ed82ffd17bb3274ff",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/37dea738fc9fb35d39e1.html",
+        "sha256": "f85ad0e50b40994a1b4dd6979cb3e9f90f9c345e18c445560f0a3c8021ba7d60",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/3c6a153f350719b5d983.html",
+        "sha256": "a2d35fbab98d9b2df4a24da63ea41f5487a9208a00ccfafd854ea984fa492a86",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/3d3fed30ef76192d629e.html",
+        "sha256": "0481e6a716a9dd2e5914f972aa04f1f3a0ba362f50a2d899985c1d0d4f8431ad",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/413dadfeda8c9c82064f.html",
+        "sha256": "1850291f2002a597375a140f7733c86ab0a0b3908a092c8cdd7c1c515996211b",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/42d21c6a524736f6d3d6.html",
+        "sha256": "cdcbe6b8760a3731760b700f2fb31936309d9caffedd2f7ffc704693ae52066c",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/4aa15febe27ca9260735.html",
+        "sha256": "43746ebd0a951240c549b26720806e0e3d4ab7733ead98c1880fae2fcf854777",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/50b9b6b7f84ccffc7dc2.html",
+        "sha256": "44ef34bd4753800a4fea96bd83ef7ea2c7b6ee974190c51de5bb7af3088b79cd",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/6b1a4db6ea6c3ba1e0a7.html",
+        "sha256": "e7a086d81f581749e7656e73b3b07f84e417f95a88c0927e8baf90ac5e193780",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/6fabcd9fb82749020506.html",
+        "sha256": "fa41e93249281f9ff1d8d8e7be3be9b21292356e476daf75653cb5e9301c31a6",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/6fda4632eef4ade8a26c.html",
+        "sha256": "9608a3cc2573149939e13647f97471adfd1920343bca17cd263631eaacddc0fd",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/75f52bd43495b0261d05.html",
+        "sha256": "2532bb006e068d9b7045d0f4e29c358db58a59a6abf1f04248aad291cc104d62",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/78d8540cf670e41ba0ad.html",
+        "sha256": "9999f08f44994144da855204b1d1e29b4e65bb33c0a8a582f9dc2f97e41e2473",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/7b9782b14fe432ab36ba.html",
+        "sha256": "4f47a01ef8ca6677140ff027aa1768d004e5f1947360849c253fb44843741c07",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/7f325928e1f17dd3bb6f.html",
+        "sha256": "7b6dffae8d7c6f6eb6118981ead8fe0c5ca413a22bbde1d7b3a49f4156c0d17e",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/85b947f0c44bc3b013fc.html",
+        "sha256": "919aaf89d14c99f0ab17cfa26a5e8f8523538d4c24e74012232c127769743d27",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/93510a1ac762a6c676e9.html",
+        "sha256": "ba90f60e468089e5ed6efa4ab32fb3c42af33dabe8470f61b6feee7bbd660e65",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/970ede9077da3d49be0d.html",
+        "sha256": "6b0fdad29ef82a8f2a20bed7de07ad8eeeacfb6be1e4b6452062a2172211a427",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/9b0bb186ff6acceac2bd.html",
+        "sha256": "ed1e7910c62232ded906b936facba64121664f9f07cc759c64be9dd1a7c3567c",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/a0f5d72675715f37152e.html",
+        "sha256": "b6429d90a9072fff1c17accd35d7fa65e1a62db69028443dffbe14978d847dfd",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/a2d033f1da8e9cc50f5f.html",
+        "sha256": "deae5d79db2073733b521141c3c66275371f30ac2e2708027df3967b1722f964",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/a61abd370673f2161723.html",
+        "sha256": "2c14fde748adb908c0014859dd4e21b81000fa9eb63d79fe73d485e026357616",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/b1e255ff3a79a5ffaffa.html",
+        "sha256": "10539e650f87bd76585b96c6e40c2645d550ad4281a159c6a4472f6f45a48b8b",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/b3afb672ee14fb207443.html",
+        "sha256": "b1e02c450e25fa65985487cb236c0e10a8535794f6f5f620e81b7799caa8622d",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/b9f7cf8a70ae7ed52b4e.html",
+        "sha256": "7a0e153738736a31401938825c0e6dbfeabbfe9ec5335959b5463b26a81aa890",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/bab6836d6945a25cb69c.html",
+        "sha256": "d46c4094287755b07cd6b6dd1276e521951b16ca7356eec989175967690ebf1c",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/c4fbcf2f1ff30cf6beda.html",
+        "sha256": "bf6d78eede1f1f3e53c507e7c0bc3bdda969e5c95eb3cb932b01c03681c66535",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/c5a508511fa9ec395262.html",
+        "sha256": "ab6f067b91dd2a2570d108f140137248f694765beb2e3cca656c72c5a791c92a",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/d05d3aa290567fe76ee8.html",
+        "sha256": "aead26aad3c8119ed2c007424d40d139f26abeada20eb3595690a3aa159f3459",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/d7528ea96a9d43369a74.html",
+        "sha256": "6887148ac67c3b7453facd812ef9df764a803c522097b854910dcc1a45fbc9b3",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/de68e74a98d72314c897.html",
+        "sha256": "3274884c744d6e9683d21ef5986e68ab2515e54fd5f17fae52119e7e965fb590",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/e1105a59dd4b14654eaa.html",
+        "sha256": "e915f287dd888ffeec9da92acd38b86cf64d968a854e9c00ccf308c19bf23f92",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/ea28204de382ffbc5eaa.html",
+        "sha256": "e68d7542a2ab0bdc86b17e5c9c1042d036595a5d08249993782c4012f7030db2",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f5322d636e84c3f51fbc.html",
+        "sha256": "4d828def925adea70c5d2e6e6ae677a67ab31d97520b3071338525399ea03929",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f66bc8c0b754fa569a7e.html",
+        "sha256": "79201dd38ae5763121bb4384493f804c9573b904ab92fda1a76fce48838ef355",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f768ec8f3cc11a7a0c4e.html",
+        "sha256": "0db5d19c0e04ad4a356f0c3d26a3aa25da9cb9eef4d62f50c4d406ec63f22170",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/f784455025185cdce830.html",
+        "sha256": "071f27668c8e55c1ff2b13065233e1c26dadb613accbb303bfb1ba58d2a5a52c",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/fd0e2de509d2e07dfb00.html",
+        "sha256": "82e5cf93036079c8bfec89a909e3ee0d6181bfaba2775941bc9dceac3c34a3fd",
+        "referenceCount": 1
+      },
+      {
         "path": "data/research/philippines/raw/national/camiling-river-colxr-occurrence-screen-20261127/locality-camiling-river-no-coordinate-filter-offset-0.json",
         "sha256": "895e98c4fc942ab7d7a88a36b939ef457d89aa6b53c9aed51a7fd67ff354269a",
         "referenceCount": 2
@@ -31127,17 +31990,17 @@
       {
         "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-001.json",
         "sha256": "b37bc302014b43ca84c0167ec82709b2ac6e7ae3d8265afc0a7e34e778a2f569",
-        "referenceCount": 1
+        "referenceCount": 2
       },
       {
         "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-002.json",
         "sha256": "7af963c0d3e78becc425bbb0c28f9558133b709471363bd235ac948918224e74",
-        "referenceCount": 1
+        "referenceCount": 2
       },
       {
         "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201/batch-003.json",
         "sha256": "567eab74f858d3c98eef7703c3a76f192e216fb3cb5ddca97532978da0bb6215",
-        "referenceCount": 1
+        "referenceCount": 2
       },
       {
         "path": "data/research/philippines/raw/national/obis-ph-actinopterygii-area-191-v1/datasets/011445f1-6c92-484a-9fab-23cba4dca89a.json",
