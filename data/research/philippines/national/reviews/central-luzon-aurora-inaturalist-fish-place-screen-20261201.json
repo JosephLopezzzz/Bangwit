@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-aurora-inaturalist-fish-place-screen-20261201",
+  "reviewedOn": "2026-12-01",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "waterbodyNames": [],
+  "status": "public-api-screen;27-research-grade-place-scoped-records;19-taxa;no-capture-waterbody-crosswalk;license-and-geoprivacy-limits;research-only",
+  "question": "Does the public iNaturalist Aurora place filter expose fish observations that can be assigned to a specific river, lake, estuary, or marine capture site?",
+  "sourceIds": [
+    "inaturalist-aurora-place-fish-observation-screen-20261201"
+  ],
+  "relatedReviews": [
+    "central-luzon-aurora-maria-aurora-generic-site-hydronym-crosswalk-20261127",
+    "central-luzon-aurora-dibut-river-source-review-20261024",
+    "central-luzon-aurora-baler-river-name-scope-crosscheck-20261127"
+  ],
+  "query": {
+    "endpoint": "https://api.inaturalist.org/v1/observations",
+    "queryUrl": "https://api.inaturalist.org/v1/observations?place_id=11547&taxon_id=47178&quality_grade=research&per_page=100",
+    "parameters": {
+      "place_id": 11547,
+      "place_name": "Aurora, PH",
+      "taxon_id": 47178,
+      "taxon_name": "Actinopterygii",
+      "quality_grade": "research",
+      "per_page": 100
+    },
+    "retrievedOn": "2026-12-01",
+    "resultCount": 27,
+    "distinctTaxonCount": 19,
+    "captiveFilterApplied": false,
+    "dateSpan": "2003-12-09 to 2026-04-22"
+  },
+  "findings": {
+    "observationLicenseCounts": {
+      "cc-by-nc": 20,
+      "unlicensed": 7
+    },
+    "photoLicenseCounts": {
+      "cc-by-nc": 47,
+      "unlicensed": 7
+    },
+    "geoprivacyCounts": {
+      "obscured": 15,
+      "noObscuredFlag": 12
+    },
+    "placeGuessGroups": {
+      "countryOnlyPhilippines": 15,
+      "SabangBeach": 7,
+      "BalerBay": 1,
+      "AuroraDipaculaoNonEnglishText": 2,
+      "BalerAuroraAdministrativeText": 1,
+      "LuzonBalerAuroraAdministrativeText": 1
+    },
+    "june2023RecordCount": 17,
+    "taxonObservationCounts": [
+      {
+        "scientificName": "Stiphodon atropurpureus",
+        "observations": 5
+      },
+      {
+        "scientificName": "Redigobius oyensi",
+        "observations": 2
+      },
+      {
+        "scientificName": "Belobranchus segura",
+        "observations": 2
+      },
+      {
+        "scientificName": "Lentipes armatus",
+        "observations": 2
+      },
+      {
+        "scientificName": "Lentipes kijimuna",
+        "observations": 2
+      },
+      {
+        "scientificName": "Pterois volitans",
+        "observations": 1
+      },
+      {
+        "scientificName": "Diodon holocanthus",
+        "observations": 1
+      },
+      {
+        "scientificName": "Echidna nebulosa",
+        "observations": 1
+      },
+      {
+        "scientificName": "Balistapus undulatus",
+        "observations": 1
+      },
+      {
+        "scientificName": "Lutjanus bohar",
+        "observations": 1
+      },
+      {
+        "scientificName": "Zanclus cornutus",
+        "observations": 1
+      },
+      {
+        "scientificName": "Redigobius bikolanus",
+        "observations": 1
+      },
+      {
+        "scientificName": "Arothron nigropunctatus",
+        "observations": 1
+      },
+      {
+        "scientificName": "Plectorhinchus chaetodonoides",
+        "observations": 1
+      },
+      {
+        "scientificName": "Stenogobius genivittatus",
+        "observations": 1
+      },
+      {
+        "scientificName": "Stiphodon percnopterygionus",
+        "observations": 1
+      },
+      {
+        "scientificName": "Sphaeramia nematoptera",
+        "observations": 1
+      },
+      {
+        "scientificName": "Praealticus striatus",
+        "observations": 1
+      },
+      {
+        "scientificName": "Hypseleotris everetti",
+        "observations": 1
+      }
+    ],
+    "localityAssessment": "The place filter is administrative discovery scope, not a capture location. Fifteen records have obscured geoprivacy and country-only place text. One record has the broad place guess Baler Bay, but no capture station or precise waterbody assignment was established. Two other place guesses use non-English administrative text that was not independently decoded; the remaining displayed text is beach or Baler administrative context. No river, stream, lake, reservoir, or estuary station was verified."
+  },
+  "interpretation": [
+    "The 27 rows are observations with iNaturalist quality_grade=research, not independently voucher-verified fish records. iNaturalist describes Research Grade as a community data-quality status; it does not certify study specimens or establish the exact habitat of a fish observation.",
+    "Seventeen observations are dated 20–29 June 2023, which could overlap the field period of separate Aurora fish research. No observation, observer, project, voucher, site, or accession crosswalk was established, so this screen cannot demonstrate duplicate or independent sampling.",
+    "The 20 CC BY-NC observation records and 47 CC BY-NC photos are not cleared for commercial reuse; the seven unlicensed records and seven unlicensed photos require separate permission. Record and media licenses are checked independently before any reuse.",
+    "No record IDs, usernames, coordinates, protected place guesses, photo URLs, or image assets are copied into the tracked review or sanitized raw snapshot."
+  ],
+  "decision": {
+    "waterbodyCrosswalksAccepted": 0,
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "photosDownloadedOrReused": 0,
+    "geometryAdded": false,
+    "publicAppRowsAdded": 0,
+    "publicationApproval": false,
+    "result": "Keep as a province-level research lead only. Do not allocate any taxon to a named freshwater or marine waterbody or use the images in Bangwit."
+  },
+  "limitations": [
+    "An iNaturalist place ID scopes the search but does not describe a fishing ground or waterbody boundary.",
+    "The query did not filter captive/cultivated status; that field must be checked per record before treating an observation as wild.",
+    "Research Grade is a platform quality category, not independent taxonomic or specimen verification.",
+    "Geoprivacy was respected; obscured coordinates were neither requested for display nor reproduced.",
+    "The June 2023 temporal overlap with the barcode study does not prove shared or independent sampling lineage.",
+    "CC BY-NC and unlicensed media do not provide blanket permission for app use; individual photo rights and Bangwit use context require review."
+  ],
+  "nextStep": "Continue Aurora river and coastal-water discovery from independent site-resolved surveys. Revisit these iNaturalist records only if public place context or an authorized source supplies a named-waterbody crosswalk; never infer it from hidden coordinates.",
+  "rawSnapshot": {
+    "directory": "raw/national/aurora-inaturalist-fish-place-screen-20261201",
+    "files": [
+      {
+        "path": "sanitized-summary.json",
+        "bytes": 2578,
+        "sha256": "bc8195e04558415a988fe23abdb43786b397bb2530ee11bf3146ff61ae362816"
+      }
+    ],
+    "rawObservationRowsRetained": false
+  },
+  "sources": [
+    {
+      "sourceId": "inaturalist-aurora-place-fish-observation-screen-20261201",
+      "url": "https://api.inaturalist.org/v1/observations?place_id=11547&taxon_id=47178&quality_grade=research&per_page=100",
+      "supports": "Bounded public API result count, taxa, observation and photo license counts, geoprivacy count, broad public place-guess categories, and dates. No raw record identifiers or exact location data are retained."
+    },
+    {
+      "url": "https://www.inaturalist.org/api",
+      "supports": "Official iNaturalist API documentation for the public observations endpoint and query parameters."
+    },
+    {
+      "url": "https://help.inaturalist.org/en/support/solutions/articles/151000169936",
+      "supports": "iNaturalist Data Quality Assessment and Research Grade criteria; used to distinguish platform quality status from specimen or waterbody verification."
+    },
+    {
+      "url": "https://help.inaturalist.org/en/support/solutions/articles/151000169918",
+      "supports": "iNaturalist guidance that user media have individual licenses, CC BY-NC permits non-commercial use with attribution, and unlicensed media require permission."
+    }
+  ]
+}
