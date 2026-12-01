@@ -81,6 +81,31 @@
     "The aggregate abstract does not supply a complete species list or dated site-level observations. No species assertion, occurrence row, geometry, or public projection is added.",
     "No current abundance, stock status, legal fishing advice, catchability, or safety inference is made."
   ],
+  "followUpPublicAccessScreen": {
+    "checkedOn": "2026-12-02",
+    "question": "Did the public NFRDI repository or other primary-source search surface an openly downloadable Tanza/Julugan landing dataset with taxa linked to individual sites?",
+    "method": {
+      "summary": "Ran bounded searches of the official NFRDI knowledge-products repository and web-indexed primary-source results for the 2018 Manila Bay landing study, Tanza, and Julugan; inspected a public PFDA eFOI record whose request specifically included Tanza landed-species data.",
+      "limits": "A bounded catalog/web search cannot establish that no dataset exists. The eFOI page reports a separate request outcome and does not expose the email attachment described in the response."
+    },
+    "findings": [
+      {
+        "sourceUrl": "https://repository.nfrdi.da.gov.ph/communities/14ec435d-4610-4e58-84dc-c0f53f3dbd20/browse/dateissued",
+        "result": "The official NFRDI repository is publicly browsable; this bounded screen did not surface a downloadable full report, supplement, or taxon-by-site landing table for the 2018 Manila Bay abstract."
+      },
+      {
+        "sourceUrl": "https://www.foi.gov.ph/agencies/pfda/data-request-for-municipal-fishport-in-tanza-cavite-julugan-fish-port/",
+        "result": "The public PFDA eFOI page shows a request for 2020–2025 Tanza landed-species/fauna information was marked successful, with the response saying only some requested information was provided by email. The page itself contains no dataset or attachment, so it is an access lead rather than a reusable data source."
+      }
+    ],
+    "decision": {
+      "newSpeciesAssertions": 0,
+      "newOccurrenceRows": 0,
+      "newWaterbodyAssignments": 0,
+      "publicAppProjection": false,
+      "reason": "No new open, site-resolved primary record was found in this bounded screen; retain the data gap without treating it as biological absence."
+    }
+  },
   "decision": {
     "sourceRegistryEntriesAdded": 1,
     "speciesAssertionsAdded": 0,
@@ -94,7 +119,7 @@
     "reason": "The NAST abstract confirms a historical landing-data study but omits site-level fish tables and capture origins. Its relationship to the overlapping NFRDI trawl survey is unresolved, so the source is cataloged without additive counts or species rows."
   },
   "nextActions": [
-    "Look for an openly accessible full report, landing-site data table, or supplement with the 16 site names and taxon-to-site records.",
+    "The 2 December 2026 bounded repository/web screen found no openly downloadable full report, site table, or supplement. Revisit only if a new public accession or source record is located; this search does not prove the data do not exist.",
     "Compare any retrieved landing data with the 2017 trawl table and the separately published Manila Bay species studies before counting taxa or catches.",
     "Keep Manila Bay shared across L1/L2/L3 and avoid assigning landing ports to capture waters without trip-level provenance.",
     "Continue independent freshwater, brackish, river, lake, wetland, and estero discovery; this source concerns marine capture-fishery landings."
@@ -111,6 +136,14 @@
     {
       "url": "https://www.nfrdi.da.gov.ph/tpjf/vol24/Manila%20Bay%20Resources/Species%20Composition%2C%20Distribution%2C%20Biomass%20Trends%20and%20Exploitation%20of.pdf",
       "supports": "Comparison source for the separate March 2014–October 2015 experimental otter-trawl sampling frame."
+    },
+    {
+      "url": "https://repository.nfrdi.da.gov.ph/communities/14ec435d-4610-4e58-84dc-c0f53f3dbd20/browse/dateissued",
+      "supports": "Official NFRDI Knowledge Products Repository screened for an openly downloadable full report or landing-site table."
+    },
+    {
+      "url": "https://www.foi.gov.ph/agencies/pfda/data-request-for-municipal-fishport-in-tanza-cavite-julugan-fish-port/",
+      "supports": "Public PFDA eFOI request page; its response says partial information was sent by email, but no dataset attachment is exposed on the page."
     }
   ]
 }
