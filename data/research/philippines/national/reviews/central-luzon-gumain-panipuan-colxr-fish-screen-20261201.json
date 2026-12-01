@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-gumain-panipuan-colxr-fish-screen-20261201",
+  "reviewedOn": "2026-12-01",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "provinceName": "Pampanga",
+  "waterbodyNamesAsReported": [
+    "Gumain River",
+    "Panipuan Creek"
+  ],
+  "relatedReviewFiles": [
+    "data/research/philippines/national/reviews/central-luzon-mtsp-gumain-panipuan-fishpond-context-review-20261201.json"
+  ],
+  "sourceIds": [
+    "world-bank-mtsp-lahar-area-eis-2005",
+    "gbif-gumain-panipuan-colxr-screen-20261201",
+    "gbif-col-xr-taxonomy-matching"
+  ],
+  "status": "six-col-xr-actinopterygii-exact-field-counts-zero;positive-control-22;gumain-all-taxa-control-one-nonfish;not-absence-evidence;research-only",
+  "question": "Do GBIF indexed occurrence fields expose ray-finned fish records for the two historical freshwater site names, and what does a bounded all-taxa control return?",
+  "input": {
+    "siteContextReview": "data/research/philippines/national/reviews/central-luzon-mtsp-gumain-panipuan-fishpond-context-review-20261201.json",
+    "taxonSnapshot": {
+      "path": "data/research/philippines/raw/national/camiling-river-colxr-occurrence-screen-20261127/taxon-match-actinopterygii.json",
+      "sha256": "01e8f9b1849920667c67c91d22f0d6129c2b89c5368239d3aa6775e8bdc33c29",
+      "checklistKey": "7ddf754f-d193-4cc9-b351-99906754a03b",
+      "taxonKey": "8VR36",
+      "taxonName": "Actinopterygii",
+      "rank": "GIGACLASS",
+      "checklist": "Catalogue of Life Extended Release"
+    }
+  },
+  "method": {
+    "endpoint": "https://api.gbif.org/v1/occurrence/search",
+    "procedure": "Ran six bounded CoL XR Actinopterygii exact-field count queries for the named Gumain River and Panipuan Creek, two all-taxa locality controls, and one Laguna de Bay positive control. Requests used country=PH, occurrenceStatus=PRESENT, limit=0, offset=0. No occurrence rows were returned by count queries. The one all-taxa Gumain River locality hit was separately retrieved by occurrence key to determine that it is not a fish.",
+    "taxonomicScope": "CoL XR Actinopterygii (usage key 8VR36, rank GIGACLASS), pinned to checklist 7ddf754f-d193-4cc9-b351-99906754a03b. This is a selected ray-finned-fish concept, not all fishes; it excludes sharks and rays and may miss records outside the selected checklist concept.",
+    "queryResults": [
+      {
+        "id": "fish-waterbody-gumain-exact",
+        "field": "waterBody",
+        "term": "Gumain River",
+        "taxonFiltered": true,
+        "purpose": "Exact GBIF waterBody field query for the source-named river.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=8VR36&waterBody=Gumain+River",
+        "count": 0,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/gumain-panipuan-colxr-screen-20261201/fish-waterbody-gumain-exact.json",
+          "bytes": 78,
+          "sha256": "fc65a2e2c30d95bb92b2013f9cedb2e06affc205ae22285172e7d8e040e041e5"
+        }
+      },
+      {
+        "id": "fish-locality-gumain-river",
+        "field": "locality",
+        "term": "Gumain River",
+        "taxonFiltered": true,
+        "purpose": "Exact locality field query using the source-named river.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=8VR36&locality=Gumain+River",
+        "count": 0,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/gumain-panipuan-colxr-screen-20261201/fish-locality-gumain-river.json",
+          "bytes": 78,
+          "sha256": "fc65a2e2c30d95bb92b2013f9cedb2e06affc205ae22285172e7d8e040e041e5"
+        }
+      },
+      {
+        "id": "fish-locality-gumain",
+        "field": "locality",
+        "term": "Gumain",
+        "taxonFiltered": true,
+        "purpose": "Short locality-string variant for the source-named river.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=8VR36&locality=Gumain",
+        "count": 0,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/gumain-panipuan-colxr-screen-20261201/fish-locality-gumain.json",
+          "bytes": 78,
+          "sha256": "fc65a2e2c30d95bb92b2013f9cedb2e06affc205ae22285172e7d8e040e041e5"
+        }
+      },
+      {
+        "id": "fish-waterbody-panipuan-exact",
+        "field": "waterBody",
+        "term": "Panipuan Creek",
+        "taxonFiltered": true,
+        "purpose": "Exact GBIF waterBody field query for the source-named creek.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=8VR36&waterBody=Panipuan+Creek",
+        "count": 0,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/gumain-panipuan-colxr-screen-20261201/fish-waterbody-panipuan-exact.json",
+          "bytes": 78,
+          "sha256": "fc65a2e2c30d95bb92b2013f9cedb2e06affc205ae22285172e7d8e040e041e5"
+        }
+      },
+      {
+        "id": "fish-locality-panipuan-creek",
+        "field": "locality",
+        "term": "Panipuan Creek",
+        "taxonFiltered": true,
+        "purpose": "Exact locality field query using the source-named creek.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=8VR36&locality=Panipuan+Creek",
+        "count": 0,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/gumain-panipuan-colxr-screen-20261201/fish-locality-panipuan-creek.json",
+          "bytes": 78,
+          "sha256": "fc65a2e2c30d95bb92b2013f9cedb2e06affc205ae22285172e7d8e040e041e5"
+        }
+      },
+      {
+        "id": "fish-locality-panipuan",
+        "field": "locality",
+        "term": "Panipuan",
+        "taxonFiltered": true,
+        "purpose": "Short locality-string variant for the source-named creek.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=8VR36&locality=Panipuan",
+        "count": 0,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/gumain-panipuan-colxr-screen-20261201/fish-locality-panipuan.json",
+          "bytes": 78,
+          "sha256": "fc65a2e2c30d95bb92b2013f9cedb2e06affc205ae22285172e7d8e040e041e5"
+        }
+      },
+      {
+        "id": "all-taxa-locality-gumain-river-control",
+        "field": "locality",
+        "term": "Gumain River",
+        "taxonFiltered": false,
+        "purpose": "All-taxa exact locality control; not a fish count or checklist.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&locality=Gumain+River",
+        "count": 1,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/gumain-panipuan-colxr-screen-20261201/all-taxa-locality-gumain-river-control.json",
+          "bytes": 79,
+          "sha256": "c6cd9da8268ad5c968f7cabc1f98dc0586350010d4c9bf68f3f7397ce5c06d25"
+        }
+      },
+      {
+        "id": "all-taxa-locality-panipuan-control",
+        "field": "locality",
+        "term": "Panipuan",
+        "taxonFiltered": false,
+        "purpose": "All-taxa locality control; not a fish count or checklist.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&locality=Panipuan",
+        "count": 0,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/gumain-panipuan-colxr-screen-20261201/all-taxa-locality-panipuan-control.json",
+          "bytes": 78,
+          "sha256": "fc65a2e2c30d95bb92b2013f9cedb2e06affc205ae22285172e7d8e040e041e5"
+        }
+      },
+      {
+        "id": "fish-waterbody-laguna-de-bay-positive-control",
+        "field": "waterBody",
+        "term": "Laguna de Bay",
+        "taxonFiltered": true,
+        "purpose": "Positive control showing the selected taxon/checklist query returns a known named-waterbody count; not Central Luzon evidence.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=8VR36&waterBody=Laguna+de+Bay",
+        "count": 22,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/gumain-panipuan-colxr-screen-20261201/fish-waterbody-laguna-de-bay-positive-control.json",
+          "bytes": 80,
+          "sha256": "c2b34c421d0116e170c67b82649001a60ffa6c01e692061c0d3d33c26c869222"
+        }
+      }
+    ],
+    "allTaxaGumainHit": {
+      "requestUrl": "https://api.gbif.org/v1/occurrence/215798996",
+      "record": {
+        "key": 215798996,
+        "scientificName": "Melanoides Olivier, 1804",
+        "kingdom": "Animalia",
+        "phylum": "Mollusca",
+        "class": "Gastropoda",
+        "taxonRank": "GENUS",
+        "locality": "Gumain River",
+        "eventDate": "1945-06",
+        "basisOfRecord": "PRESERVED_SPECIMEN",
+        "institutionCode": "ANSP",
+        "collectionCode": "M",
+        "catalogNumber": "MO388507",
+        "datasetKey": "86b50d88-f762-11e1-a439-00145eb45e9a",
+        "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode"
+      },
+      "relevance": "A genus-level Melanoides mollusc record, not a fish. The GBIF occurrence record displays a CC BY-NC 4.0 license; it is retained only as a local research receipt and is not copied to app data or redistributed.",
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/gumain-panipuan-colxr-screen-20261201/gumain-river-all-taxa-hit-215798996.json",
+        "bytes": 4568,
+        "sha256": "4913e43d333150b323e79ae4738279231b19f303bdb58bab1094559840b0c4d3"
+      }
+    },
+    "limits": "Zero counts are bounded GBIF text-index results, not evidence of biological absence. Exact fields can miss aliases, spelling variants, locality values stored elsewhere, records outside GBIF, or records not assigned to the pinned CoL XR taxon concept. The Laguna de Bay control confirms the selected query path returns records but does not validate coverage for Pampanga. The all-taxa Gumain hit is not fish evidence."
+  },
+  "summary": {
+    "actinopterygiiExactFieldQueries": 6,
+    "actinopterygiiExactFieldPositiveQueries": 0,
+    "actinopterygiiExactFieldZeroQueries": 6,
+    "allTaxaLocalityControls": 2,
+    "gumainAllTaxaCount": 1,
+    "gumainAllTaxaFishHits": 0,
+    "panipuanAllTaxaCount": 0,
+    "positiveControlCount": 22,
+    "occurrenceRowsAdded": 0,
+    "publicAppRowsAdded": 0
+  },
+  "decision": {
+    "speciesAssertionsAdded": 0,
+    "occurrenceAssertionsAdded": 0,
+    "waterbodyRowsAdded": 0,
+    "coordinatesAdded": 0,
+    "geometryAdded": false,
+    "publicAppRowsAdded": 0,
+    "publicationApproval": false,
+    "regionalBaselineComplete": false,
+    "explanation": "Keep the screen as a bounded discovery result. The API returned no CoL XR Actinopterygii matches for the six exact field queries; it neither confirms nor rules out fish in either waterbody. The unrelated 1945 Melanoides specimen is not fish evidence and must not be assigned to the EIS stations."
+  },
+  "nextAction": "Search additional locality aliases, museum/catalogue sources, and recent site-resolved freshwater surveys for Gumain River and Panipuan Creek. Require fish-specific capture locality, date, methods, identification support, and record-level reuse review before adding any species or occurrence.",
+  "sources": [
+    {
+      "sourceId": "world-bank-mtsp-lahar-area-eis-2005",
+      "url": "https://documents1.worldbank.org/curated/en/348131468763218687/pdf/E10730v40EIS0V1in0Lahar0area0Feb005.pdf",
+      "supports": "Printed EIS pp. 3-16 to 3-18 name the historic Gumain River and Panipuan Creek site context; Annex Table 3-31 in the companion source gives station naming and sampling coordinates. It does not supply the GBIF query result."
+    },
+    {
+      "sourceId": "gbif-gumain-panipuan-colxr-screen-20261201",
+      "url": "https://api.gbif.org/v1/occurrence/search",
+      "supports": "The request URLs, count responses, filter limits, positive control, and record-level follow-up are documented in this review."
+    },
+    {
+      "sourceId": "gbif-col-xr-taxonomy-matching",
+      "url": "https://techdocs.gbif.org/en/data-processing/taxonomy-interpretation",
+      "supports": "GBIF taxonomy matching documentation and the pinned local CoL XR Actinopterygii snapshot identify the filter concept used."
+    }
+  ]
+}
