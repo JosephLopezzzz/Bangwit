@@ -1286,7 +1286,7 @@
     },
     {
       "path": "data/research/philippines/luzon-completion-manifest.json",
-      "sha256": "dc7acf55d1105bb56c92d2842d52ae7ab6b71ddc9e52f938f362ef57e28aec03"
+      "sha256": "3450e21d1ae29bc8b1e732f1e7b961215a202c79a46525922b044ff3cc377c10"
     },
     {
       "path": "data/research/philippines/makiling-gbif-source-review.json",
@@ -2853,6 +2853,10 @@
       "sha256": "447c28b73c706b85d563a0fab6bf872aa05402c8b58ecb7576f8f382ba4d047e"
     },
     {
+      "path": "data/research/philippines/national/reviews/central-luzon-aurora-dibut-article-rights-crossref-followup-20261202.json",
+      "sha256": "670f217648e0121e5bc161e323cef298925a7151082b8e5d78c67755648ee007"
+    },
+    {
       "path": "data/research/philippines/national/reviews/central-luzon-aurora-dibut-catalog-taxonomy-crosscheck-20261127.json",
       "sha256": "f85e8216d8db86197f5360d680bf2a4f7f1ae4038bbc4ab4586371ef447ae5de"
     },
@@ -4398,7 +4402,7 @@
     },
     {
       "path": "data/research/philippines/sources.json",
-      "sha256": "381df918e7b6117dabfd9f9b683895ffea5c4d97abcafd8932ebf23d6c9d1e46"
+      "sha256": "064f2620535442ba9cf2357daeefb007705f9e3f01f562f7dfecaa47eb04bdfb"
     },
     {
       "path": "data/research/philippines/taal-checklist-decisions.json",
@@ -4458,24 +4462,24 @@
     }
   ],
   "summary": {
-    "reviewArtifactsScanned": 472,
+    "reviewArtifactsScanned": 473,
     "regionCount": 8,
     "sourceRegistryUniqueIds": 1343,
     "sourceIdentityCrosswalkGroups": 10,
     "reviewClassifications": {
-      "directly-linked": 405,
+      "directly-linked": 406,
       "indirectly-linked": 30,
       "national-context-only": 2,
       "shared-across-regions": 35
     },
     "brokenOrUnresolvedJsonReferences": 0,
     "missingSourceIdLinks": 0,
-    "localRawReferenceCount": 956,
-    "localRawReferencesAvailable": 956,
+    "localRawReferenceCount": 958,
+    "localRawReferencesAvailable": 958,
     "localRawReferencesUnresolved": 0,
     "localRawHashMismatchReferences": 0,
     "localRawNonmatchingBasenameCandidates": 3,
-    "uniqueLocalRawInputsMatched": 889,
+    "uniqueLocalRawInputsMatched": 890,
     "manuallyReviewedRegionalAssociations": 32,
     "nationalContextArtifacts": 3,
     "unlinkedManualAssociations": 0,
@@ -4511,10 +4515,10 @@
       "rolloutKey": "L3",
       "regionId": "0300000000",
       "name": "Region III (Central Luzon)",
-      "manifestReferenceCount": 174,
-      "directlyLinkedReviewCount": 162,
+      "manifestReferenceCount": 175,
+      "directlyLinkedReviewCount": 163,
       "indirectlyLinkedReviewCount": 17,
-      "declaredOrLinkedReviewCount": 180,
+      "declaredOrLinkedReviewCount": 181,
       "unaccountedExplicitReviewCount": 0,
       "baselineReviewed": false,
       "scopeFrozen": false
@@ -7258,6 +7262,32 @@
         "denr-bmb-luzon-inland-wetlands-atlas-2014",
         "ijat-aatsea-2017-baler-river-fish-abstract",
         "pcaarrd-clsu-denr-central-luzon-watersheds-2019"
+      ],
+      "missingSourceIds": [],
+      "explicitSuccessorReferences": []
+    },
+    {
+      "path": "data/research/philippines/national/reviews/central-luzon-aurora-dibut-article-rights-crossref-followup-20261202.json",
+      "sha256": "670f217648e0121e5bc161e323cef298925a7151082b8e5d78c67755648ee007",
+      "reviewId": "central-luzon-aurora-dibut-article-rights-crossref-followup-20261202",
+      "reviewedOn": "2026-12-02",
+      "phaseId": "L3",
+      "declaredRegionIds": [
+        "0300000000"
+      ],
+      "manualAssociation": null,
+      "nationalContextDisposition": null,
+      "directRegionIds": [
+        "0300000000"
+      ],
+      "indirectRegionIds": [],
+      "relatedRegionIds": [
+        "0300000000"
+      ],
+      "classification": "directly-linked",
+      "publicationApproval": null,
+      "sourceIds": [
+        "aurora-dibut-river-ichthyofauna-2025"
       ],
       "missingSourceIds": [],
       "explicitSuccessorReferences": []
@@ -21550,6 +21580,19 @@
         "nonmatchingCandidates": []
       },
       {
+        "from": "data/research/philippines/national/reviews/central-luzon-aurora-dibut-article-rights-crossref-followup-20261202.json",
+        "field": "$.rawSnapshot.files[0].path",
+        "referencedPath": "crossref-record.json",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/aurora-dibut-article-rights-20261202/crossref-record.json",
+            "sha256": "8e8f5571bec7fdf5a41de207ab4241f2295acc0a347a18581399989c54f227ea"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
         "from": "data/research/philippines/national/reviews/central-luzon-aurora-dibut-catalog-taxonomy-crosscheck-20261127.json",
         "field": "$.abstractVariantCrosswalk[0].exactCatalogQuery.rawResponse.path",
         "referencedPath": "data/research/philippines/raw/national/dibut-catalog-taxonomy-20261127/23-planiliza-macrolepsis.html",
@@ -30588,6 +30631,19 @@
       },
       {
         "from": "data/research/philippines/sources.json",
+        "field": "$.sources[174].access.crossrefResponse.path",
+        "referencedPath": "raw/national/aurora-dibut-article-rights-20261202/crossref-record.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/aurora-dibut-article-rights-20261202/crossref-record.json",
+            "sha256": "8e8f5571bec7fdf5a41de207ab4241f2295acc0a347a18581399989c54f227ea"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/sources.json",
         "field": "$.sources[203].access.rawPath",
         "referencedPath": "raw/gbif-bulacan-waterbody-screen-20261024/inat-observations-bulk.json",
         "availability": "available-unpinned",
@@ -32326,6 +32382,11 @@
       {
         "path": "data/research/philippines/raw/national/alangan-river-colxr-screen-20261201/query-summary.json",
         "sha256": "6d4becd6a8e3605d52d1b9db53172a3a42abf4784b9d627257cfcf87232922d9",
+        "referenceCount": 2
+      },
+      {
+        "path": "data/research/philippines/raw/national/aurora-dibut-article-rights-20261202/crossref-record.json",
+        "sha256": "8e8f5571bec7fdf5a41de207ab4241f2295acc0a347a18581399989c54f227ea",
         "referenceCount": 2
       },
       {
