@@ -1286,7 +1286,7 @@
     },
     {
       "path": "data/research/philippines/luzon-completion-manifest.json",
-      "sha256": "3066008d24aa5671ad2cfed4983440a7bdc6470cf16ac4b85f5aa6b04e1bf630"
+      "sha256": "3fcba1aaff311449243fa62fe97c9366dbe37005c064c24ed053a9b8546941ec"
     },
     {
       "path": "data/research/philippines/makiling-gbif-source-review.json",
@@ -2763,6 +2763,10 @@
     {
       "path": "data/research/philippines/national/reviews/calabarzon-worms-higher-rank-catalog-review-20261202.json",
       "sha256": "16bc6abd8546900af3f6868bf8550d3d7c1e5b203512974be0059628b817d7c0"
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-worms-nonaccepted-refresh-20261202.json",
+      "sha256": "a9b60c38a8203acbdd5f4a078172d4071cbf1ac646698571e95ba46227bf02f8"
     },
     {
       "path": "data/research/philippines/national/reviews/car-abra-issaas-freshwater-profile-2009-source-screen-20261120.json",
@@ -4342,7 +4346,7 @@
     },
     {
       "path": "data/research/philippines/sources.json",
-      "sha256": "8345ee0adcdd01fcd096d9aac23e3d7234de157d372f7212201fe39b598cc6b0"
+      "sha256": "44a59f67e28713e397259b0c698c4282021fe8f7cb513d79b1b3637535951ead"
     },
     {
       "path": "data/research/philippines/taal-checklist-decisions.json",
@@ -4402,24 +4406,24 @@
     }
   ],
   "summary": {
-    "reviewArtifactsScanned": 458,
+    "reviewArtifactsScanned": 459,
     "regionCount": 8,
     "sourceRegistryUniqueIds": 1331,
     "sourceIdentityCrosswalkGroups": 10,
     "reviewClassifications": {
-      "directly-linked": 396,
+      "directly-linked": 397,
       "indirectly-linked": 25,
       "national-context-only": 2,
       "shared-across-regions": 35
     },
     "brokenOrUnresolvedJsonReferences": 0,
     "missingSourceIdLinks": 0,
-    "localRawReferenceCount": 922,
-    "localRawReferencesAvailable": 922,
+    "localRawReferenceCount": 923,
+    "localRawReferencesAvailable": 923,
     "localRawReferencesUnresolved": 0,
     "localRawHashMismatchReferences": 0,
     "localRawNonmatchingBasenameCandidates": 3,
-    "uniqueLocalRawInputsMatched": 868,
+    "uniqueLocalRawInputsMatched": 869,
     "manuallyReviewedRegionalAssociations": 32,
     "nationalContextArtifacts": 3,
     "unlinkedManualAssociations": 0,
@@ -4431,10 +4435,10 @@
       "rolloutKey": "L1",
       "regionId": "0400000000",
       "name": "Region IV-A (CALABARZON)",
-      "manifestReferenceCount": 97,
-      "directlyLinkedReviewCount": 87,
+      "manifestReferenceCount": 98,
+      "directlyLinkedReviewCount": 88,
       "indirectlyLinkedReviewCount": 24,
-      "declaredOrLinkedReviewCount": 116,
+      "declaredOrLinkedReviewCount": 117,
       "unaccountedExplicitReviewCount": 0,
       "baselineReviewed": false,
       "scopeFrozen": false
@@ -6585,6 +6589,32 @@
       "publicationApproval": null,
       "sourceIds": [
         "calacademy-catalog-classification",
+        "worms-aphia-rest-api"
+      ],
+      "missingSourceIds": [],
+      "explicitSuccessorReferences": []
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-worms-nonaccepted-refresh-20261202.json",
+      "sha256": "a9b60c38a8203acbdd5f4a078172d4071cbf1ac646698571e95ba46227bf02f8",
+      "reviewId": "calabarzon-worms-nonaccepted-refresh-20261202",
+      "reviewedOn": "2026-12-02",
+      "phaseId": "L1",
+      "declaredRegionIds": [
+        "0400000000"
+      ],
+      "manualAssociation": null,
+      "nationalContextDisposition": null,
+      "directRegionIds": [
+        "0400000000"
+      ],
+      "indirectRegionIds": [],
+      "relatedRegionIds": [
+        "0400000000"
+      ],
+      "classification": "directly-linked",
+      "publicationApproval": null,
+      "sourceIds": [
         "worms-aphia-rest-api"
       ],
       "missingSourceIds": [],
@@ -20817,6 +20847,19 @@
         "nonmatchingCandidates": []
       },
       {
+        "from": "data/research/philippines/national/reviews/calabarzon-worms-nonaccepted-refresh-20261202.json",
+        "field": "$.inputs[1].path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-worms-nonaccepted-refresh-20261202/manifest.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-worms-nonaccepted-refresh-20261202/manifest.json",
+            "sha256": "8c5e0a98096e85816cb411d4fb1af7fe50337343fe280d9ca3e997cfd615f297"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
         "from": "data/research/philippines/national/reviews/central-luzon-angat-bpc001-13-georeference-plausibility-20261119.json",
         "field": "$.rawSnapshot.files[0].path",
         "referencedPath": "angat-occurrence.json",
@@ -31840,6 +31883,11 @@
       {
         "path": "data/research/philippines/raw/national/calabarzon-worms-genus-catalog-20261202/manifest.json",
         "sha256": "859f28bc7b4076fcaf78ea4a65b792c2db550fc408ce1cfdf24579aacd487784",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-worms-nonaccepted-refresh-20261202/manifest.json",
+        "sha256": "8c5e0a98096e85816cb411d4fb1af7fe50337343fe280d9ca3e997cfd615f297",
         "referenceCount": 1
       },
       {

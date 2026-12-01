@@ -59,6 +59,10 @@ The version difference is reconciled: the live California Academy publisher IPT 
 
 The full WoRMS responses are cached only under the Git-ignored research raw directory. The tracked aggregate is `reviews/obis-cas-ich-calabarzon-worms-crosswalk-20261107.json` and contains no WoRMS scientific names, occurrence IDs, coordinates, or locality strings. WoRMS requires citation and a link when its content is distributed; its terms also require at least four updates per year when distributing WoRMS content and prohibit redistribution of the full database. Recheck the current terms before any app integration. The 26 non-accepted statuses, two missing valid-ID pointers, 158 higher-rank IDs, and 361 original-name differences remain manual review queues.
 
+### WoRMS non-accepted record refresh — 2 December 2026
+
+A bounded live Aphia REST refresh requested the 26 non-accepted source records and their 24 linked accepted targets (50 IDs total). All 26 statuses and all 24 pointers match the 7 November snapshot; every returned target is currently marked accepted. Both family-rank records point to subfamily targets. Two source records still have no accepted-name pointer (one nomen dubium and one unassessed record). This confirms only the current WoRMS API state, not the original publisher's determination, a specimen identity, or a CALABARZON occurrence. Names and responses remain in ignored storage; the tracked report contains aggregate counts and digests only. See `reviews/calabarzon-worms-nonaccepted-refresh-20261202.json`, the [WoRMS API documentation](https://www.marinespecies.org/aphia.php?p=webservice), and [WoRMS terms](https://www.marinespecies.org/about.php).
+
 The adapter needs no API key, reuses cached batches by default, and supports `npm run species:national:obis:calabarzon-worms -- --refresh` to fetch a new dated snapshot without replacing the previous local cache.
 
 ### WoRMS higher-rank labels: Catalog of Fishes cross-check — 2 December 2026

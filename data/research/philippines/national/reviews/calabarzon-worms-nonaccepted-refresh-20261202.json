@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-worms-nonaccepted-refresh-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "bounded-live-WoRMS-status-refresh;26-nonaccepted-records;research-only",
+  "question": "Do current WoRMS records retain the statuses and accepted-name pointers recorded in the 7 November CALABARZON crosswalk for its 26 non-accepted IDs?",
+  "sourceIds": [
+    "worms-aphia-rest-api"
+  ],
+  "inputArtifacts": [
+    "national/reviews/obis-cas-ich-calabarzon-worms-crosswalk-20261107.json"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/national/reviews/obis-cas-ich-calabarzon-worms-crosswalk-20261107.json",
+      "sha256": "746d8eef714fb5221d32b120105a6dae192a9adaf8db2024ade7a125ae881eb5",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-worms-nonaccepted-refresh-20261202/manifest.json",
+      "sha256": "8c5e0a98096e85816cb411d4fb1af7fe50337343fe280d9ca3e997cfd615f297",
+      "gitIgnored": true
+    }
+  ],
+  "method": {
+    "authority": "World Register of Marine Species Aphia REST service",
+    "endpoint": "https://www.marinespecies.org/rest/AphiaRecordsByAphiaIDs",
+    "documentation": "https://www.marinespecies.org/aphia.php?p=webservice",
+    "terms": "https://www.marinespecies.org/about.php",
+    "currentRetrievedAtUtc": "2026-12-01T17:47:11.286369+00:00",
+    "recordsRequested": 50,
+    "recordsReturned": 50,
+    "httpStatus": 200,
+    "batchCount": 1,
+    "batchReceipts": [
+      {
+        "batch": 1,
+        "requestedIds": 50,
+        "returnedRecords": 50,
+        "httpStatus": 200
+      }
+    ],
+    "sourceIdsRefreshed": 26,
+    "pinnedSourceStatusCounts": {
+      "junior subjective synonym": 2,
+      "misspelling - incorrect subsequent spelling": 6,
+      "nomen dubium": 1,
+      "superseded combination": 14,
+      "superseded rank": 2,
+      "unassessed": 1
+    },
+    "pinnedSourceRankStatusCounts": {
+      "Family__superseded rank": 2,
+      "Genus__junior subjective synonym": 1,
+      "Species__junior subjective synonym": 1,
+      "Species__misspelling - incorrect subsequent spelling": 6,
+      "Species__nomen dubium": 1,
+      "Species__superseded combination": 14,
+      "Species__unassessed": 1
+    },
+    "currentSourceStatusCounts": {
+      "junior subjective synonym": 2,
+      "misspelling - incorrect subsequent spelling": 6,
+      "nomen dubium": 1,
+      "superseded combination": 14,
+      "superseded rank": 2,
+      "unassessed": 1
+    },
+    "currentSourceRankStatusCounts": {
+      "Family__superseded rank": 2,
+      "Genus__junior subjective synonym": 1,
+      "Species__junior subjective synonym": 1,
+      "Species__misspelling - incorrect subsequent spelling": 6,
+      "Species__nomen dubium": 1,
+      "Species__superseded combination": 14,
+      "Species__unassessed": 1
+    },
+    "sourceRecordStatusesChanged": 0,
+    "acceptedIdPointerChanges": 0,
+    "acceptedIdPointerPresenceChanges": 0,
+    "acceptedNameStringChanges": 0,
+    "currentAcceptedIdPointersPresent": 24,
+    "currentAcceptedIdPointersMissing": 2,
+    "currentTargetRecordsReturned": 24,
+    "currentTargetStatusCounts": {
+      "accepted": 24
+    },
+    "currentTargetRankCounts": {
+      "Genus": 1,
+      "Species": 21,
+      "Subfamily": 2
+    },
+    "currentTargetRecordsAccepted": 24,
+    "familyRecordTargetRankCounts": {
+      "Subfamily": 2
+    },
+    "recordStatusRankSha256": "63548a5975cb00f094ea6642cff24db2de6dbe0b96799286bae0cfc6995a4ef1",
+    "sourceToCurrentTargetSha256": "a383346f52da886397ad3a0f2893bb115b2bc52cd9fe65b8e3ff8b3f1463b3b9",
+    "trackedTaxonNameDisclosure": false
+  },
+  "findings": {
+    "sourceNonacceptedRecordsRefreshed": 26,
+    "currentSourceStatusCounts": {
+      "junior subjective synonym": 2,
+      "misspelling - incorrect subsequent spelling": 6,
+      "nomen dubium": 1,
+      "superseded combination": 14,
+      "superseded rank": 2,
+      "unassessed": 1
+    },
+    "sourceRecordStatusesChanged": 0,
+    "currentAcceptedIdPointersPresent": 24,
+    "currentAcceptedIdPointersMissing": 2,
+    "currentTargetRecordsReturned": 24,
+    "currentTargetRecordsAccepted": 24,
+    "familyRecordTargetRankCounts": {
+      "Subfamily": 2
+    },
+    "specimenOrOccurrenceIdentitiesResolved": 0,
+    "speciesPromotions": 0,
+    "appRowsAdded": 0,
+    "interpretation": "This refresh verifies only what the current WoRMS API reports for the pinned names and IDs. A synonym, spelling, rank, or accepted-name pointer does not validate the original publisher determination, identify a specimen, establish a Cavite occurrence, or prove current local presence.",
+    "unresolvedHandling": "Records with missing/changed pointers or statuses remain held for source-level review. A stable WoRMS status is not independent taxonomic confirmation."
+  },
+  "reuseConditions": {
+    "terms": "WoRMS states taxonomic text/content is CC BY with attribution and prohibits redistribution of the entire database without prior written agreement.",
+    "trackedContent": "Only aggregate status/pointer counts and hashes are included; no taxon names, AphiaIDs, source record text, or occurrence data are copied.",
+    "rawContent": "The bounded API response and receipt are held in Git-ignored local storage; this is not a database dump.",
+    "publicationApproval": false
+  },
+  "limitations": [
+    "Aphia/WoRMS reports taxonomic names and relationships; it does not verify CAS specimens or their locality records.",
+    "A current accepted-name pointer is nomenclatural linkage, not an independent taxonomic decision or evidence of regional occurrence.",
+    "The two family rank-change records need comparison of their current target ranks against an independent fish classification.",
+    "The 24 species/genus-level records with accepted-name pointers need independent name/status checks; the two without pointers remain unresolved.",
+    "No source-specific occurrence, coordinate, date, waterbody, safety, catchability, or publication claim is admitted."
+  ],
+  "nextActions": [
+    "Compare the two current family-group targets and the 24 redirected genus/species labels against exact records in the Catalog of Fishes; preserve ambiguous/no-match results.",
+    "Keep the two records without current accepted-name pointers unresolved and do not infer species identity or local presence.",
+    "Continue the eight multiply matched genus labels as a separate manual nomenclatural queue."
+  ]
+}
