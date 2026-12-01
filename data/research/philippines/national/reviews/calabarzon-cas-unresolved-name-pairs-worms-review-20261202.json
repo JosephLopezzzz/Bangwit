@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-cas-unresolved-name-pairs-worms-review-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "ten-CAS-name-pairs-secondary-WoRMS-exact-name-crosscheck;not-specimen-identity;research-only",
+  "question": "Does a second, expert-edited marine name register place either side of the ten unresolved CAS/OBIS name pairs under the same accepted name?",
+  "sourceIds": [
+    "calacademy-cas-ichthyology-gbif-dataset-efh2ib",
+    "worms-aphia-rest-api"
+  ],
+  "inputArtifacts": [
+    "national/reviews/calabarzon-cas-direct-taxonomy-record-followup-20261201.json",
+    "national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-cas-direct-taxonomy-record-followup-20261201.json",
+      "sha256": "a6e6083b18d2b9a000b4f6e6e59b77ddbb6c9071e5a335ef873bcb5e08a54070",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
+      "sha256": "26f5765b3940ef41b4ccbaa800183e70e0fe312d7db9d417baa6f003ec06bcff",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-cas-unresolved-name-pairs-worms-20261202/aphia-exact-name-responses.json",
+      "sha256": "44352d4bc631d78824183eaa5a1306c5a5e37b16c7697020b589616828d4d441",
+      "gitIgnored": true
+    }
+  ],
+  "method": {
+    "authority": "World Register of Marine Species (WoRMS), expert-edited Aphia taxonomic register",
+    "endpoint": "https://www.marinespecies.org/rest/AphiaRecordsByName/{ScientificName}?like=false&marine_only=false",
+    "apiDocumentation": "https://www.marinespecies.org/rest/",
+    "queries": {
+      "unresolvedPairs": 10,
+      "uniqueExactNames": 20,
+      "httpFailures": 0
+    },
+    "exactMatchPolicy": "Only exact case-insensitive scientificname equality from the exact-name endpoint is counted. Fuzzy or partial matches are not used. Accepted-name targets are recorded as secondary nomenclatural cross-checks only.",
+    "limitation": "WoRMS is not an independent examination of the CAS specimen, label, source record, or original taxonomic determination; it does not establish that the publisher intended the indexed taxon for that specimen.",
+    "reuseTerms": "WoRMS text/content is CC BY with attribution; the site states the complete database may not be redistributed absent prior written agreement. Only this bounded name cross-check is recorded; no bulk database copy is made.",
+    "cacheUsed": false
+  },
+  "findings": {
+    "pairsReviewed": 10,
+    "pairRelationCounts": {
+      "sharedAcceptedNameTarget": 10,
+      "differentAcceptedNameTargets": 0,
+      "unresolvedOrAmbiguous": 0
+    },
+    "pairs": [
+      {
+        "sourceName": "Ctenogobius criniger",
+        "indexedName": "Yongeichthys criniger",
+        "sourceNameExactMatchCount": 1,
+        "indexedNameExactMatchCount": 1,
+        "sourceNameRecords": [
+          {
+            "matchedScientificName": "Ctenogobius criniger",
+            "status": "unaccepted",
+            "acceptedNameTarget": "Yongeichthys criniger",
+            "aphiaId": 309505,
+            "validAphiaId": 278114,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=309505"
+          }
+        ],
+        "indexedNameRecords": [
+          {
+            "matchedScientificName": "Yongeichthys criniger",
+            "status": "accepted",
+            "acceptedNameTarget": "Yongeichthys criniger",
+            "aphiaId": 278114,
+            "validAphiaId": 278114,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=278114"
+          }
+        ],
+        "woRMSRelation": "same-WoRMS-accepted-name-target-secondary-nomenclature-only"
+      },
+      {
+        "sourceName": "Hemipteronotus pentadactylus",
+        "indexedName": "Iniistius pentadactylus",
+        "sourceNameExactMatchCount": 1,
+        "indexedNameExactMatchCount": 1,
+        "sourceNameRecords": [
+          {
+            "matchedScientificName": "Hemipteronotus pentadactylus",
+            "status": "unaccepted",
+            "acceptedNameTarget": "Iniistius pentadactylus",
+            "aphiaId": 219000,
+            "validAphiaId": 312553,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=219000"
+          }
+        ],
+        "indexedNameRecords": [
+          {
+            "matchedScientificName": "Iniistius pentadactylus",
+            "status": "accepted",
+            "acceptedNameTarget": "Iniistius pentadactylus",
+            "aphiaId": 312553,
+            "validAphiaId": 312553,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=312553"
+          }
+        ],
+        "woRMSRelation": "same-WoRMS-accepted-name-target-secondary-nomenclature-only"
+      },
+      {
+        "sourceName": "Lactoria cornutus",
+        "indexedName": "Lactoria cornuta",
+        "sourceNameExactMatchCount": 1,
+        "indexedNameExactMatchCount": 1,
+        "sourceNameRecords": [
+          {
+            "matchedScientificName": "Lactoria cornutus",
+            "status": "unaccepted",
+            "acceptedNameTarget": "Lactoria cornuta",
+            "aphiaId": 403459,
+            "validAphiaId": 219904,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=403459"
+          }
+        ],
+        "indexedNameRecords": [
+          {
+            "matchedScientificName": "Lactoria cornuta",
+            "status": "accepted",
+            "acceptedNameTarget": "Lactoria cornuta",
+            "aphiaId": 219904,
+            "validAphiaId": 219904,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=219904"
+          }
+        ],
+        "woRMSRelation": "same-WoRMS-accepted-name-target-secondary-nomenclature-only"
+      },
+      {
+        "sourceName": "Leiognathus blochi",
+        "indexedName": "Nuchequula blochii",
+        "sourceNameExactMatchCount": 1,
+        "indexedNameExactMatchCount": 1,
+        "sourceNameRecords": [
+          {
+            "matchedScientificName": "Leiognathus blochi",
+            "status": "unaccepted",
+            "acceptedNameTarget": "Nuchequula blochii",
+            "aphiaId": 401662,
+            "validAphiaId": 398529,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=401662"
+          }
+        ],
+        "indexedNameRecords": [
+          {
+            "matchedScientificName": "Nuchequula blochii",
+            "status": "accepted",
+            "acceptedNameTarget": "Nuchequula blochii",
+            "aphiaId": 398529,
+            "validAphiaId": 398529,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=398529"
+          }
+        ],
+        "woRMSRelation": "same-WoRMS-accepted-name-target-secondary-nomenclature-only"
+      },
+      {
+        "sourceName": "Oligolepis acutipinnis",
+        "indexedName": "Oligolepis acutipennis",
+        "sourceNameExactMatchCount": 1,
+        "indexedNameExactMatchCount": 1,
+        "sourceNameRecords": [
+          {
+            "matchedScientificName": "Oligolepis acutipinnis",
+            "status": "unaccepted",
+            "acceptedNameTarget": "Oligolepis acutipennis",
+            "aphiaId": 402969,
+            "validAphiaId": 219521,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=402969"
+          }
+        ],
+        "indexedNameRecords": [
+          {
+            "matchedScientificName": "Oligolepis acutipennis",
+            "status": "accepted",
+            "acceptedNameTarget": "Oligolepis acutipennis",
+            "aphiaId": 219521,
+            "validAphiaId": 219521,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=219521"
+          }
+        ],
+        "woRMSRelation": "same-WoRMS-accepted-name-target-secondary-nomenclature-only"
+      },
+      {
+        "sourceName": "Pomadasys hasta",
+        "indexedName": "Pomadasys argenteus",
+        "sourceNameExactMatchCount": 1,
+        "indexedNameExactMatchCount": 1,
+        "sourceNameRecords": [
+          {
+            "matchedScientificName": "Pomadasys hasta",
+            "status": "unaccepted",
+            "acceptedNameTarget": "Pomadasys argenteus",
+            "aphiaId": 218561,
+            "validAphiaId": 218570,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=218561"
+          }
+        ],
+        "indexedNameRecords": [
+          {
+            "matchedScientificName": "Pomadasys argenteus",
+            "status": "accepted",
+            "acceptedNameTarget": "Pomadasys argenteus",
+            "aphiaId": 218570,
+            "validAphiaId": 218570,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=218570"
+          }
+        ],
+        "woRMSRelation": "same-WoRMS-accepted-name-target-secondary-nomenclature-only"
+      },
+      {
+        "sourceName": "Sebastapistes tristis",
+        "indexedName": "Sebastapistes strongia",
+        "sourceNameExactMatchCount": 1,
+        "indexedNameExactMatchCount": 1,
+        "sourceNameRecords": [
+          {
+            "matchedScientificName": "Sebastapistes tristis",
+            "status": "unaccepted",
+            "acceptedNameTarget": "Sebastapistes strongia",
+            "aphiaId": 306498,
+            "validAphiaId": 218115,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=306498"
+          }
+        ],
+        "indexedNameRecords": [
+          {
+            "matchedScientificName": "Sebastapistes strongia",
+            "status": "accepted",
+            "acceptedNameTarget": "Sebastapistes strongia",
+            "aphiaId": 218115,
+            "validAphiaId": 218115,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=218115"
+          }
+        ],
+        "woRMSRelation": "same-WoRMS-accepted-name-target-secondary-nomenclature-only"
+      },
+      {
+        "sourceName": "Therapon jarbua",
+        "indexedName": "Terapon jarbua",
+        "sourceNameExactMatchCount": 1,
+        "indexedNameExactMatchCount": 1,
+        "sourceNameRecords": [
+          {
+            "matchedScientificName": "Therapon jarbua",
+            "status": "unaccepted",
+            "acceptedNameTarget": "Terapon jarbua",
+            "aphiaId": 218352,
+            "validAphiaId": 218350,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=218352"
+          }
+        ],
+        "indexedNameRecords": [
+          {
+            "matchedScientificName": "Terapon jarbua",
+            "status": "accepted",
+            "acceptedNameTarget": "Terapon jarbua",
+            "aphiaId": 218350,
+            "validAphiaId": 218350,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=218350"
+          }
+        ],
+        "woRMSRelation": "same-WoRMS-accepted-name-target-secondary-nomenclature-only"
+      },
+      {
+        "sourceName": "Tripodichthys blochi",
+        "indexedName": "Tripodichthys blochii",
+        "sourceNameExactMatchCount": 1,
+        "indexedNameExactMatchCount": 1,
+        "sourceNameRecords": [
+          {
+            "matchedScientificName": "Tripodichthys blochi",
+            "status": "unaccepted",
+            "acceptedNameTarget": "Tripodichthys blochii",
+            "aphiaId": 403385,
+            "validAphiaId": 283056,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=403385"
+          }
+        ],
+        "indexedNameRecords": [
+          {
+            "matchedScientificName": "Tripodichthys blochii",
+            "status": "accepted",
+            "acceptedNameTarget": "Tripodichthys blochii",
+            "aphiaId": 283056,
+            "validAphiaId": 283056,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=283056"
+          }
+        ],
+        "woRMSRelation": "same-WoRMS-accepted-name-target-secondary-nomenclature-only"
+      },
+      {
+        "sourceName": "Upeneoides tragula",
+        "indexedName": "Upeneus tragula",
+        "sourceNameExactMatchCount": 1,
+        "indexedNameExactMatchCount": 1,
+        "sourceNameRecords": [
+          {
+            "matchedScientificName": "Upeneoides tragula",
+            "status": "unaccepted",
+            "acceptedNameTarget": "Upeneus tragula",
+            "aphiaId": 322284,
+            "validAphiaId": 218689,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=322284"
+          }
+        ],
+        "indexedNameRecords": [
+          {
+            "matchedScientificName": "Upeneus tragula",
+            "status": "accepted",
+            "acceptedNameTarget": "Upeneus tragula",
+            "aphiaId": 218689,
+            "validAphiaId": 218689,
+            "rank": "Species",
+            "isMarine": 1,
+            "recordUrl": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=218689"
+          }
+        ],
+        "woRMSRelation": "same-WoRMS-accepted-name-target-secondary-nomenclature-only"
+      }
+    ],
+    "catalogOfFishesDirectEvidenceStatusChanged": false
+  },
+  "interpretation": [
+    "A shared WoRMS accepted-name target is secondary nomenclatural context only. It cannot repair the missing direct CAS source-name-history link or establish specimen identity.",
+    "Different WoRMS accepted-name targets flag a naming conflict for review; they do not decide which taxon the CAS specimen represents.",
+    "Keep CAS and GBIF scientificName strings unchanged in source records. Do not map a name pair into a new occurrence, species assertion, image, or public app row from this cross-check alone."
+  ],
+  "decision": {
+    "sourceStringsChanged": false,
+    "specimenIdentitiesResolved": 0,
+    "occurrenceRowsAdded": 0,
+    "speciesAssertionsAdded": 0,
+    "publicProjectionChanged": false,
+    "publicationApproval": false,
+    "all72CASBoundaryFlagRecordsRemainResearchOnly": true
+  },
+  "limitations": [
+    "The queried WoRMS API is a secondary authority; taxonomic registers can differ and change over time.",
+    "Aphia exact-name lookup results do not prove a physical specimen's identification or the publisher's historical name usage.",
+    "CAS redistribution and publication restrictions documented in the source registry remain applicable."
+  ],
+  "nextActions": [
+    "Keep all CAS/OBIS mismatches held unless record-specific primary CAS evidence establishes name history and the applicable reuse terms are resolved.",
+    "Continue the separate higher-rank/non-accepted WoRMS queue against an explicitly pinned fish checklist; do not treat this ten-pair cross-check as regional fish coverage."
+  ]
+}

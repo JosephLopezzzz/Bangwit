@@ -268,3 +268,7 @@ Two exact GBIF-hosted CAS records were compared with the pinned publisher archiv
 ### CAS public collection-portal follow-up — 2 December 2026
 
 The public Specify portal returned one matching CAS-SU record for each held catalog item. Locality, water-body, province, and uncertainty repeat the pinned archive; no populated record remarks or datum were exposed, and an image-only filter returned zero results. No label image or new primary locality support was found. CAS states its collection data/images may not be repackaged or redistributed; no Bangwit publication permission is approved. The pair remains held and research-only. See [the portal review](data/research/philippines/national/reviews/calabarzon-cas-banay-direct-portal-review-20261202.json) and [CAS terms](https://www.calacademy.org/scientists/ichthyology-collections).
+
+### CALABARZON CAS/OBIS name pairs — 2 December 2026
+
+A bounded WoRMS exact-name lookup checked the ten CAS/OBIS name pairs that lacked direct Catalog support. All ten CAS-side names are marked unaccepted and map to the same accepted-name targets as the indexed GBIF spellings. This is secondary nomenclatural evidence only: it resolves zero specimen identities, changes no source strings, and adds no app rows. All 72 CAS/OBIS boundary-flag records remain held. See [the review](data/research/philippines/national/reviews/calabarzon-cas-unresolved-name-pairs-worms-review-20261202.json) and [WoRMS terms](https://www.marinespecies.org/about.php).

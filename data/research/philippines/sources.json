@@ -3,7 +3,7 @@
   "checkedOn": "2026-12-01",
   "status": "research-only-source-registry",
   "scope": "National acquisition references, freshwater spatial-source leads, shared Manila Bay marine evidence, MIMAROPA/CALABARZON/Central Luzon identity and inland-water source reviews, and Mindanao regional freshwater survey reviews. Listing is not blanket publication approval; explicitly named projection batches have separate field-level decisions.",
-  "sourceCount": 1329,
+  "sourceCount": 1330,
   "sources": [
     {
       "id": "aoyama-et-al-2015-cagayan-glass-eel-recruitment",
@@ -19607,7 +19607,7 @@
       "sourceYear": null,
       "citation": "Fong J (2026). CAS Ichthyology (ICH). Version 150.551. California Academy of Sciences. Occurrence dataset. https://doi.org/10.15468/efh2ib accessed via GBIF.org on 2026-12-02.",
       "access": {
-        "status": "gbif-dataset-metadata-and-indexed-records-reviewed;provider-catalog-crosschecked-15-CAS-SU-Molawin-lots-and-one-CAS-SU-Pansipit-lot;Dampalit-and-Cambantoc-six-query-exact-field-screen-zero;Lake-Manguao-two-records-held-provider-redistribution-terms-conflict-with-GBIF-CC0-and-taxonomic-crosswalk;research-only;Taal-literal-waterBody-Actinopterygii-variants-Lake-Taal-14-Taal-Lake-2-Pansipit-River-1-held-CAS-terms-2026-11-16;CALABARZON-Banay-two-record-georeference-reviewed;Banay-River-unresolved;research-only;GBIF-exact-CAS-record-and-verbatim-comparison-2026-12-02;no-extra-primary-locality-evidence;gbif-media-count-zero;Banay-River-unresolved;research-only;CAS-public-Specify-portal-matched-2026-12-02;no-populated-record-remarks-or-image-result;redistribution-restricted;research-only",
+        "status": "gbif-dataset-metadata-and-indexed-records-reviewed;provider-catalog-crosschecked-15-CAS-SU-Molawin-lots-and-one-CAS-SU-Pansipit-lot;Dampalit-and-Cambantoc-six-query-exact-field-screen-zero;Lake-Manguao-two-records-held-provider-redistribution-terms-conflict-with-GBIF-CC0-and-taxonomic-crosswalk;research-only;Taal-literal-waterBody-Actinopterygii-variants-Lake-Taal-14-Taal-Lake-2-Pansipit-River-1-held-CAS-terms-2026-11-16;CALABARZON-Banay-two-record-georeference-reviewed;Banay-River-unresolved;research-only;GBIF-exact-CAS-record-and-verbatim-comparison-2026-12-02;no-extra-primary-locality-evidence;gbif-media-count-zero;Banay-River-unresolved;research-only;CAS-public-Specify-portal-matched-2026-12-02;no-populated-record-remarks-or-image-result;redistribution-restricted;research-only;ten-CAS-OBIS-name-pairs-secondary-WoRMS-crosschecked-2026-12-02;specimen-identity-unresolved;research-only",
         "reviewFiles": [
           "national-mindanao-talabaan-gbif-naawan-voucher-screen-20261031.json",
           "calabarzon-molawin-cas-waterbody-field-screen-20261104.json",
@@ -19619,7 +19619,8 @@
           "national/reviews/calabarzon-taal-cas-waterbody-variant-actinopterygii-screen-20261116.json",
           "national/reviews/calabarzon-cas-banay-georeference-remarks-review-20261202.json",
           "national/reviews/calabarzon-cas-banay-gbif-hosted-records-review-20261202.json",
-          "national/reviews/calabarzon-cas-banay-direct-portal-review-20261202.json"
+          "national/reviews/calabarzon-cas-banay-direct-portal-review-20261202.json",
+          "national/reviews/calabarzon-cas-unresolved-name-pairs-worms-review-20261202.json"
         ],
         "fullTextRetrieved": false
       },
@@ -46472,6 +46473,41 @@
         "The Catalog search returns selected records for a name query; no exact heading/status match is not treated as proof that a name is absent from the Catalog."
       ],
       "researchStatus": "calabarzon;cas-ichthyology;fish-taxonomy;catalog-of-fishes;research-only"
+    },
+    {
+      "id": "worms-aphia-rest-api",
+      "title": "WoRMS Aphia exact scientific-name API",
+      "provider": "World Register of Marine Species (WoRMS) Editorial Board / Flanders Marine Institute",
+      "url": "https://www.marinespecies.org/rest/",
+      "additionalUrls": [
+        "https://www.marinespecies.org/rest/AphiaRecordsByName",
+        "https://www.marinespecies.org/about.php"
+      ],
+      "role": "Secondary expert-edited marine nomenclature authority for exact-name, status, and accepted-name cross-checks; it does not establish specimen identity or collection-locality truth.",
+      "checkedOn": "2026-12-02",
+      "sourceYear": null,
+      "citation": "WoRMS Editorial Board (2026). World Register of Marine Species. Available from https://www.marinespecies.org at VLIZ. Accessed 2026-12-02. doi:10.14284/170.",
+      "access": {
+        "status": "20-exact-name-lookups-for-ten-CALABARZON-CAS-pairs;all-ten-source-names-map-to-indexed-accepted-targets;secondary-nomenclature-only;research-only",
+        "reviewFiles": [
+          "national/reviews/calabarzon-cas-unresolved-name-pairs-worms-review-20261202.json"
+        ],
+        "exactNameQueries": 20,
+        "fullTextRetrieved": false
+      },
+      "reuse": {
+        "metadata": "WoRMS states its taxonomic text/content is CC BY with attribution; the complete database may not be redistributed without prior written agreement.",
+        "raw": "Only the bounded exact-name API responses are retained in Git-ignored research storage with a SHA-256 hash; no database dump is used.",
+        "content": "Secondary nomenclature cross-check only. Keep CAS/GBIF source strings intact; do not infer specimen identity or add public occurrence/species rows."
+      },
+      "publicationApproval": false,
+      "license": "CC BY content terms; complete-database redistribution restricted",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "caveats": [
+        "WoRMS is a secondary name authority and does not examine the CAS specimen, label, or historical determination.",
+        "A shared accepted-name target is not proof that CAS and GBIF identify the same physical specimen."
+      ],
+      "researchStatus": "aphia-exact-name-crosscheck;secondary-taxonomy-only;research-only"
     }
   ],
   "sourcePolicy": {

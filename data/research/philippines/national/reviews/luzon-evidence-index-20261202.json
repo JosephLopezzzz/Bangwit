@@ -1286,7 +1286,7 @@
     },
     {
       "path": "data/research/philippines/luzon-completion-manifest.json",
-      "sha256": "ba7cae73c38a4824d81713e970f74ae07226ea42100a12ea9100bf4b59587d90"
+      "sha256": "a43340d0058a9ae85245dec36e80b23b6ca062a3b37699c756bc0fe0683d9f83"
     },
     {
       "path": "data/research/philippines/makiling-gbif-source-review.json",
@@ -2523,6 +2523,10 @@
     {
       "path": "data/research/philippines/national/reviews/calabarzon-cas-taxonomy-name-crosswalk-20261201.json",
       "sha256": "26f5765b3940ef41b4ccbaa800183e70e0fe312d7db9d417baa6f003ec06bcff"
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-cas-unresolved-name-pairs-worms-review-20261202.json",
+      "sha256": "7b608017267a3553b593349b36e0839acf30bb26c0b8306aecabf6286ba03317"
     },
     {
       "path": "data/research/philippines/national/reviews/calabarzon-cavite-island-d-afe-fishery-records-review-20261121.json",
@@ -4330,7 +4334,7 @@
     },
     {
       "path": "data/research/philippines/sources.json",
-      "sha256": "c27a335908312fdc9d114dfae893a269e8c2f376a100b167981f85e8bcf2bcb6"
+      "sha256": "43cf94c93ade05fab2be115bacd59bd69a4808ff99a54b597f82eee8fab85e63"
     },
     {
       "path": "data/research/philippines/taal-checklist-decisions.json",
@@ -4390,24 +4394,24 @@
     }
   ],
   "summary": {
-    "reviewArtifactsScanned": 455,
+    "reviewArtifactsScanned": 456,
     "regionCount": 8,
-    "sourceRegistryUniqueIds": 1329,
+    "sourceRegistryUniqueIds": 1330,
     "sourceIdentityCrosswalkGroups": 10,
     "reviewClassifications": {
-      "directly-linked": 393,
+      "directly-linked": 394,
       "indirectly-linked": 25,
       "national-context-only": 2,
       "shared-across-regions": 35
     },
     "brokenOrUnresolvedJsonReferences": 0,
     "missingSourceIdLinks": 0,
-    "localRawReferenceCount": 920,
-    "localRawReferencesAvailable": 920,
+    "localRawReferenceCount": 921,
+    "localRawReferencesAvailable": 921,
     "localRawReferencesUnresolved": 0,
     "localRawHashMismatchReferences": 0,
     "localRawNonmatchingBasenameCandidates": 3,
-    "uniqueLocalRawInputsMatched": 866,
+    "uniqueLocalRawInputsMatched": 867,
     "manuallyReviewedRegionalAssociations": 32,
     "nationalContextArtifacts": 3,
     "unlinkedManualAssociations": 0,
@@ -4419,10 +4423,10 @@
       "rolloutKey": "L1",
       "regionId": "0400000000",
       "name": "Region IV-A (CALABARZON)",
-      "manifestReferenceCount": 94,
-      "directlyLinkedReviewCount": 84,
+      "manifestReferenceCount": 95,
+      "directlyLinkedReviewCount": 85,
       "indirectlyLinkedReviewCount": 24,
-      "declaredOrLinkedReviewCount": 113,
+      "declaredOrLinkedReviewCount": 114,
       "unaccountedExplicitReviewCount": 0,
       "baselineReviewed": false,
       "scopeFrozen": false
@@ -4838,6 +4842,33 @@
         "calacademy-cas-ichthyology-gbif-dataset-efh2ib",
         "calacademy-catalog-calabarzon-cas-ich-name-crosswalk-20261201",
         "obis-cas-ichthyology-historical"
+      ],
+      "missingSourceIds": [],
+      "explicitSuccessorReferences": []
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-cas-unresolved-name-pairs-worms-review-20261202.json",
+      "sha256": "7b608017267a3553b593349b36e0839acf30bb26c0b8306aecabf6286ba03317",
+      "reviewId": "calabarzon-cas-unresolved-name-pairs-worms-review-20261202",
+      "reviewedOn": "2026-12-02",
+      "phaseId": "L1",
+      "declaredRegionIds": [
+        "0400000000"
+      ],
+      "manualAssociation": null,
+      "nationalContextDisposition": null,
+      "directRegionIds": [
+        "0400000000"
+      ],
+      "indirectRegionIds": [],
+      "relatedRegionIds": [
+        "0400000000"
+      ],
+      "classification": "directly-linked",
+      "publicationApproval": null,
+      "sourceIds": [
+        "calacademy-cas-ichthyology-gbif-dataset-efh2ib",
+        "worms-aphia-rest-api"
       ],
       "missingSourceIds": [],
       "explicitSuccessorReferences": []
@@ -20282,6 +20313,19 @@
         "nonmatchingCandidates": []
       },
       {
+        "from": "data/research/philippines/national/reviews/calabarzon-cas-unresolved-name-pairs-worms-review-20261202.json",
+        "field": "$.inputs[2].path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-cas-unresolved-name-pairs-worms-20261202/aphia-exact-name-responses.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-cas-unresolved-name-pairs-worms-20261202/aphia-exact-name-responses.json",
+            "sha256": "44352d4bc631d78824183eaa5a1306c5a5e37b16c7697020b589616828d4d441"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
         "from": "data/research/philippines/national/reviews/calabarzon-manila-bay-national-museum-obis-refresh-20261116.json",
         "field": "$.query.rawSnapshot",
         "referencedPath": "raw/ncr-manila-bay-national-museum-refresh-20261116/obis-occurrences.json",
@@ -31711,6 +31755,11 @@
       {
         "path": "data/research/philippines/raw/national/calabarzon-cas-taxonomy-crosswalk-20261201/fd0e2de509d2e07dfb00.html",
         "sha256": "82e5cf93036079c8bfec89a909e3ee0d6181bfaba2775941bc9dceac3c34a3fd",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-cas-unresolved-name-pairs-worms-20261202/aphia-exact-name-responses.json",
+        "sha256": "44352d4bc631d78824183eaa5a1306c5a5e37b16c7697020b589616828d4d441",
         "referenceCount": 1
       },
       {
