@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-worms-genus-authority-review-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "eight-multi-match-genus-labels-authority-year-disambiguated;one-current-status-conflict;research-only",
+  "question": "Do the cited WoRMS author/year values select one of the complete exact-name Catalog records for the eight multiply matched genus labels?",
+  "sourceIds": [
+    "worms-aphia-rest-api",
+    "calacademy-catalog-classification"
+  ],
+  "inputArtifacts": [
+    "national/reviews/obis-cas-ich-calabarzon-worms-crosswalk-20261107.json",
+    "national/reviews/calabarzon-worms-genus-catalog-review-20261202.json"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/national/reviews/obis-cas-ich-calabarzon-worms-crosswalk-20261107.json",
+      "sha256": "746d8eef714fb5221d32b120105a6dae192a9adaf8db2024ade7a125ae881eb5",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-worms-genus-catalog-review-20261202.json",
+      "sha256": "ff33e8aec35015eebe46c02e36b721182cf1b8fdee3837ad606fb9b6c201ed9f",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-worms-genus-authority-followup-20261202/manifest.json",
+      "sha256": "f322f73de18ca2d71884a8b35ee3d682653583b39a601c554a58af4e59827be8",
+      "gitIgnored": true
+    }
+  ],
+  "method": {
+    "authority": "Eschmeyer's Catalog of Fishes exact genus search, California Academy of Sciences",
+    "searchUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatmain.asp",
+    "searchInstructions": "https://researcharchive.calacademy.org/research/ichthyology/catalog/instr_gen.html",
+    "catalogProjectPage": "https://www.calacademy.org/scientists/projects/catalog-of-fishes/",
+    "catalogOnlineVersionHeaders": {
+      "18 Nov. 2026": 2
+    },
+    "focusedBatchCount": 2,
+    "sourceLabelCount": 8,
+    "completeExactCandidateRecords": 18,
+    "priorAndFreshCandidateRecordIdsEqual": true,
+    "sourceStatusCounts": {
+      "accepted": 8
+    },
+    "selectionRule": "For each exact genus-name result set, compare normalized author-family names and publication year from the WoRMS authority to the Catalog heading; remove Catalog author initials and editorial parentheticals before exact comparison. Require exactly one match.",
+    "sourceAuthorityYearMatchCount": 8,
+    "uniqueSelectionCount": 8,
+    "selectedCatalogStatusCounts": {
+      "synonym-of": 1,
+      "valid-as": 7
+    },
+    "sourceAuthoritySetSha256": "e3bcddbe4113b252a2d51158e39048226581da4e3e5adeec58ac0fb37af60bf3",
+    "selectedCatalogSetSha256": "c6c1f9e86dad67368906c44be4acf093aab4abb5dc9c5a0521fd202e0eb9ab20",
+    "trackedTaxonNameDisclosure": false
+  },
+  "findings": {
+    "multiplyMatchedSourceLabels": 8,
+    "exactCatalogCandidatesBeforeAuthorityYearCheck": 18,
+    "uniqueCatalogRecordsAfterAuthorityYearCheck": 8,
+    "labelsWithOneAuthorYearMatch": 8,
+    "labelsWithNoAuthorYearMatch": 0,
+    "labelsWithMultipleAuthorYearMatches": 0,
+    "sourceWoRMSStatusCounts": {
+      "accepted": 8
+    },
+    "selectedCatalogStatusCounts": {
+      "synonym-of": 1,
+      "valid-as": 7
+    },
+    "sourceAndSelectedCatalogStatusDisagreements": 1,
+    "sourceStatusChanges": 0,
+    "acceptedNameAssignments": 0,
+    "specimenOrOccurrenceIdentitiesResolved": 0,
+    "speciesPromotions": 0,
+    "appRowsAdded": 0,
+    "interpretation": "The cited authority and year select one exact Catalog genus record for each of the eight labels. Seven selected Catalog records are currently categorized as valid as; one is categorized as a synonym, while its corresponding WoRMS source record remains accepted. Keep that status disagreement explicit. The author/year match is nomenclatural context only and does not identify an underlying specimen, establish a CALABARZON occurrence, or resolve any genus label to species.",
+    "unresolvedHandling": "Preserve the original WoRMS name, authority, status, and source record. Retain the selected Catalog record only as an attributed name-level cross-reference; do not rewrite occurrences, infer specimen identity, or promote species/app rows."
+  },
+  "reuseConditions": {
+    "catalogTerms": "No separate Catalog content-reuse license or publication permission was verified.",
+    "trackedContent": "Only aggregate counts and hashes are published; focal genus names, Aphia IDs, Catalog record IDs, and copied Catalog text remain out of tracked output.",
+    "rawContent": "Exact source labels, query receipts, complete result pages, and selected record details are stored in Git-ignored local research storage.",
+    "publicationApproval": false
+  },
+  "limitations": [
+    "Author/year matching distinguishes nomenclatural records only; it does not validate the historical organism identification or match a museum specimen.",
+    "The selected Catalog source is a nomenclature authority, not a CALABARZON species checklist, locality, or occurrence source.",
+    "One Catalog-versus-WoRMS status disagreement remains and may reflect the taxonomic treatment currently followed by each authority.",
+    "The source genus labels remain unresolved at species rank, and no source-specific locality, waterbody, date, or reuse permission is established."
+  ],
+  "nextActions": [
+    "Keep the one status disagreement visible in future nomenclature reviews; do not treat an author/year match as a specimen or occurrence resolution.",
+    "Continue the separate source-locality, specimen, and redistribution-rights review for the held CALABARZON records."
+  ]
+}
