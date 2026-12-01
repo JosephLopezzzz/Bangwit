@@ -1286,7 +1286,7 @@
     },
     {
       "path": "data/research/philippines/luzon-completion-manifest.json",
-      "sha256": "66762d58c8ff4bc62733e3701e0a6f747ea25552eb99e557f24b9c78abf927a1"
+      "sha256": "42a5818063bd33d657f6c08b685f349a7873cd13962c9d95e39e8c7a5efda927"
     },
     {
       "path": "data/research/philippines/makiling-gbif-source-review.json",
@@ -2767,6 +2767,10 @@
     {
       "path": "data/research/philippines/national/reviews/calabarzon-worms-nonaccepted-refresh-20261202.json",
       "sha256": "a9b60c38a8203acbdd5f4a078172d4071cbf1ac646698571e95ba46227bf02f8"
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-worms-pointerless-citation-review-20261202.json",
+      "sha256": "8be0283b60a8113bce7a6d923c739a8b95b8f29d956c2b84f4fc8d94d6992e1a"
     },
     {
       "path": "data/research/philippines/national/reviews/calabarzon-worms-targets-catalog-review-20261202.json",
@@ -4350,7 +4354,7 @@
     },
     {
       "path": "data/research/philippines/sources.json",
-      "sha256": "b81c73ab7388f93fd348b3236c830998975415c152047371ea15e438a156b2fc"
+      "sha256": "f6f37d861ce958dd39ace122bcce42cdf4b51c6fef076c93ca3abbcd56ab71f7"
     },
     {
       "path": "data/research/philippines/taal-checklist-decisions.json",
@@ -4410,24 +4414,24 @@
     }
   ],
   "summary": {
-    "reviewArtifactsScanned": 460,
+    "reviewArtifactsScanned": 461,
     "regionCount": 8,
-    "sourceRegistryUniqueIds": 1331,
+    "sourceRegistryUniqueIds": 1334,
     "sourceIdentityCrosswalkGroups": 10,
     "reviewClassifications": {
-      "directly-linked": 398,
+      "directly-linked": 399,
       "indirectly-linked": 25,
       "national-context-only": 2,
       "shared-across-regions": 35
     },
     "brokenOrUnresolvedJsonReferences": 0,
     "missingSourceIdLinks": 0,
-    "localRawReferenceCount": 924,
-    "localRawReferencesAvailable": 924,
+    "localRawReferenceCount": 925,
+    "localRawReferencesAvailable": 925,
     "localRawReferencesUnresolved": 0,
     "localRawHashMismatchReferences": 0,
     "localRawNonmatchingBasenameCandidates": 3,
-    "uniqueLocalRawInputsMatched": 870,
+    "uniqueLocalRawInputsMatched": 871,
     "manuallyReviewedRegionalAssociations": 32,
     "nationalContextArtifacts": 3,
     "unlinkedManualAssociations": 0,
@@ -4439,10 +4443,10 @@
       "rolloutKey": "L1",
       "regionId": "0400000000",
       "name": "Region IV-A (CALABARZON)",
-      "manifestReferenceCount": 99,
-      "directlyLinkedReviewCount": 89,
+      "manifestReferenceCount": 100,
+      "directlyLinkedReviewCount": 90,
       "indirectlyLinkedReviewCount": 24,
-      "declaredOrLinkedReviewCount": 118,
+      "declaredOrLinkedReviewCount": 119,
       "unaccountedExplicitReviewCount": 0,
       "baselineReviewed": false,
       "scopeFrozen": false
@@ -6619,6 +6623,35 @@
       "classification": "directly-linked",
       "publicationApproval": null,
       "sourceIds": [
+        "worms-aphia-rest-api"
+      ],
+      "missingSourceIds": [],
+      "explicitSuccessorReferences": []
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-worms-pointerless-citation-review-20261202.json",
+      "sha256": "8be0283b60a8113bce7a6d923c739a8b95b8f29d956c2b84f4fc8d94d6992e1a",
+      "reviewId": "calabarzon-worms-pointerless-citation-review-20261202",
+      "reviewedOn": "2026-12-02",
+      "phaseId": "L1",
+      "declaredRegionIds": [
+        "0400000000"
+      ],
+      "manualAssociation": null,
+      "nationalContextDisposition": null,
+      "directRegionIds": [
+        "0400000000"
+      ],
+      "indirectRegionIds": [],
+      "relatedRegionIds": [
+        "0400000000"
+      ],
+      "classification": "directly-linked",
+      "publicationApproval": null,
+      "sourceIds": [
+        "fao-whitehead-1985-clupeoid",
+        "hokkaido-kim-2002-mullidae-phylogeny",
+        "itis-clupeoid-taxonomic-report",
         "worms-aphia-rest-api"
       ],
       "missingSourceIds": [],
@@ -20891,6 +20924,19 @@
         "nonmatchingCandidates": []
       },
       {
+        "from": "data/research/philippines/national/reviews/calabarzon-worms-pointerless-citation-review-20261202.json",
+        "field": "$.inputs[1].path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-worms-nonaccepted-refresh-20261202/records.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-worms-nonaccepted-refresh-20261202/records.json",
+            "sha256": "85bad2db7aa22b56547507d69bbffeda54e41bcdcf0d4ccf57b8687359934293"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
         "from": "data/research/philippines/national/reviews/calabarzon-worms-targets-catalog-review-20261202.json",
         "field": "$.inputs[1].path",
         "referencedPath": "data/research/philippines/raw/national/calabarzon-worms-targets-catalog-20261202/manifest.json",
@@ -31932,6 +31978,11 @@
       {
         "path": "data/research/philippines/raw/national/calabarzon-worms-nonaccepted-refresh-20261202/manifest.json",
         "sha256": "8c5e0a98096e85816cb411d4fb1af7fe50337343fe280d9ca3e997cfd615f297",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-worms-nonaccepted-refresh-20261202/records.json",
+        "sha256": "85bad2db7aa22b56547507d69bbffeda54e41bcdcf0d4ccf57b8687359934293",
         "referenceCount": 1
       },
       {

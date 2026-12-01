@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-worms-pointerless-citation-review-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "two-pointerless-WoRMS-labels-reviewed;no-accepted-name-assigned;research-only",
+  "question": "Do published nomenclatural sources support assigning accepted-name pointers to the two current WoRMS records that have none?",
+  "sourceIds": [
+    "worms-aphia-rest-api",
+    "fao-whitehead-1985-clupeoid",
+    "itis-clupeoid-taxonomic-report",
+    "hokkaido-kim-2002-mullidae-phylogeny"
+  ],
+  "inputArtifacts": [
+    "national/reviews/calabarzon-worms-nonaccepted-refresh-20261202.json"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-worms-nonaccepted-refresh-20261202.json",
+      "sha256": "a9b60c38a8203acbdd5f4a078172d4071cbf1ac646698571e95ba46227bf02f8",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-worms-nonaccepted-refresh-20261202/records.json",
+      "sha256": "85bad2db7aa22b56547507d69bbffeda54e41bcdcf0d4ccf57b8687359934293",
+      "gitIgnored": true
+    }
+  ],
+  "method": {
+    "authority": "World Register of Marine Species Aphia REST snapshot, checked against cited taxonomic literature and current indexed taxon records.",
+    "sourceRecordCount": 2,
+    "sourceStatusCounts": {
+      "nomen dubium": 1,
+      "unassessed": 1
+    },
+    "sourceRankCounts": {
+      "Species": 2
+    },
+    "recordsWithoutValidAphiaId": 2,
+    "pointerlessSetSha256": "c2b04c9e16ae2ec6c868bfa98d4e528d4dd03dd92eaa0917d74967be3445c5d1",
+    "literatureHandling": "Used source citations and displayed taxon relationships as nomenclatural context. No long source text was copied; no unpublished editorial decision or specimen determination was inferred.",
+    "trackedTaxonNameDisclosure": false
+  },
+  "findings": {
+    "recordsReviewed": 2,
+    "recordsWithConflictingHistoricalTreatments": 1,
+    "recordsWithHistoricalCombinationCandidateButNoExplicitCurrentWoRMSLink": 1,
+    "acceptedNameAssignments": 0,
+    "sourceRecordStatusesChanged": 0,
+    "specimenOrOccurrenceIdentitiesResolved": 0,
+    "speciesPromotions": 0,
+    "appRowsAdded": 0,
+    "interpretation": "One record remains nomen dubium in current WoRMS and FAO's specialist catalogue; ITIS instead marks the old name valid only tentatively, citing personal communication and acknowledging the conflicting treatment. The second record remains unassessed in WoRMS. A systematic treatment places the historical genus under the accepted goatfish genus and includes its type species among recognized species, but current WoRMS does not explicitly link this exact unassessed record to an accepted Aphia record.",
+    "unresolvedHandling": "Keep both source labels unchanged and held. Do not assign an accepted-name pointer, combine records, or infer a specimen identity from genus-level nomenclature or a historical combination alone."
+  },
+  "referenceChecks": [
+    {
+      "sourceId": "fao-whitehead-1985-clupeoid",
+      "outcome": "The FAO catalogue lists the historical name as a nomen-dubium synonym under a separately recognized accepted species and separately recognizes a similarly spelled name by another author. This is a historical classification, not a specimen-level link to the CALABARZON source record."
+    },
+    {
+      "sourceId": "itis-clupeoid-taxonomic-report",
+      "outcome": "The ITIS report records a tentative competing use of the older name and explicitly describes the choice as tentative; this does not resolve the source record."
+    },
+    {
+      "sourceId": "hokkaido-kim-2002-mullidae-phylogeny",
+      "outcome": "A later systematic treatment places the historical genus among the generic names under the accepted goatfish genus and includes its type species in that genus; this is nomenclatural context, not a verified current WoRMS synonym link for the CALABARZON source record."
+    }
+  ],
+  "reuseConditions": {
+    "content": "Only bibliographic metadata, aggregate findings, and source links are recorded; no source text, image, or taxon-name list is redistributed.",
+    "fao": "The FAO catalogue permits acknowledged educational/non-commercial reuse and prohibits resale without permission; no catalogue text is reproduced here.",
+    "otherSources": "No separate content-reuse permission was established for the remaining taxonomic sources.",
+    "publicationApproval": false
+  },
+  "limitations": [
+    "A WoRMS status and a literature name relationship do not identify a physical specimen, confirm an occurrence, or validate locality, date, habitat, or source determinations.",
+    "The older clupeoid name has conflicting historical treatments; the sources do not justify overriding its current WoRMS pointerless status.",
+    "The historical genus-level relationship does not by itself establish that the exact source-record combination is an accepted synonym in current WoRMS.",
+    "The underlying collection records and image/label evidence were not re-examined in this nomenclature review."
+  ],
+  "nextActions": [
+    "Review the eight multiply matched WoRMS genus labels against their Catalog author/year citations; keep status disagreements distinct and do not infer specimen identity.",
+    "Continue holding both pointerless source records unless a direct editorial or specimen-linked taxonomic source supplies an explicit relationship."
+  ]
+}
