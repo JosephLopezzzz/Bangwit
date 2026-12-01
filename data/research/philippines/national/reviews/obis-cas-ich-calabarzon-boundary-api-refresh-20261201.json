@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "obis-cas-ich-calabarzon-boundary-api-refresh-20261201",
+  "reviewedOn": "2026-12-01",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "api-refresh-complete;cached-fields-match-current-obis;original-locality-conflicts-unresolved;research-only",
+  "question": "Do the 72 CALABARZON preserved-specimen boundary-flag rows still match their current OBIS indexed record fields?",
+  "sourceIds": [
+    "obis-occurrence-access",
+    "obis-cas-ichthyology-historical"
+  ],
+  "source": {
+    "datasetId": "d6af0fac-8a21-4d77-8872-f10d471fc0cf",
+    "datasetPage": "https://obis.org/dataset/d6af0fac-8a21-4d77-8872-f10d471fc0cf",
+    "occurrenceEndpoint": "https://api.obis.org/v3/occurrence",
+    "datasetMetadataEndpoint": "https://api.obis.org/v3/dataset/d6af0fac-8a21-4d77-8872-f10d471fc0cf",
+    "retrieval": "Read-only OBIS API query restricted to exact occurrenceIDs from the local 72-row queue and this dataset.",
+    "datasetMetadataRecordMatched": true,
+    "datasetMetadataResponseSha256": "8336e363dfbb18dbbea7ae154e543294b6d5145cf9122d4c13cbf238efaa05eb"
+  },
+  "method": {
+    "query": "GET /v3/occurrence filtered by the CAS dataset ID and repeated exact occurrenceID values; requests are batched in groups of 25.",
+    "comparison": "Compare the local snapshot with the current OBIS response for the 12 listed fields after exact identifier matching. Numeric fields allow a maximum absolute difference of 1e-9.",
+    "comparedFields": [
+      "scientificName",
+      "originalScientificName",
+      "aphiaID",
+      "taxonRank",
+      "stateProvince",
+      "locality",
+      "higherGeography",
+      "eventDate",
+      "basisOfRecord",
+      "decimalLatitude",
+      "decimalLongitude",
+      "coordinateUncertaintyInMeters"
+    ],
+    "script": "scripts/species/national/refresh-calabarzon-boundary-flag-records.mjs",
+    "rawResponseHandling": "Full responses are cached only under the Git-ignored research raw directory; tracked report contains aggregate results and hashes only."
+  },
+  "inputs": [
+    {
+      "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-review-queue-v1.jsonl",
+      "sha256": "b307ddb940431c3adbd2a68a45d15066e42118cfeec5cc0e4d3db9a50d424351"
+    },
+    {
+      "path": "data/research/philippines/sources.json",
+      "sha256": "1f355950023197423c47e308856e7713f8901cf058bbf099f1c6aa62d7cf879b"
+    },
+    {
+      "path": "data/research/philippines/national/reviews/obis-cas-ich-calabarzon-geoboundaries-20261107.json",
+      "sha256": "c791383fb6e606e45c9eba5995a9843124383948490c4a407e79cd25c2073940"
+    }
+  ],
+  "acquisition": {
+    "retrievedAtUtc": "2026-12-01T14:56:22.163Z",
+    "requestedRecords": 72,
+    "returnedRecords": 72,
+    "exactOccurrenceIdMatches": 72,
+    "missingFromCurrentObis": 0,
+    "unexpectedReturnedRecords": 0,
+    "matchedFieldCount": 864,
+    "changedFieldCount": 0,
+    "fieldsComparedPerMatchedRecord": 12,
+    "fieldAgreement": {
+      "scientificName": {
+        "compared": 72,
+        "exactMatch": 72,
+        "changed": 0
+      },
+      "originalScientificName": {
+        "compared": 72,
+        "exactMatch": 72,
+        "changed": 0
+      },
+      "aphiaID": {
+        "compared": 72,
+        "exactMatch": 72,
+        "changed": 0
+      },
+      "taxonRank": {
+        "compared": 72,
+        "exactMatch": 72,
+        "changed": 0
+      },
+      "stateProvince": {
+        "compared": 72,
+        "exactMatch": 72,
+        "changed": 0
+      },
+      "locality": {
+        "compared": 72,
+        "exactMatch": 72,
+        "changed": 0
+      },
+      "higherGeography": {
+        "compared": 72,
+        "exactMatch": 72,
+        "changed": 0
+      },
+      "eventDate": {
+        "compared": 72,
+        "exactMatch": 72,
+        "changed": 0
+      },
+      "basisOfRecord": {
+        "compared": 72,
+        "exactMatch": 72,
+        "changed": 0
+      },
+      "decimalLatitude": {
+        "compared": 72,
+        "exactMatch": 72,
+        "changed": 0
+      },
+      "decimalLongitude": {
+        "compared": 72,
+        "exactMatch": 72,
+        "changed": 0
+      },
+      "coordinateUncertaintyInMeters": {
+        "compared": 72,
+        "exactMatch": 72,
+        "changed": 0
+      }
+    },
+    "batches": [
+      {
+        "batch": 1,
+        "requestedCount": 25,
+        "returnedCount": 25,
+        "apiTotal": 25,
+        "responseSha256": "e69c9f9d41ab77ba1fc6efeefa7b60702da9fc783ad8973c5d2cb03e6eebf46e",
+        "cacheHit": true
+      },
+      {
+        "batch": 2,
+        "requestedCount": 25,
+        "returnedCount": 25,
+        "apiTotal": 25,
+        "responseSha256": "a639521ab4bf29823cc064e4bb21cda6939e0c36a7c01b8cefd10f0841ef94a6",
+        "cacheHit": true
+      },
+      {
+        "batch": 3,
+        "requestedCount": 22,
+        "returnedCount": 22,
+        "apiTotal": 22,
+        "responseSha256": "fa0e9f212b803a54b68c05699a166c519dfc4b88e5e993a85097260b83329104",
+        "cacheHit": true
+      }
+    ],
+    "privateRawCache": {
+      "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-api-refresh-20261201",
+      "gitIgnored": true,
+      "containsOccurrenceIdentifiersAndSourceRecordFields": true,
+      "includedInPublicOutput": false
+    }
+  },
+  "localQueueProfile": {
+    "records": 72,
+    "basisOfRecord": {
+      "PreservedSpecimen": 72
+    },
+    "reportedProvince": {
+      "Batangas": 17,
+      "Laguna": 2,
+      "Rizal": 53
+    },
+    "coarsePolygonMatch": {
+      "NCR, Fourth District": 3,
+      "NCR, Third District": 52,
+      "Quezon": 17
+    },
+    "coordinateUncertaintyCanReachReportedProvinceBoundary": 2,
+    "uncertaintyCannotReachBoundary": 70,
+    "rowsWithEventDate": 70,
+    "distinctSourceLocalityStrings": 15,
+    "distinctHigherGeographyStrings": 1,
+    "distinctTaxonNames": 62,
+    "speciesRankRows": 68,
+    "missingTaxonRankRows": 4
+  },
+  "interpretation": [
+    "All 72 identifiers resolve in the current OBIS dataset and the 12 compared occurrence fields match the local screen exactly.",
+    "This confirms that the local conflict flags are reproducible against the current OBIS index; it does not verify the specimen's original label, source locality, waterbody identity, or coordinate correctness.",
+    "The point-in-polygon result uses a simplified 2020 provincial geometry and remains a coarse conflict flag, not a locality reassignment."
+  ],
+  "decision": {
+    "rowsAdmitted": 0,
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "localityAssignmentsChanged": 0,
+    "geometryAdded": false,
+    "publicProjectionChanged": false,
+    "publicationApproval": false,
+    "rationale": "The refresh is a reproducibility check only. The CAS source-level locality and the location of the original preserved specimens remain unverified for all 72 flags."
+  },
+  "privacy": {
+    "occurrenceIdentifiersIncluded": false,
+    "exactLocalityStringsIncluded": false,
+    "exactCoordinatesIncluded": false,
+    "catalogNumbersIncluded": false,
+    "collectorAndDeterminerFieldsIncluded": false,
+    "privateCacheIncludedInGit": false
+  },
+  "limitations": [
+    "OBIS is an aggregator; a match to its current indexed record is not an independent validation by the California Academy of Sciences collection catalog.",
+    "The source dataset and its record-specific reuse terms were not re-reviewed for publication; no record is admitted or redistributed by this report.",
+    "The 2020 simplified administrative polygons are unsuitable for legal, municipal-water, or survey-grade locality assignment.",
+    "Locality and waterbody meaning still require direct CAS catalog/source-record review; the 72 records remain in the ignored local queue."
+  ],
+  "nextActions": [
+    "Cross-check the 72 exact records against the originating CAS collection catalog/archive, preserving record-level details only in ignored local research storage.",
+    "Prioritize the two uncertainty circles that can reach a reported provincial boundary; the other 70 require source-georeference or label evidence because their uncertainty circles cannot reach it.",
+    "Keep all 72 records held from public CALABARZON locality projection until taxon, source locality, date, waterbody and record-specific reuse decisions are separately reviewed."
+  ]
+}
