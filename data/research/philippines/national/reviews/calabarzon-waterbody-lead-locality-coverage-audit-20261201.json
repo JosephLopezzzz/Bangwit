@@ -1,0 +1,727 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-waterbody-lead-locality-coverage-audit-20261201",
+  "reviewedOn": "2026-12-01",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "administrative-locality-coverage-reconciled;selected-waterbody-scope-incomplete;research-only",
+  "question": "How do the 164 selected CALABARZON waterbody research leads connect to the working PSA municipality/city denominator?",
+  "sourceIds": [
+    "psa-calabarzon-municipalities-list",
+    "psa-calabarzon-cities-list",
+    "psa-calabarzon-directory",
+    "psa-psgc-2026-q3",
+    "psa-psgc-region-iv-a-2026-current-list"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/calabarzon-scope.json",
+      "sha256": "0c327893f8a0540846d8bcd78b38a3df17176e064939fd9e3b5c031367245ec3"
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-administrative-denominator-reconciliation-20261117.json",
+      "sha256": "0688d4bf58dd848571c23cbc09f2bbb71244aace0f5842bb59ee473f483f7ce0"
+    },
+    {
+      "path": "data/research/philippines/administrative-registry.json",
+      "sha256": "c741456fbc2cfc9d5d813484a0b661ef206154977959fc27a289ca86732142e8"
+    },
+    {
+      "path": "data/research/philippines/sources.json",
+      "sha256": "d94937adc392ec03a410cb205f91d27ae51870af574c15ccf39936e2961feb51"
+    }
+  ],
+  "method": {
+    "denominator": "Use the 5-province, 120-municipality, 22-city working denominator in the 17 November 2026 PSA crosswalk. The source review notes that the 3Q 2026 downloadable workbook's row-level verification is still pending.",
+    "exactLocalityRule": "Count a municipalityId/cityId only when a waterbody association has relationship exactly source-described-locality. This is a source-label association, not a boundary or capture coordinate.",
+    "unitAssociationRule": "Count any municipalityId/cityId association separately, regardless of relationship label, so planning-cluster, watershed, administrative, and other contexts do not get mistaken for exact localities.",
+    "leadClassificationRule": "Mutually exclusive lead classes are any municipality/city association, province-only when no municipality/city code exists, and no locality/province code. The exact source-described-locality count is a subset of the first class."
+  },
+  "findings": {
+    "localityDenominator": {
+      "provinceCount": 5,
+      "municipalityCount": 120,
+      "cityCount": 22,
+      "totalUnits": 142,
+      "basisReview": "data/research/philippines/national/reviews/calabarzon-administrative-denominator-reconciliation-20261117.json",
+      "notes": [
+        "The City of Lucena is kept as a separately assigned statistical city; no province parent is inferred.",
+        "The administrative crosswalk is a working denominator, not a waterbody inventory."
+      ]
+    },
+    "scopeSnapshot": {
+      "checkedOn": "2026-11-17",
+      "waterbodyResearchLeadCount": 164,
+      "scopeStatus": "in-progress-incomplete-baseline"
+    },
+    "leadAssociationCounts": {
+      "exactSourceDescribedLocalityLeads": 67,
+      "anyMunicipalityOrCityAssociation": 82,
+      "provinceOnly": 79,
+      "noLocalityOrProvinceCode": 3
+    },
+    "unitAssociationCounts": {
+      "unitsWithAnyMunicipalityOrCityAssociation": 69,
+      "unitsWithExactSourceDescribedLocalityAssociation": 47,
+      "unitsWithoutExactSourceDescribedLocalityAssociation": 95,
+      "unitsWithoutAnyMunicipalityOrCityAssociation": 73,
+      "exactSourceDescribedLocalityAssociationEdges": 91,
+      "relationshipEdgeCounts": {
+        "source-described-locality": 91,
+        "source-described-planning-cluster": 14,
+        "coastal-city": 1,
+        "river-city": 2,
+        "source-described-administrative-boundary": 2,
+        "atlas-named-river-and-municipality-context": 1,
+        "source-described-watershed-assessment-area": 4,
+        "official-EMB-waterbody-name-and-municipality-context": 1,
+        "official-river-name-locality-crosswalked-to-advisory-at-San-Andres-level;reach-unverified": 1,
+        "historical-report-source-described-locality;reach-unverified": 1,
+        "official-Atlas-river-name-and-locality-crosswalk-to-historical-advisory;exact-reach-unverified;DPWH-basin-not-merged": 3,
+        "historical-atlas-listed-locality": 4,
+        "source-named-Pagbilao-locality;administrative-context-only": 1,
+        "official-publication-names-Pagbilao;PSA-administrative-context-only": 1,
+        "source-named-waterway-in-Pagbilao-study-context": 1,
+        "source-named-sampling-waterway-in-Pagbilao-study-context": 1
+      }
+    },
+    "coverageByDenominatorProvinceOrGrouping": {
+      "Batangas": {
+        "denominatorUnits": 34,
+        "exactSourceLocalityUnits": 6,
+        "anyUnitAssociation": 15,
+        "withoutExactSourceLocality": 28,
+        "withoutAnyUnitAssociation": 19
+      },
+      "Cavite": {
+        "denominatorUnits": 23,
+        "exactSourceLocalityUnits": 14,
+        "anyUnitAssociation": 14,
+        "withoutExactSourceLocality": 9,
+        "withoutAnyUnitAssociation": 9
+      },
+      "Laguna": {
+        "denominatorUnits": 30,
+        "exactSourceLocalityUnits": 10,
+        "anyUnitAssociation": 13,
+        "withoutExactSourceLocality": 20,
+        "withoutAnyUnitAssociation": 17
+      },
+      "Quezon": {
+        "denominatorUnits": 40,
+        "exactSourceLocalityUnits": 11,
+        "anyUnitAssociation": 20,
+        "withoutExactSourceLocality": 29,
+        "withoutAnyUnitAssociation": 20
+      },
+      "Rizal": {
+        "denominatorUnits": 14,
+        "exactSourceLocalityUnits": 6,
+        "anyUnitAssociation": 6,
+        "withoutExactSourceLocality": 8,
+        "withoutAnyUnitAssociation": 8
+      },
+      "separately assigned": {
+        "denominatorUnits": 1,
+        "exactSourceLocalityUnits": 0,
+        "anyUnitAssociation": 1,
+        "withoutExactSourceLocality": 1,
+        "withoutAnyUnitAssociation": 0
+      }
+    },
+    "unitsWithoutExactSourceDescribedLocalityAssociation": [
+      {
+        "name": "Agoncillo",
+        "psgcCode": "0401001000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Alitagtag",
+        "psgcCode": "0401002000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Balayan",
+        "psgcCode": "0401003000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Balete",
+        "psgcCode": "0401004000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Bauan",
+        "psgcCode": "0401006000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Calatagan",
+        "psgcCode": "0401008000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Cuenca",
+        "psgcCode": "0401009000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Ibaan",
+        "psgcCode": "0401010000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Laurel",
+        "psgcCode": "0401011000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Lemery",
+        "psgcCode": "0401012000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Lian",
+        "psgcCode": "0401013000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Lobo",
+        "psgcCode": "0401015000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Mabini",
+        "psgcCode": "0401016000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Mataasnakahoy",
+        "psgcCode": "0401018000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Nasugbu",
+        "psgcCode": "0401019000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Padre Garcia",
+        "psgcCode": "0401020000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Rosario",
+        "psgcCode": "0401021000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "San Jose",
+        "psgcCode": "0401022000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "San Juan",
+        "psgcCode": "0401023000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "San Luis",
+        "psgcCode": "0401024000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "San Pascual",
+        "psgcCode": "0401026000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Santa Teresita",
+        "psgcCode": "0401027000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Taal",
+        "psgcCode": "0401029000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Taysan",
+        "psgcCode": "0401032000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Tingloy",
+        "psgcCode": "0401033000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Tuy",
+        "psgcCode": "0401034000",
+        "level": "municipality",
+        "province": "Batangas"
+      },
+      {
+        "name": "Batangas City",
+        "psgcCode": "0401005000",
+        "level": "city",
+        "province": "Batangas"
+      },
+      {
+        "name": "City of Calaca",
+        "psgcCode": "0401007000",
+        "level": "city",
+        "province": "Batangas"
+      },
+      {
+        "name": "Alfonso",
+        "psgcCode": "0402101000",
+        "level": "municipality",
+        "province": "Cavite"
+      },
+      {
+        "name": "General Emilio Aguinaldo",
+        "psgcCode": "0402107000",
+        "level": "municipality",
+        "province": "Cavite"
+      },
+      {
+        "name": "Magallanes",
+        "psgcCode": "0402112000",
+        "level": "municipality",
+        "province": "Cavite"
+      },
+      {
+        "name": "Maragondon",
+        "psgcCode": "0402113000",
+        "level": "municipality",
+        "province": "Cavite"
+      },
+      {
+        "name": "Gen. Mariano Alvarez",
+        "psgcCode": "0402123000",
+        "level": "municipality",
+        "province": "Cavite"
+      },
+      {
+        "name": "City of Carmona",
+        "psgcCode": "0402104000",
+        "level": "city",
+        "province": "Cavite"
+      },
+      {
+        "name": "City of Cavite",
+        "psgcCode": "0402105000",
+        "level": "city",
+        "province": "Cavite"
+      },
+      {
+        "name": "City of Imus",
+        "psgcCode": "0402109000",
+        "level": "city",
+        "province": "Cavite"
+      },
+      {
+        "name": "City of Trece Martires",
+        "psgcCode": "0402122000",
+        "level": "city",
+        "province": "Cavite"
+      },
+      {
+        "name": "Alaminos",
+        "psgcCode": "0403401000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Calauan",
+        "psgcCode": "0403406000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Famy",
+        "psgcCode": "0403408000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Liliw",
+        "psgcCode": "0403410000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Luisiana",
+        "psgcCode": "0403412000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Mabitac",
+        "psgcCode": "0403414000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Magdalena",
+        "psgcCode": "0403415000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Majayjay",
+        "psgcCode": "0403416000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Nagcarlan",
+        "psgcCode": "0403417000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Paete",
+        "psgcCode": "0403418000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Pagsanjan",
+        "psgcCode": "0403419000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Pakil",
+        "psgcCode": "0403420000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Pangil",
+        "psgcCode": "0403421000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Pila",
+        "psgcCode": "0403422000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Rizal",
+        "psgcCode": "0403423000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Santa Cruz",
+        "psgcCode": "0403426000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Santa Maria",
+        "psgcCode": "0403427000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Siniloan",
+        "psgcCode": "0403429000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "Victoria",
+        "psgcCode": "0403430000",
+        "level": "municipality",
+        "province": "Laguna"
+      },
+      {
+        "name": "City of Cabuyao",
+        "psgcCode": "0403404000",
+        "level": "city",
+        "province": "Laguna"
+      },
+      {
+        "name": "Agdangan",
+        "psgcCode": "0405601000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Alabat",
+        "psgcCode": "0405602000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Atimonan",
+        "psgcCode": "0405603000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Buenavista",
+        "psgcCode": "0405605000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Burdeos",
+        "psgcCode": "0405606000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Calauag",
+        "psgcCode": "0405607000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Candelaria",
+        "psgcCode": "0405608000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Catanauan",
+        "psgcCode": "0405610000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "General Luna",
+        "psgcCode": "0405616000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Gumaca",
+        "psgcCode": "0405619000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Infanta",
+        "psgcCode": "0405620000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Lucban",
+        "psgcCode": "0405623000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Macalelon",
+        "psgcCode": "0405625000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Mauban",
+        "psgcCode": "0405627000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Mulanay",
+        "psgcCode": "0405628000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Padre Burgos",
+        "psgcCode": "0405629000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Panukulan",
+        "psgcCode": "0405631000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Patnanungan",
+        "psgcCode": "0405632000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Perez",
+        "psgcCode": "0405633000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Pitogo",
+        "psgcCode": "0405634000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Plaridel",
+        "psgcCode": "0405635000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Polillo",
+        "psgcCode": "0405636000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Quezon",
+        "psgcCode": "0405637000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Real",
+        "psgcCode": "0405638000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Sampaloc",
+        "psgcCode": "0405639000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "San Andres",
+        "psgcCode": "0405640000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "San Francisco",
+        "psgcCode": "0405642000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "San Narciso",
+        "psgcCode": "0405644000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Unisan",
+        "psgcCode": "0405649000",
+        "level": "municipality",
+        "province": "Quezon"
+      },
+      {
+        "name": "Angono",
+        "psgcCode": "0405801000",
+        "level": "municipality",
+        "province": "Rizal"
+      },
+      {
+        "name": "Baras",
+        "psgcCode": "0405803000",
+        "level": "municipality",
+        "province": "Rizal"
+      },
+      {
+        "name": "Binangonan",
+        "psgcCode": "0405804000",
+        "level": "municipality",
+        "province": "Rizal"
+      },
+      {
+        "name": "Cainta",
+        "psgcCode": "0405805000",
+        "level": "municipality",
+        "province": "Rizal"
+      },
+      {
+        "name": "Cardona",
+        "psgcCode": "0405806000",
+        "level": "municipality",
+        "province": "Rizal"
+      },
+      {
+        "name": "Morong",
+        "psgcCode": "0405809000",
+        "level": "municipality",
+        "province": "Rizal"
+      },
+      {
+        "name": "San Mateo",
+        "psgcCode": "0405811000",
+        "level": "municipality",
+        "province": "Rizal"
+      },
+      {
+        "name": "Taytay",
+        "psgcCode": "0405813000",
+        "level": "municipality",
+        "province": "Rizal"
+      },
+      {
+        "name": "City of Lucena",
+        "psgcCode": "0431200000",
+        "level": "city",
+        "province": "separately assigned"
+      }
+    ],
+    "invalidCrosswalks": []
+  },
+  "decision": {
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "waterbodyRowsChanged": false,
+    "geometryAdded": false,
+    "publicProjectionChanged": false,
+    "publicationApproval": false,
+    "rationale": "This is coverage accounting only. It identifies where the current selected waterbody lead file lacks an exact source-described locality link; it does not establish that an unlinked municipality/city lacks waterbodies, fish, or fishing activity."
+  },
+  "limitations": [
+    "The 142-unit denominator uses rendered PSA directory tables dated 31 July 2025, checked against regional totals and published revisions through 3Q 2026; row-level verification against the downloadable 3Q workbook is still pending.",
+    "The scope file contains selected research leads, not a complete waterbody inventory.",
+    "Municipality/city associations may describe planning clusters, watershed contexts, shared waters, or source localities; they are not fish capture coordinates, waterbody boundaries, or proof of current fish presence.",
+    "A missing exact source-described-locality association is a research gap only; it is not evidence of absence."
+  ],
+  "nextActions": [
+    "Use unitsWithoutExactSourceDescribedLocalityAssociation as a source-discovery queue; do not add municipality-level fish claims from this ledger.",
+    "Review the 22 units that have other municipality/city association types but lack an exact source-described-locality relationship before treating any as local coverage.",
+    "Continue source discovery for the 73 denominator units with no municipality/city code association in the selected scope; do not describe them as biologically unsurveyed without checking source literature."
+  ]
+}
