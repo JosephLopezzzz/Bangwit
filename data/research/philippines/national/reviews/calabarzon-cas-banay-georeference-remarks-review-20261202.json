@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-cas-banay-georeference-remarks-review-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "publisher-georeference-fields-reviewed;Banay-River-locality-unresolved;research-only",
+  "question": "Do the publisher georeference protocol and remarks support assigning the two boundary-sensitive CAS records to Banay River or a province?",
+  "sourceIds": [
+    "calacademy-cas-ichthyology-gbif-dataset-efh2ib",
+    "geoboundaries-phl-adm2-2020-simplified"
+  ],
+  "inputArtifacts": [
+    "data/research/philippines/national/reviews/obis-cas-ich-calabarzon-geoboundaries-20261107.json",
+    "data/research/philippines/national/reviews/calabarzon-cas-ipt-primary-archive-crosswalk-20261201.json"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/raw/national/cas-ipt-ichthyology-150.551-20261201/cas-ichthyology-150.551.zip",
+      "sha256": "e241d0fa9fda91fe25c1a045e3892820e3993d27491e6d3e013eacf419435b09",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/raw/national/obis-cas-calabarzon-boundary-review-queue-v1.jsonl",
+      "sha256": "b307ddb940431c3adbd2a68a45d15066e42118cfeec5cc0e4d3db9a50d424351",
+      "gitIgnored": true
+    },
+    {
+      "path": "data/research/philippines/national/reviews/obis-cas-ich-calabarzon-geoboundaries-20261107.json",
+      "sha256": "c791383fb6e606e45c9eba5995a9843124383948490c4a407e79cd25c2073940",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-cas-ipt-primary-archive-crosswalk-20261201.json",
+      "sha256": "4e13cdd1593fd4a8a3c88a930b6002310d4ec4696a655eae54a1bcf847c9edcd",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/sources.json",
+      "sha256": "8b12fd78032e8b957a4735ade5113a8cee90826f85e7dc64f1f2f9492f4fb8c2",
+      "gitIgnored": false
+    }
+  ],
+  "method": {
+    "publisher": "California Academy of Sciences, CAS Ichthyology DwC-A v150.551",
+    "selection": "Select only the two records flagged by the earlier coarse polygon screen because their reported coordinate-uncertainty radii reach the reported province boundary; match by exact occurrenceID in the version-pinned publisher archive.",
+    "fieldsReviewed": [
+      "stateProvince",
+      "locality",
+      "waterBody",
+      "eventDate",
+      "fieldNumber equality only",
+      "geodeticDatum",
+      "coordinateUncertaintyInMeters",
+      "georeferenceProtocol",
+      "georeferenceRemarks",
+      "occurrenceRemarks"
+    ],
+    "taxonomyExcluded": "The publisher and indexed scientificName values are not forced to match; source-versus-index name differences are handled by the separate CAS taxonomy crosswalk.",
+    "privacyHandling": "The tracked review excludes occurrence IDs, catalog numbers, field-number values, exact coordinates, person names, and verbatim georeference remarks; it stores a remark hash and a concise paraphrase.",
+    "sourceRights": "The pinned archive EML declares CC0-1.0. This records source metadata only and does not approve Bangwit publication."
+  },
+  "findings": {
+    "recordsReviewed": 2,
+    "namesInPublisherRecords": [
+      "Glossogobius giurus",
+      "Microphis jagorii"
+    ],
+    "sameCollectionFieldNumber": true,
+    "samePublishedCoordinate": true,
+    "sameProvinceLocalityAndWaterBody": true,
+    "reportedProvince": "Laguna",
+    "reportedLocality": "Banay.",
+    "reportedWaterBody": "Banay River",
+    "eventDate": "1940-10-17",
+    "georeferenceProtocol": "FishNet Collaborative Georeferencing Project",
+    "georeferenceRemarksSha256": "39761a37595e5e70daa74bc09731ec9d5ccfda18e8be2f4a44e0a90990094077",
+    "georeferenceRemarksSummary": "The publisher's note says the named river could not be located, discusses Banaybanay town and nearby streams, and says the uncertainty covers the town vicinity.",
+    "georeferenceRemarksPresentOnBoth": 2,
+    "coordinateUncertaintyMeters": [
+      3036.0
+    ],
+    "geodeticDatumMissingCount": 2,
+    "occurrenceRemarksMissingCount": 2,
+    "mediaExtensionRowsForTheseOccurrences": 0,
+    "coarseBoundaryContext": {
+      "reportedProvince": "Laguna",
+      "polygonHit": [
+        "NCR, Fourth District"
+      ],
+      "reportedProvinceBoundaryDistanceMeters": 6,
+      "screenVersion": "2020",
+      "screenUse": "simplified administrative land polygon; coarse conflict hint only"
+    }
+  },
+  "interpretation": [
+    "The CAS publisher calls the records Banay River, but its shared georeference remark explicitly says that the georeferencer could not locate Banay River and that the uncertainty covers the vicinity of Banaybanay town. Treat the waterBody field as an unverified source assertion, not a confirmed river placement.",
+    "The two published coordinates are identical, their uncertainty radius is 3,036 m, the geodetic datum is blank on both, and the prior simplified-boundary screen places the point outside reported Laguna only about 6 m from its boundary. This cannot reliably resolve a province, municipality, or waterbody.",
+    "No media-extension rows are attached to these two occurrences in this pinned archive. This does not prove that a label image or additional provider record is unavailable elsewhere.",
+    "The exact occurrence date and source names are historical preserved-specimen metadata. They do not establish present-day presence, abundance, catchability, safety, or fishing access."
+  ],
+  "decision": {
+    "BanayRiverAssignmentChanged": false,
+    "ProvinceAssignmentChanged": false,
+    "GeometryAdded": false,
+    "OccurrenceRowsAdded": 0,
+    "SpeciesAssertionsAdded": 0,
+    "PublicProjectionChanged": false,
+    "PublicationApproval": false,
+    "allRecordsRemainResearchOnly": true
+  },
+  "limitations": [
+    "This batch contains the publisher's DwC occurrence and multimedia tables, not a scan or transcription of the original specimen label or a field collection note beyond the published georeference remarks.",
+    "The 2020 simplified provincial polygon and its distance estimate are only a coarse screening aid; they do not represent municipal-water limits, river geometry, or a survey-grade/legal boundary.",
+    "The iDigBio legacy search endpoint returned HTTP 410 during a supplementary lookup; this is an access-path retirement, not evidence that the specimens, labels, or any other provider record are absent.",
+    "No additional CAS record page or label photo was downloaded."
+  ],
+  "nextActions": [
+    "Keep these two records research-only and exclude them from Banay River or province-specific public map projections.",
+    "If an open CAS collection record or label image is later located, compare it against the shared field number and the publisher's explicit uncertainty remark before reconsidering the locality.",
+    "Continue the CALABARZON backlog with the remaining unresolved taxonomy and waterbody-source tasks; do not treat this pair review as a species-coverage completion milestone."
+  ]
+}
