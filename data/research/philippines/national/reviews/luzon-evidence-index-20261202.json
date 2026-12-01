@@ -1286,7 +1286,7 @@
     },
     {
       "path": "data/research/philippines/luzon-completion-manifest.json",
-      "sha256": "820e862f5856daf41b85dc4f1520d0b10694be3b77a98e7910d0aec63ec38d33"
+      "sha256": "3066008d24aa5671ad2cfed4983440a7bdc6470cf16ac4b85f5aa6b04e1bf630"
     },
     {
       "path": "data/research/philippines/makiling-gbif-source-review.json",
@@ -2755,6 +2755,10 @@
     {
       "path": "data/research/philippines/national/reviews/calabarzon-waterway-three-source-priority-20261109.json",
       "sha256": "906ce08d9c95918fa41411788c8a225a35cc066b1e798305d627f7fad5ede561"
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-worms-genus-catalog-review-20261202.json",
+      "sha256": "ff33e8aec35015eebe46c02e36b721182cf1b8fdee3837ad606fb9b6c201ed9f"
     },
     {
       "path": "data/research/philippines/national/reviews/calabarzon-worms-higher-rank-catalog-review-20261202.json",
@@ -4338,7 +4342,7 @@
     },
     {
       "path": "data/research/philippines/sources.json",
-      "sha256": "f465411d2681d11b80914f40ce907b9916c1ef34e568f89830ba71e3d67aa9b3"
+      "sha256": "8345ee0adcdd01fcd096d9aac23e3d7234de157d372f7212201fe39b598cc6b0"
     },
     {
       "path": "data/research/philippines/taal-checklist-decisions.json",
@@ -4398,24 +4402,24 @@
     }
   ],
   "summary": {
-    "reviewArtifactsScanned": 457,
+    "reviewArtifactsScanned": 458,
     "regionCount": 8,
     "sourceRegistryUniqueIds": 1331,
     "sourceIdentityCrosswalkGroups": 10,
     "reviewClassifications": {
-      "directly-linked": 395,
+      "directly-linked": 396,
       "indirectly-linked": 25,
       "national-context-only": 2,
       "shared-across-regions": 35
     },
     "brokenOrUnresolvedJsonReferences": 0,
     "missingSourceIdLinks": 0,
-    "localRawReferenceCount": 921,
-    "localRawReferencesAvailable": 921,
+    "localRawReferenceCount": 922,
+    "localRawReferencesAvailable": 922,
     "localRawReferencesUnresolved": 0,
     "localRawHashMismatchReferences": 0,
     "localRawNonmatchingBasenameCandidates": 3,
-    "uniqueLocalRawInputsMatched": 867,
+    "uniqueLocalRawInputsMatched": 868,
     "manuallyReviewedRegionalAssociations": 32,
     "nationalContextArtifacts": 3,
     "unlinkedManualAssociations": 0,
@@ -4427,10 +4431,10 @@
       "rolloutKey": "L1",
       "regionId": "0400000000",
       "name": "Region IV-A (CALABARZON)",
-      "manifestReferenceCount": 96,
-      "directlyLinkedReviewCount": 86,
+      "manifestReferenceCount": 97,
+      "directlyLinkedReviewCount": 87,
       "indirectlyLinkedReviewCount": 24,
-      "declaredOrLinkedReviewCount": 115,
+      "declaredOrLinkedReviewCount": 116,
       "unaccountedExplicitReviewCount": 0,
       "baselineReviewed": false,
       "scopeFrozen": false
@@ -6529,6 +6533,33 @@
       "classification": "indirectly-linked",
       "publicationApproval": null,
       "sourceIds": [],
+      "missingSourceIds": [],
+      "explicitSuccessorReferences": []
+    },
+    {
+      "path": "data/research/philippines/national/reviews/calabarzon-worms-genus-catalog-review-20261202.json",
+      "sha256": "ff33e8aec35015eebe46c02e36b721182cf1b8fdee3837ad606fb9b6c201ed9f",
+      "reviewId": "calabarzon-worms-genus-catalog-review-20261202",
+      "reviewedOn": "2026-12-02",
+      "phaseId": "L1",
+      "declaredRegionIds": [
+        "0400000000"
+      ],
+      "manualAssociation": null,
+      "nationalContextDisposition": null,
+      "directRegionIds": [
+        "0400000000"
+      ],
+      "indirectRegionIds": [],
+      "relatedRegionIds": [
+        "0400000000"
+      ],
+      "classification": "directly-linked",
+      "publicationApproval": null,
+      "sourceIds": [
+        "calacademy-catalog-classification",
+        "worms-aphia-rest-api"
+      ],
       "missingSourceIds": [],
       "explicitSuccessorReferences": []
     },
@@ -20773,6 +20804,19 @@
         "nonmatchingCandidates": []
       },
       {
+        "from": "data/research/philippines/national/reviews/calabarzon-worms-genus-catalog-review-20261202.json",
+        "field": "$.inputs[1].path",
+        "referencedPath": "data/research/philippines/raw/national/calabarzon-worms-genus-catalog-20261202/manifest.json",
+        "availability": "available-unpinned",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/national/calabarzon-worms-genus-catalog-20261202/manifest.json",
+            "sha256": "859f28bc7b4076fcaf78ea4a65b792c2db550fc408ce1cfdf24579aacd487784"
+          }
+        ],
+        "nonmatchingCandidates": []
+      },
+      {
         "from": "data/research/philippines/national/reviews/central-luzon-angat-bpc001-13-georeference-plausibility-20261119.json",
         "field": "$.rawSnapshot.files[0].path",
         "referencedPath": "angat-occurrence.json",
@@ -31791,6 +31835,11 @@
       {
         "path": "data/research/philippines/raw/national/calabarzon-cas-unresolved-name-pairs-worms-20261202/aphia-exact-name-responses.json",
         "sha256": "44352d4bc631d78824183eaa5a1306c5a5e37b16c7697020b589616828d4d441",
+        "referenceCount": 1
+      },
+      {
+        "path": "data/research/philippines/raw/national/calabarzon-worms-genus-catalog-20261202/manifest.json",
+        "sha256": "859f28bc7b4076fcaf78ea4a65b792c2db550fc408ce1cfdf24579aacd487784",
         "referenceCount": 1
       },
       {

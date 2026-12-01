@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-worms-genus-catalog-review-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "exact-Catalog-genus-search-complete;aggregate-nomenclature-crosscheck;research-only",
+  "question": "How do the 96 genus-rank labels in the pinned CALABARZON WoRMS crosswalk compare with exact-name records in the California Academy of Sciences Catalog of Fishes?",
+  "sourceIds": [
+    "worms-aphia-rest-api",
+    "calacademy-catalog-classification"
+  ],
+  "inputArtifacts": [
+    "national/reviews/obis-cas-ich-calabarzon-worms-crosswalk-20261107.json"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/national/reviews/obis-cas-ich-calabarzon-worms-crosswalk-20261107.json",
+      "sha256": "746d8eef714fb5221d32b120105a6dae192a9adaf8db2024ade7a125ae881eb5",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-worms-genus-catalog-20261202/manifest.json",
+      "sha256": "859f28bc7b4076fcaf78ea4a65b792c2db550fc408ce1cfdf24579aacd487784",
+      "gitIgnored": true
+    }
+  ],
+  "method": {
+    "authority": "Eschmeyer's Catalog of Fishes genus search, California Academy of Sciences",
+    "searchUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatmain.asp",
+    "searchInstructions": "https://researcharchive.calacademy.org/research/ichthyology/catalog/instr_gen.html",
+    "catalogProjectPage": "https://www.calacademy.org/scientists/projects/catalog-of-fishes/",
+    "onlineVersionHeaders": {
+      "18 Nov. 2026": 19
+    },
+    "batchCount": 19,
+    "maximumQueryLength": 90,
+    "queryConstruction": "Exact quoted source genus names grouped using the Catalog's documented OR syntax. Result pages were parsed as complete only when the reported record count equaled the number of result paragraphs.",
+    "exactEntryPolicy": "Only a result paragraph whose leading Catalog record name exactly equals a queried WoRMS genus label is counted. Returned but non-exact substring matches are excluded.",
+    "higherRankIdsInPinnedWoRMSCrosswalk": 158,
+    "genusRankLabelsSearched": 96,
+    "genusNameLabelSha256": "ad3a1a6d591baaf031d3b89d7f1def7559f84c5fe45241d9527b7040bd8a2df2",
+    "sourceStatusCounts": {
+      "accepted": 95,
+      "junior subjective synonym": 1
+    },
+    "sourceLabelOutcomeCounts": {
+      "multiple-exact-catalog-records": 8,
+      "synonym-of": 2,
+      "valid-as": 86
+    },
+    "singleExactRecordStatusCounts": {
+      "synonym-of": 2,
+      "valid-as": 86
+    },
+    "jointStatusCounts": {
+      "WoRMS-accepted__Catalog-multiple-exact-catalog-records": 8,
+      "WoRMS-accepted__Catalog-synonym-of": 1,
+      "WoRMS-accepted__Catalog-valid-as": 86,
+      "WoRMS-junior subjective synonym__Catalog-synonym-of": 1
+    },
+    "trackedTaxonNameDisclosure": false
+  },
+  "findings": {
+    "exactCatalogRecordFoundForSourceLabels": 96,
+    "sourceLabelsWithSingleExactCatalogRecord": 88,
+    "sourceLabelsWithoutExactCatalogRecord": 0,
+    "sourceLabelsWithMultipleExactCatalogRecords": 8,
+    "catalogStatusCountsForSingleExactRecords": {
+      "synonym-of": 2,
+      "valid-as": 86
+    },
+    "sourceLabelOutcomeCounts": {
+      "multiple-exact-catalog-records": 8,
+      "synonym-of": 2,
+      "valid-as": 86
+    },
+    "interpretation": "Catalog record status is nomenclatural context only. It does not identify the CAS specimen, verify an OBIS publisher determination, or establish a CALABARZON occurrence.",
+    "unmatchedHandling": "A source label without an exact Catalog result remains unresolved; no match is not evidence of invalidity or absence.",
+    "occurrenceOrSpecimenIdentitiesResolved": 0,
+    "speciesPromotions": 0,
+    "appRowsAdded": 0,
+    "all158HigherRankRecordsRemainSpeciesUnresolved": true
+  },
+  "reuseConditions": {
+    "catalogTerms": "No separate Catalog content-reuse license or publication permission was verified.",
+    "trackedContent": "The report contains aggregate counts and a label-set digest only; no source taxon names or Catalog record text are copied.",
+    "rawContent": "All exact search names, result pages and per-query receipts remain in Git-ignored local storage.",
+    "publicationApproval": false
+  },
+  "limitations": [
+    "A global fish nomenclature catalog is not a regional species checklist or occurrence source.",
+    "A valid or synonym genus entry does not validate a species identification or the identity of any specimen.",
+    "Source genus labels do not establish species-level identity; all 158 higher-rank source records remain species-unresolved.",
+    "Catalog source terms were not verified for public redistribution; the tracked report omits names and copied Catalog content."
+  ],
+  "nextActions": [
+    "Resolve the two unmatched family-group labels and 26 non-accepted WoRMS-status records with exact source and nomenclatural evidence; do not infer specimen identity.",
+    "Continue independent locality, waterbody, and reuse checks for the CALABARZON source records; this nomenclature crosswalk establishes none of those facts."
+  ]
+}
