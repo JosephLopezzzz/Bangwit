@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-aurora-maria-aurora-flup-freshwater-inventory-20261201",
+  "reviewedOn": "2026-12-01",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "province": "Aurora",
+  "municipality": "Maria Aurora",
+  "waterbodyNamesAsReported": [
+    "Baubo",
+    "Bazal",
+    "Cabualan",
+    "Canili",
+    "Diaat",
+    "Dialatnan",
+    "Diaman",
+    "Dianawan",
+    "Dicaan",
+    "Dimasalan",
+    "Malupa",
+    "Pacugao",
+    "Punglo",
+    "Wenceslao"
+  ],
+  "status": "official-municipal-flup-retrieved;freshwater-scope-inventory;source-internal-name-and-length-conflicts;no-fish-records;research-only",
+  "question": "Does Maria Aurora's municipal Forest Land Use Plan provide usable freshwater coverage leads, and does it support fish-species assertions?",
+  "sourceIds": [
+    "maria-aurora-flup-freshwater-inventory-2017-2021"
+  ],
+  "method": {
+    "retrieval": {
+      "url": "https://mariaaurora.gov.ph/wp-content/uploads/2018/12/FLUP-maria-aurora.pdf",
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "bytes": 4443944,
+      "sha256": "461000a1dc202d0ef535d41a3329c9f4edd3bb1deb074bda36ab77d8e02571e6",
+      "retainedInRepository": false
+    },
+    "document": "Maria Aurora Forest Land Use Plan 2017-2021; reviewed printed pages 41-43, sections 6.6-6.7, including Table 21 and Table 23. The PDF was retrieved from the Municipality's official site, rendered for visual review, and checked against the table layout. No PDF, page image, or full-text copy is retained in the repository.",
+    "scope": "Historical municipal forestland planning inventory. It is not a current, exhaustive municipality-wide hydrographic database, fish survey, water-quality assessment, legal fishing instrument, or boundary/geometry source."
+  },
+  "freshwaterInventory": {
+    "paragraphNamesAsReported": [
+      "Baubo",
+      "Bazal",
+      "Cabualan",
+      "Canili",
+      "Diaat",
+      "Dialatnan",
+      "Diaman",
+      "Dianawan",
+      "Dicaan",
+      "Dimasalan",
+      "Malupa",
+      "Pacugao",
+      "Punglo",
+      "Wenceslao"
+    ],
+    "paragraphLengthAsReported": "139.6 kilometers",
+    "longestStreamAsReported": {
+      "subwatershed": "Pacugao",
+      "length": "21.5 km"
+    },
+    "table21": {
+      "printedTitle": "Rivers and Creeks per Sub-watershed and their Uses",
+      "printedPage": 41,
+      "numericTotalAsPrinted": "139.06",
+      "lengthUnitInColumnHeader": null,
+      "rows": [
+        { "subwatershed": "Baubo", "watercourse": "Baubo River", "lengthAsPrinted": "10.90", "usesAsReported": ["irrigation", "fishing"] },
+        { "subwatershed": "Bazal", "watercourse": "Bazal River", "lengthAsPrinted": "10.00", "usesAsReported": ["irrigation", "fishing", "tourism", "domestic use"] },
+        { "subwatershed": "Cabualan", "watercourse": "Cabualan River", "lengthAsPrinted": "7.20", "usesAsReported": ["irrigation", "fishing", "tourism"] },
+        { "subwatershed": "Canili", "watercourse": "Cabatangan River", "lengthAsPrinted": "18.20", "usesAsReported": ["irrigation", "fishing", "tourism", "domestic use"] },
+        { "subwatershed": "Diaat", "watercourse": "Diaat River", "lengthAsPrinted": "20.2", "usesAsReported": ["irrigation", "fishing", "domestic use"] },
+        { "subwatershed": "Dialatnan", "watercourse": "Malupa River", "lengthAsPrinted": "3.00", "usesAsReported": ["irrigation", "fishing", "domestic use"] },
+        { "subwatershed": "Diaman", "watercourse": "Diaman River", "lengthAsPrinted": "11.10", "usesAsReported": ["irrigation", "fishing", "domestic use"] },
+        { "subwatershed": "Dianawan", "watercourse": "Magdenden Creek", "lengthAsPrinted": "5.00", "usesAsReported": ["irrigation", "fishing"] },
+        { "subwatershed": "Dicaan", "watercourse": "Dicaan River", "lengthAsPrinted": "10.06", "usesAsReported": ["irrigation", "fishing"] },
+        { "subwatershed": "Dimasalan", "watercourse": "Malupa River", "lengthAsPrinted": "4.40", "usesAsReported": ["irrigation", "fishing", "domestic use"] },
+        { "subwatershed": "Malupa", "watercourse": "Malupa River", "lengthAsPrinted": "4.40", "usesAsReported": ["irrigation", "fishing", "domestic use"] },
+        { "subwatershed": "Pacugao", "watercourse": "Pacugao River", "lengthAsPrinted": "21.5", "usesAsReported": ["irrigation", "fishing", "tourism", "domestic use"] },
+        { "subwatershed": "Punglo", "watercourse": "Dipawan River", "lengthAsPrinted": "10.70", "usesAsReported": ["irrigation", "fishing", "domestic use"] },
+        { "subwatershed": "Wenceslao", "watercourse": "Dimanglat Creek", "lengthAsPrinted": "2.40", "usesAsReported": ["irrigation", "fishing", "domestic use"] }
+      ]
+    },
+    "nameAndLengthDiscrepancies": [
+      "The narrative reports fourteen named rivers and creeks and 139.6 kilometers total; Table 21 prints 139.06 and its stream-length column has no stated unit. Preserve both values rather than treating them as reconciled.",
+      "The narrative name list includes Canili, while Table 21 pairs the Canili subwatershed with Cabatangan River. No alias or equivalence is established by the plan.",
+      "Table 21 pairs Dialatnan with Malupa River and Dianawan with Magdenden Creek; these do not match the narrative's names for those sub-watersheds.",
+      "Table 21 assigns the printed name Malupa River to the Dialatnan, Dimasalan, and Malupa sub-watersheds. The repeated name is retained as printed and is not resolved into one or multiple mapped channels.",
+      "Table 21 has fourteen sub-watershed rows but twelve unique printed watercourse names. The narrative's fourteen-item list and the table are not a verified one-to-one waterbody crosswalk."
+    ],
+    "reportedUsesInterpretation": "The plan lists uses such as irrigation, fishing, tourism, and domestic use. Those historical planning statements do not establish current use, species presence, catchability, safety, legal permission, or seasonality.",
+    "geometry": {
+      "coordinatesCopied": 0,
+      "boundariesAdded": false,
+      "reason": "The reviewed pages provide no georeferenced river lines, basin polygons, station coordinates, or CRS."
+    }
+  },
+  "fishEvidence": {
+    "fishSamplingReported": false,
+    "fishTaxaReported": [],
+    "table23Scope": "Table 23 is a list of threatened wildlife species. The reviewed rows list terrestrial/wetland fauna including birds, mammals, and a frog; no fish taxa are listed there.",
+    "interpretation": "Table 23 is not an aquatic inventory, so its omission of fish is not evidence that fish are absent. Section 6.6's mention of fishing is a reported use, not taxon-level evidence.",
+    "decision": "Do not add species, occurrences, diet, bait guidance, water-safety claims, or current fish-presence assertions from this plan."
+  },
+  "limits": [
+    "The plan covers forestland water resources and is dated 2017-2021; it is not verified as current or comprehensive for all municipal waterways.",
+    "The source's narrative total conflicts with the table total, and the table omits a length unit in its column heading.",
+    "Several subwatershed-to-watercourse labels differ between the narrative and Table 21; no alias, hydrologic, or spatial crosswalk was inferred.",
+    "No official or legal fishing access, current water condition, fish presence, catchability, or safe-consumption conclusion follows from the source."
+  ],
+  "decision": {
+    "freshwaterCoverageLeadsAdded": 14,
+    "fishSpeciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "geometryAdded": false,
+    "publicAppRowsAdded": 0,
+    "publicationApproval": false,
+    "regionalCoverageComplete": false,
+    "explanation": "Register the source as a historical Maria Aurora freshwater-scope lead only. Preserve the plan's conflicting names and totals for future site-level research; obtain independent fish-specific evidence and authoritative geometry before any species or map claims."
+  },
+  "nextStep": "Use the named waters and sub-watersheds to search for site-resolved Aurora fish surveys, voucher/accession records, and reusable environmental or local field reports. Keep the narrative and Table 21 labels separate until an independent crosswalk resolves them.",
+  "sources": [
+    {
+      "url": "https://mariaaurora.gov.ph/wp-content/uploads/2018/12/FLUP-maria-aurora.pdf#page=41",
+      "supports": "Section 6.6's narrative freshwater names, stated 139.6 km estimate, longest-stream claim, uses context, and the first portion of Table 21. The full PDF was retrieved and printed page 41 visually reviewed."
+    },
+    {
+      "url": "https://mariaaurora.gov.ph/wp-content/uploads/2018/12/FLUP-maria-aurora.pdf#page=42",
+      "supports": "Remainder and printed total of Table 21, plus the beginning of Section 6.7. The full PDF was retrieved and printed page 42 visually reviewed."
+    },
+    {
+      "url": "https://mariaaurora.gov.ph/wp-content/uploads/2018/12/FLUP-maria-aurora.pdf#page=43",
+      "supports": "Printed Table 23 scope and the listed threatened wildlife groups; it is not a fish checklist. The full PDF was retrieved and printed page 43 visually reviewed."
+    }
+  ]
+}
