@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-aurora-ditumabo-river-barcode-supplement-crosswalk-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "province": "Aurora",
+  "waterbody": "Ditumabo River (source-reported site label)",
+  "status": "article-supplement-site-crosswalk-supported;2023-field-samples;species-range-conflict-held;supplement-rights-unverified;research-only",
+  "question": "Can the North Luzon barcode study’s Aurora Ditumabo River site label be linked to its specimen-level sampling rows, and can those rows support public species or occurrence data?",
+  "sourceIds": [
+    "dimaquibo-2025-north-luzon-teleost-dna-barcode-dataset",
+    "ncbi-dimaquibo-ditumabo-accession-metadata-check-20261202",
+    "calacademy-catalog-of-fishes-ditumabo-stiphodon-range-check-20261202",
+    "fishbase-stiphodon-imperiorientis-range-check-20261202",
+    "gobiologycn-stiphodon-imperiorientis-philippine-range-lead-20261202"
+  ],
+  "relatedReviews": [
+    "national-luzon-north-luzon-teleost-dna-barcode-dataset-source-review-20261106",
+    "central-luzon-north-luzon-genbank-project-metadata-screen-20261124",
+    "central-luzon-north-luzon-zambales-supplement-site-method-crosscheck-20261125",
+    "central-luzon-aurora-maria-aurora-flup-freshwater-inventory-20261201"
+  ],
+  "method": {
+    "articleCrosswalk": "Reviewed the article’s Table 1 and methods against Aurora worksheet STS1B in the publisher-provided supplementary XLSX. Table 1 names Ditumabo River as an Aurora river site; six supplement rows use the same site label except capitalization and each reports Collected in field on 2023-06-23. This is a site-label crosswalk within one publication package, not an independent official hydronym or river-boundary validation.",
+    "supplementAudit": "Parsed the existing ignored XLSX read-only with the Python standard-library ZIP/XML readers. Six rows match the Ditumabo River sampling-area label. They represent six specimen records and four distinct source-reported species labels. Individual rows and a species-by-site table are not copied into this tracked review because separate supplement reuse terms are unverified.",
+    "ncbiCrosscheck": "Fetched the seven COI/12S accessions represented by the six supplement rows from NCBI GenBank. All seven records match the source-reported organism/voucher and collection date 23-Jun-2023, and each has geo_loc_name=Philippines. None of the inspected records includes a named river/locality or coordinates. NCBI therefore corroborates specimen metadata, not the Ditumabo site link or species identification.",
+    "rawReceipts": {
+      "supplement": {
+        "path": "data/research/philippines/raw/41597_2025_5758_MOESM2_ESM.xlsx",
+        "ignoredByGit": true,
+        "committed": false,
+        "bytes": 85445,
+        "sha256": "7004383BF7069BAB34D5F82FE78778CB0A9F630755A150D42B517EB2370F06CA"
+      },
+      "genbank": {
+        "path": "data/research/philippines/raw/ditumabo-ncbi-genbank-20261202.gb",
+        "ignoredByGit": true,
+        "committed": false,
+        "bytes": 20178,
+        "sha256": "EBA4BCAAB15954F8AEE47BC5C8AC45D3880CA1E2E65DFD4308A960610DD09728"
+      }
+    }
+  },
+  "findings": {
+    "site": {
+      "sourceReportedLabel": "Ditumabo River",
+      "articleProvince": "Aurora",
+      "articleSiteType": "river",
+      "articleTablePointPublished": true,
+      "coordinateCopied": false,
+      "datumAndUncertaintyStatedInReviewedTable": false,
+      "independentHydrographicLineOrReachCrosswalk": false
+    },
+    "specimenSummary": {
+      "sourceReportedRows": 6,
+      "sourceReportedUniqueSpeciesLabels": 4,
+      "collectionDate": "2023-06-23",
+      "rowsMarkedCollectedInField": 6,
+      "marketPurchaseRows": 0,
+      "abundanceEstimate": false
+    },
+    "evidenceInterpretation": "The exact table/supplement label match and field-method field support a historical, publication-reported site-sample link for research. The shared study package provides the site link; GenBank does not independently repeat the river. This is not evidence of current presence, population size, catchability, natural diet, bait suitability, fishing access, legal status, safety, or a complete checklist.",
+    "taxonomyHold": {
+      "focus": "Stiphodon imperiorientis",
+      "studyReport": "The supplement reports a Ditumabo field sample and the article’s barcode table includes this name; the article’s Table 3 does not list it among nine taxa called newly recorded in Philippine waters.",
+      "catalog": "The 2026 Eschmeyer Catalog and FishBase summary display a distribution excluding the Philippines.",
+      "counterLead": "A secondary GobiologyCN profile says Philippines but supplies no locality, date, voucher, or traceable supporting record in the inspected page.",
+      "decision": "Hold the source-reported taxon label for curator/author reconciliation. Do not erase the specimen record, promote the range lead, assert a new Philippine record, or infer absence from database range summaries."
+    }
+  },
+  "rights": {
+    "article": "The article states CC BY-NC-ND 4.0; redistribution of adapted article material is not approved.",
+    "supplement": "The separate license or reuse terms for the XLSX and underlying specimen metadata were not verified. No species-by-site roster, specimen rows, accession crosswalk, coordinates, or image from the supplement is redistributed here.",
+    "ncbi": "NCBI accession metadata was used only as an attributed cross-check; the locally ignored retrieval contains sequences and is not committed or reproduced.",
+    "publicationApproval": false
+  },
+  "disposition": {
+    "historicalSiteSampleLinkSupported": true,
+    "taxonLabelsPromoted": 0,
+    "speciesRowsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "coordinatesCopied": 0,
+    "geometryAdded": false,
+    "photosCopiedOrApproved": 0,
+    "publicAppRowsAdded": 0,
+    "supplementRowsRedistributed": false,
+    "publicationApproval": false,
+    "regionThreeCoverageComplete": false
+  },
+  "nextAction": "Keep the six source-reported samples research-only until supplement/data reuse terms are clarified. Ask the authors or custodian to reconcile the Stiphodon imperiorientis distribution/new-record treatment and provide any permitted voucher-to-site table. Separately validate the named river and point against independent hydrography before mapping; continue collecting rights-cleared fish evidence across Aurora freshwater waters.",
+  "sources": [
+    {
+      "sourceId": "dimaquibo-2025-north-luzon-teleost-dna-barcode-dataset",
+      "url": "https://www.nature.com/articles/s41597-025-05758-3",
+      "supplementUrl": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41597-025-05758-3/MediaObjects/41597_2025_5758_MOESM2_ESM.xlsx",
+      "supports": "Table 1 identifies Ditumabo River as an Aurora river; methods describe freshwater collections from rivers; Table 2 includes the focal source-reported taxon; Table 3 lists nine newly recorded taxa but does not include that label; the article license is CC BY-NC-ND 4.0. The supplement’s separate reuse terms remain unverified."
+    },
+    {
+      "sourceId": "ncbi-dimaquibo-ditumabo-accession-metadata-check-20261202",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=PP412603,PP412604,PP412812,PP412813,PP437191,PP442116,PP588096&rettype=gb&retmode=text",
+      "supports": "Seven cited COI/12S accession records agree on organism/voucher and collection date and provide only Philippines-level geo_loc_name; no river locality or coordinates in inspected qualifiers."
+    },
+    {
+      "sourceId": "calacademy-catalog-of-fishes-ditumabo-stiphodon-range-check-20261202",
+      "url": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=65072",
+      "supports": "Current-name status and the Catalog’s broad distribution summary for Stiphodon imperiorientis; range summary is not evidence of local absence."
+    },
+    {
+      "sourceId": "fishbase-stiphodon-imperiorientis-range-check-20261202",
+      "url": "https://www.fishbase.se/summary/Stiphodon-imperiorientis",
+      "supports": "FishBase distribution summary used as a non-site-level comparison."
+    },
+    {
+      "sourceId": "gobiologycn-stiphodon-imperiorientis-philippine-range-lead-20261202",
+      "url": "https://www.gobiologycn.com/SPECIES_PAGE/Sti_imperiorientis/Sti_imperiorientis.html",
+      "supports": "Untraced secondary Philippines-range statement only; it lacks a locally verifiable collection record in the inspected page."
+    }
+  ]
+}
