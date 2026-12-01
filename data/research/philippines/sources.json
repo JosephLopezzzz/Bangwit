@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-12-02",
+  "checkedOn": "2026-12-01",
   "status": "research-only-source-registry",
   "scope": "National acquisition references, freshwater spatial-source leads, shared Manila Bay marine evidence, MIMAROPA/CALABARZON/Central Luzon identity and inland-water source reviews, and Mindanao regional freshwater survey reviews. Listing is not blanket publication approval; explicitly named projection batches have separate field-level decisions.",
-  "sourceCount": 1338,
+  "sourceCount": 1339,
   "sources": [
     {
       "id": "aoyama-et-al-2015-cagayan-glass-eel-recruitment",
@@ -46829,6 +46829,75 @@
         "The river-system name does not establish a verified waterbody boundary or fish-capture locality.",
         "Relationship to the separate 2025 Corpuz dissertation is unknown; do not merge their aggregates or infer shared samples.",
         "The BPSU announcement does not support current presence, catchability, safety, legal access, diet, bait, or seasonal advice."
+      ]
+    },
+    {
+      "id": "gbif-alangan-river-colxr-screen-20261201",
+      "title": "GBIF CoL XR Actinopterygii waterBody/locality count screen for Alangan River System",
+      "provider": "Global Biodiversity Information Facility (GBIF Secretariat)",
+      "url": "https://api.gbif.org/v1/occurrence/search",
+      "additionalUrls": [
+        "https://techdocs.gbif.org/en/openapi/v1/occurrence",
+        "national/reviews/central-luzon-bataan-alangan-river-colxr-screen-20261201.json"
+      ],
+      "role": "Bounded discovery screen for the freshwater Alangan River System named by BPSU. Three CoL XR Actinopterygii waterBody/locality queries and one all-taxa locality control returned zero; a Manila Bay positive control returned 503. No absence claim, species row, or app data is admitted.",
+      "checkedOn": "2026-12-01",
+      "sourceYear": 2026,
+      "citation": "Global Biodiversity Information Facility. Occurrence Search API v1. Alangan River System CoL XR Actinopterygii text-field screen reviewed 2026-12-01.",
+      "access": {
+        "status": "three-alangan-colxr-zeroes;all-taxa-locality-zero;manila-bay-positive-control-503;count-only-no-occurrence-rows",
+        "reviewFiles": [
+          "national/reviews/central-luzon-bataan-alangan-river-colxr-screen-20261201.json"
+        ],
+        "taxonFilter": "Catalogue of Life Extended Release Actinopterygii; checklist key 7ddf754f-d193-4cc9-b351-99906754a03b; taxon key 8VR36; rank GIGACLASS.",
+        "queryScope": "country=PH; occurrenceStatus=PRESENT; Alangan waterBody/locality text and Bataan locality text; limit=0; offset=0; no coordinate predicate.",
+        "rawPath": "raw/national/alangan-river-colxr-screen-20261201",
+        "rawReceipts": [
+          {
+            "file": "fish-waterbody-alangan-exact.json",
+            "bytes": 77,
+            "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+          },
+          {
+            "file": "fish-locality-alangan-river.json",
+            "bytes": 77,
+            "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+          },
+          {
+            "file": "fish-locality-alangan-bataan.json",
+            "bytes": 77,
+            "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+          },
+          {
+            "file": "all-taxa-locality-alangan-bataan.json",
+            "bytes": 77,
+            "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+          },
+          {
+            "file": "fish-positive-control-manila-bay.json",
+            "bytes": 80,
+            "sha256": "2d6e0d1512a471840e5e5e48b8354c52a3e9e9f367e787f66bcea6fd4f1bfdee"
+          },
+          {
+            "file": "query-summary.json",
+            "bytes": 4600,
+            "sha256": "6d4becd6a8e3605d52d1b9db53172a3a42abf4784b9d627257cfcf87232922d9"
+          }
+        ]
+      },
+      "reuse": {
+        "metadata": "Request URLs, filters, counts, and raw response hashes are recorded in the research-only review.",
+        "raw": "Count-only JSON replies are retained in ignored local research storage. No GBIF occurrence rows were requested.",
+        "content": "No occurrence, taxon assertion, coordinate, geometry, image, or public app row was created; no dataset license was evaluated because no occurrence row was returned."
+      },
+      "publicationApproval": false,
+      "researchStatus": "central-luzon;bataan;alangan-river-system;three-colxr-text-query-zeroes;not-absence-evidence;research-only",
+      "license": null,
+      "licenseUrl": null,
+      "caveats": [
+        "This bounded text search is not an exhaustive spatial search, fish survey, or evidence of biological absence.",
+        "Exact field queries can miss aliases, variants, missing/differently populated fields, records outside GBIF, or records outside the selected taxon concept.",
+        "The Manila Bay positive control indicates only that the selected query path can return indexed counts; it is not evidence about Alangan River."
       ]
     }
   ],

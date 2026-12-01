@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-bataan-alangan-river-colxr-screen-20261201",
+  "reviewedOn": "2026-12-01",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "provinceName": "Bataan",
+  "waterbodyNamesAsReported": [
+    "Alangan River System",
+    "Alangan River"
+  ],
+  "status": "three-colxr-actinopterygii-text-query-zeroes;all-taxa-locality-zero;manila-bay-positive-control-503;not-absence-evidence;research-only",
+  "question": "Do bounded GBIF waterBody/locality text queries return CoL XR Actinopterygii occurrences for the BPSU-named Alangan River System?",
+  "sourceIds": [
+    "central-luzon-bataan-alangan-fibi-study-lead-2023-2024",
+    "gbif-alangan-river-colxr-screen-20261201",
+    "gbif-col-xr-taxonomy-matching"
+  ],
+  "input": {
+    "discoveryLeadReview": "data/research/philippines/national/reviews/central-luzon-bataan-alangan-fibi-study-discovery-20261201.json",
+    "taxonSnapshot": {
+      "path": "data/research/philippines/raw/national/camiling-river-colxr-occurrence-screen-20261127/taxon-match-actinopterygii.json",
+      "sha256": "01e8f9b1849920667c67c91d22f0d6129c2b89c5368239d3aa6775e8bdc33c29",
+      "checklistKey": "7ddf754f-d193-4cc9-b351-99906754a03b",
+      "taxonKey": "8VR36",
+      "taxonName": "Actinopterygii",
+      "rank": "GIGACLASS",
+      "checklist": "Catalogue of Life Extended Release"
+    }
+  },
+  "method": {
+    "endpoint": "https://api.gbif.org/v1/occurrence/search",
+    "procedure": "Ran five bounded GBIF occurrence-search count queries using country=PH, occurrenceStatus=PRESENT, limit=0, offset=0. Three queries combined the pinned CoL XR Actinopterygii filter with Alangan waterBody/locality text; one unfiltered locality query was a control; one Manila Bay fish query was a positive control. No search-result occurrence rows were requested or retrieved.",
+    "taxonomicScope": "Catalogue of Life Extended Release Actinopterygii, checklist 7ddf754f-d193-4cc9-b351-99906754a03b and usage key 8VR36, rank GIGACLASS. This selected ray-finned-fish concept does not cover sharks and rays or every group commonly called fish.",
+    "queryResults": [
+      {
+        "id": "fish-waterbody-alangan-exact",
+        "field": "waterBody",
+        "term": "Alangan River",
+        "taxonFiltered": true,
+        "purpose": "Exact GBIF waterBody field query using the BPSU-named river system.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&waterBody=Alangan+River&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=8VR36",
+        "count": 0,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/alangan-river-colxr-screen-20261201/fish-waterbody-alangan-exact.json",
+          "bytes": 77,
+          "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+        }
+      },
+      {
+        "id": "fish-locality-alangan-river",
+        "field": "locality",
+        "term": "Alangan River",
+        "taxonFiltered": true,
+        "purpose": "Exact locality field query using the full river name.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&locality=Alangan+River&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=8VR36",
+        "count": 0,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/alangan-river-colxr-screen-20261201/fish-locality-alangan-river.json",
+          "bytes": 77,
+          "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+        }
+      },
+      {
+        "id": "fish-locality-alangan-bataan",
+        "field": "locality",
+        "term": "Alangan",
+        "stateProvince": "Bataan",
+        "taxonFiltered": true,
+        "purpose": "Short locality-string variant paired with the province text filter.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&stateProvince=Bataan&locality=Alangan&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=8VR36",
+        "count": 0,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/alangan-river-colxr-screen-20261201/fish-locality-alangan-bataan.json",
+          "bytes": 77,
+          "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+        }
+      },
+      {
+        "id": "all-taxa-locality-alangan-bataan",
+        "field": "locality",
+        "term": "Alangan",
+        "stateProvince": "Bataan",
+        "taxonFiltered": false,
+        "purpose": "All-taxa locality control; results are not treated as fish evidence without record review.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&stateProvince=Bataan&locality=Alangan",
+        "count": 0,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/alangan-river-colxr-screen-20261201/all-taxa-locality-alangan-bataan.json",
+          "bytes": 77,
+          "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+        }
+      },
+      {
+        "id": "fish-positive-control-manila-bay",
+        "field": "waterBody",
+        "term": "Manila Bay",
+        "taxonFiltered": true,
+        "purpose": "Positive-control waterbody text query for the same country and taxon filter.",
+        "requestUrl": "https://api.gbif.org/v1/occurrence/search?country=PH&occurrenceStatus=PRESENT&limit=0&offset=0&waterBody=Manila+Bay&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b&taxonKey=8VR36",
+        "count": 503,
+        "resultRowsReturned": 0,
+        "rawResponse": {
+          "path": "data/research/philippines/raw/national/alangan-river-colxr-screen-20261201/fish-positive-control-manila-bay.json",
+          "bytes": 80,
+          "sha256": "2d6e0d1512a471840e5e5e48b8354c52a3e9e9f367e787f66bcea6fd4f1bfdee"
+        }
+      }
+    ]
+  },
+  "result": {
+    "fishFilteredAlanganTextQueries": 3,
+    "fishFilteredAlanganTextPositiveQueries": 0,
+    "fishFilteredAlanganTextZeroQueries": 3,
+    "allTaxaAlanganLocalityCount": 0,
+    "manilaBayFishPositiveControlCount": 503,
+    "occurrenceRowsFetchedForCandidateQueries": 0,
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "publicAppRowsAdded": 0
+  },
+  "rawSnapshot": {
+    "directory": "raw/national/alangan-river-colxr-screen-20261201",
+    "files": [
+      {
+        "id": "fish-waterbody-alangan-exact",
+        "path": "fish-waterbody-alangan-exact.json",
+        "bytes": 77,
+        "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+      },
+      {
+        "id": "fish-locality-alangan-river",
+        "path": "fish-locality-alangan-river.json",
+        "bytes": 77,
+        "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+      },
+      {
+        "id": "fish-locality-alangan-bataan",
+        "path": "fish-locality-alangan-bataan.json",
+        "bytes": 77,
+        "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+      },
+      {
+        "id": "all-taxa-locality-alangan-bataan",
+        "path": "all-taxa-locality-alangan-bataan.json",
+        "bytes": 77,
+        "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa"
+      },
+      {
+        "id": "fish-positive-control-manila-bay",
+        "path": "fish-positive-control-manila-bay.json",
+        "bytes": 80,
+        "sha256": "2d6e0d1512a471840e5e5e48b8354c52a3e9e9f367e787f66bcea6fd4f1bfdee"
+      },
+      {
+        "id": "query-summary",
+        "path": "query-summary.json",
+        "bytes": 4600,
+        "sha256": "6d4becd6a8e3605d52d1b9db53172a3a42abf4784b9d627257cfcf87232922d9"
+      }
+    ]
+  },
+  "decision": {
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "waterbodyRowsAdded": 0,
+    "geometryAdded": false,
+    "publicAppRowsAdded": 0,
+    "publicationApproval": false,
+    "regionalBaselineComplete": false,
+    "explanation": "The three bounded fish-filtered Alangan text queries and the all-taxa Alangan locality control returned zero. The Manila Bay control returned 503 under the same selected fish filter, showing that the query path can return indexed records. This does not demonstrate GBIF coverage completeness for Alangan and does not establish fish absence. Keep Alangan as a named freshwater research lead only."
+  },
+  "limitations": [
+    "The result covers only records indexed by GBIF, the selected CoL XR ray-finned-fish concept, country PH, and the queried waterBody/locality strings as of the check date.",
+    "Alternate spellings, aliases, missing or differently populated locality fields, unindexed records, records outside GBIF, and taxonomic concepts outside the pinned checklist can be missed.",
+    "The Manila Bay count is only a positive query-path control; it says nothing about Alangan sampling or regional coverage.",
+    "The BPSU institutional summary remains a study lead only: no species table, methods, dates, station matrix, vouchers, or underlying report was reviewed.",
+    "No species identity, occurrence, current presence, geometry, diet, safety, catchability, access, or legal claim is supported."
+  ],
+  "nextStep": "Pursue the underlying BPSU study only through a legitimate public catalog or authorized copy; if the report becomes available, check station-by-taxon evidence, dates, methods, vouchers and reuse terms. Continue other Central Luzon locality-resolved river, lake, reservoir, wetland and coastal research; Central Luzon and Luzon remain incomplete."
+}
