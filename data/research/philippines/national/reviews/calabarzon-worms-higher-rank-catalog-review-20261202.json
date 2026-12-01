@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-worms-higher-rank-catalog-review-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "regionName": "Region IV-A (CALABARZON)",
+  "status": "family-subfamily-classification-crosscheck;two-rank-change-candidates;two-labels-unmatched;research-only",
+  "question": "How do the family- and subfamily-rank labels in the pinned CALABARZON WoRMS crosswalk compare with the California Academy of Sciences fish classification?",
+  "sourceIds": [
+    "worms-aphia-rest-api",
+    "calacademy-catalog-classification"
+  ],
+  "inputArtifacts": [
+    "national/reviews/obis-cas-ich-calabarzon-worms-crosswalk-20261107.json"
+  ],
+  "inputs": [
+    {
+      "path": "data/research/philippines/national/reviews/obis-cas-ich-calabarzon-worms-crosswalk-20261107.json",
+      "sha256": "746d8eef714fb5221d32b120105a6dae192a9adaf8db2024ade7a125ae881eb5",
+      "gitIgnored": false
+    },
+    {
+      "path": "data/research/philippines/raw/national/calabarzon-worms-higher-rank-catalog-20261202/catalog-of-fishes-classification.html",
+      "sha256": "f0c3564420144de4d8898f39ff240d7d39581d251b349945b3b53a4e3460bb96",
+      "gitIgnored": true
+    }
+  ],
+  "method": {
+    "authority": "Eschmeyer's Catalog of Fishes hierarchical classification, California Academy of Sciences",
+    "classificationUrl": "https://www.calacademy.org/scientists/catalog-of-fishes-classification/",
+    "versionSource": "https://www.calacademy.org/scientists/projects/catalog-of-fishes/",
+    "catalogVersion": "2026-10-20",
+    "catalogCitation": "Eschmeyer's Catalog of Fishes. California Academy of Sciences. Version of 20 October 2026; classification page accessed 2026-12-02.",
+    "comparison": "Case-insensitive exact name and exact rank comparison against visible Family/Subfamily labels in the classification page. A secondary candidate check mechanically converts a WoRMS family ending in -idae to a possible Catalog subfamily ending in -inae; that string pattern is not treated as a synonym or taxon-concept proof.",
+    "higherRankIdsInPinnedWoRMSCrosswalk": 158,
+    "familyAndSubfamilyIdsReviewed": 62,
+    "familyAndSubfamilyRanks": {
+      "Family": 59,
+      "Subfamily": 3
+    },
+    "genusRankIdsNotReviewedHere": 96,
+    "sourceStatusCountsForFamilySubfamilySlice": {
+      "accepted": 60,
+      "superseded rank": 2
+    },
+    "trackedTaxonNameDisclosure": false,
+    "taxonQuerySha256": "cc1c264bd418b33ccdf968f61880728a6421727ad363f898fd936f66a30e960c"
+  },
+  "findings": {
+    "exactNameAndRankMatches": 58,
+    "familyToSubfamilyStringCandidates": 2,
+    "unmatchedExactOrRankCandidateLabels": 2,
+    "interpretation": "The matching labels support only that a fish-name classification uses the same name at the same or candidate lower family-group rank. They do not identify any CAS specimen or verify the OBIS publisher's determination.",
+    "unmatchedHandling": "Two labels have no exact same-rank entry or mechanical family-to-subfamily string candidate in this classification snapshot; keep both unresolved. An unlocated label is not evidence of absence or invalidity.",
+    "occurrenceOrSpecimenIdentitiesResolved": 0,
+    "speciesPromotions": 0,
+    "appRowsAdded": 0,
+    "all158HigherRankRecordsRemainSpeciesUnresolved": true
+  },
+  "reuseConditions": {
+    "catalogTerms": "No separate Catalog content-reuse license or publication permission was verified for this comparison.",
+    "trackedContent": "Only aggregate counts and a query digest are stored in this report; no fish taxon names or copied classification text are included.",
+    "rawContent": "The source HTML snapshot and WoRMS responses remain in Git-ignored local research storage.",
+    "publicationApproval": false
+  },
+  "limitations": [
+    "The Catalog hierarchy is an independent fish-name checklist, not a specimen-level determination, regional occurrence checklist, or locality source.",
+    "A family-to-subfamily spelling candidate does not prove synonymy, placement, or source intent.",
+    "This review checks only 59 family and 3 subfamily records; 96 genus-rank records remain unreviewed against this checklist.",
+    "The complete 158-higher-rank queue and 26 non-accepted WoRMS status records remain separate research queues; overlaps are not resolved by this aggregate comparison.",
+    "No source-specific permission to redistribute Catalog content was found or inferred."
+  ],
+  "nextActions": [
+    "Review the 96 genus-rank records against the pinned Catalog search results, preserving valid, synonym, unavailable, and no-match distinctions.",
+    "Resolve the two unmatched family-group labels and 26 non-accepted WoRMS-status records with exact source and nomenclatural evidence.",
+    "Keep all 158 higher-rank source IDs from being projected as species or occurrence rows."
+  ]
+}

@@ -61,6 +61,10 @@ The full WoRMS responses are cached only under the Git-ignored research raw dire
 
 The adapter needs no API key, reuses cached batches by default, and supports `npm run species:national:obis:calabarzon-worms -- --refresh` to fetch a new dated snapshot without replacing the previous local cache.
 
+### WoRMS higher-rank labels: Catalog of Fishes cross-check — 2 December 2026
+
+The family/subfamily slice of the 158 higher-rank WoRMS IDs was checked against the California Academy of Sciences' 20 October 2026 Catalog of Fishes classification. Fifty-eight of 62 labels appear at the same rank; two additional family strings have a possible family-to-subfamily rank correspondence, and two remain unmatched. These are taxonomy-name comparisons only: all 158 higher-rank records remain unresolved as species, no specimen or locality is identified, and no app rows were added. The 96 genus-rank records remain for a separate exact Catalog search. The tracked review contains aggregate counts and a query digest but omits taxon names; source snapshots stay in ignored local storage. See `reviews/calabarzon-worms-higher-rank-catalog-review-20261202.json` and the [Catalog classification](https://www.calacademy.org/scientists/catalog-of-fishes-classification/).
+
 ### Pinned provincial boundary cross-check
 
 `npm run species:national:obis:calabarzon-geometry` checks the local CAS partition against the geoBoundaries gbOpen Philippines ADM2 province polygons. The API metadata identifies a 2020-representative layer with 87 province features, sourced from NAMRIA, the Philippines Statistics Authority and OCHA Philippines; its source-data integration date is 19 January 2023 and the geoBoundaries build date is 5 July 2023. The downloaded simplified GeoJSON is pinned to geoBoundaries commit `41af8f1`, SHA-256 checked, and licensed CC BY 3.0 IGO. Any future distribution of derived boundary content must retain the required attribution and recheck the exact source license/version.
