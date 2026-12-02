@@ -58,7 +58,7 @@
   },
   "relatedDataSearch": {
     "checkedOn": "2026-12-02",
-    "status": "bounded-search-no-independent-open-dataset-located;count-conflict-unresolved",
+    "status": "bounded-search-official-presentation-inspected-no-independent-open-dataset-located;count-conflict-unresolved",
     "question": "Is there a separate openly licensed dataset or independent publication from the same Capas field survey that reconciles the narrative total of 934 fish with the table total of 839?",
     "method": {
       "searches": [
@@ -66,7 +66,7 @@
         "Official ADB Knowledge Events page and its linked 2019 presentation",
         "Exact-title, author, river-name, count, and dataset/supplement queries across indexed web results"
       ],
-      "limits": "This was a bounded web search, not a complete scholarly or repository audit. The linked event presentation returned HTTP 200 with a 26,126,569-byte content length, but retrieval timed out before completion and the presentation contents were not reviewed."
+      "limits": "This remains a bounded web search, not a complete scholarly or repository audit. The linked presentation PDF was subsequently downloaded from the official ADB Knowledge Events host (26,126,569 bytes; SHA-256 8a5da892e09f9de1dfb2ee1f9ec9c3740d688cc60e4dde09aa98cf16f110ab92), PDF page 69 was visually reviewed, and the temporary copy was removed."
     },
     "findings": [
       {
@@ -79,7 +79,13 @@
         "resource": "ADB Knowledge Events presentation page, Preserving Biodiversity in the Philippines’ New Clark City Project",
         "url": "https://events.development.asia/materials/20190725/preserving-biodiversity-philippines-new-clark-city-project",
         "finding": "The official event page describes a session presenting the assessment's findings and links a presentation file.",
-        "limitation": "The linked file was not retrieved or inspected, so it cannot be treated as a separate dataset or as confirmation or correction of either fish count."
+        "limitation": "The event record confirms presentation context only; the linked deck is a related project presentation, not an independent fish dataset."
+      },
+      {
+        "resource": "ADB Knowledge Events linked presentation PDF, PDF page 69",
+        "url": "https://events.development.asia/sites/default/files/materials/2019/07/201907-preserving-biodiversity-philippines-new-clark-city-project.pdf",
+        "finding": "The slide titled 'Freshwater Ecology — Fish' states 12 fish species, 934 individuals, and 11 families, and labels three Philippine endemic fish names: Gulaphallus mirabilis (priapium fish), Nomorhamphus pectoralis (freshwater halfbeak), and Zenarchopterus philippinus (freshwater halfbeak).",
+        "limitation": "The slide repeats the report's narrative total, so it does not resolve the report's 839 table sum. It gives no species-to-station assignment, field date, voucher, or independent sample-level evidence; the labels remain source-reported historical leads with unverified taxonomy and no item-specific reuse license. No species or app assertions were added."
       },
       {
         "resource": "Indexed ResearchGate record for Biodiversity Assessment Study for New Clark City",
@@ -88,10 +94,10 @@
         "limitation": "This is a secondary hosting/index page, not evidence of a separately licensed dataset or an independent reconciliation."
       }
     ],
-    "conclusion": "No separate openly licensed dataset or independent count correction was located in this bounded search. The 934-versus-839 difference remains unresolved. This result does not establish that a dataset is unavailable elsewhere. Do not admit either abundance total, species roster, table, station coordinate, or report photograph into app data on the basis of this search."
+    "conclusion": "No separate openly licensed dataset or independent count correction was located in this bounded search. The related presentation repeats 934 and contributes three report-level name labels, but no site-resolved fish evidence; the 934-versus-839 difference remains unresolved. This result does not establish that a dataset is unavailable elsewhere. Keep the three labels research-only and do not admit either abundance total, a site-specific species roster, table, station coordinate, presentation/report image, or derived app row on the basis of these materials."
   },
   "nextActions": [
-    "Request a permissions-compatible fish-by-station dataset and written clarification of the 934-versus-839 count discrepancy from the report authors or rights holder; inspect the ADB event presentation if a complete accessible copy becomes available.",
+    "Prioritize an independently licensed fish-by-station dataset for Capas; the ADB presentation has been inspected and does not resolve the count discrepancy or add station assignments.",
     "Keep Bangut, Cutcut, and Maruglu separate from Kamanawan, Isip, and Lucong until an independent name/location crosswalk is found.",
     "Do not extract or use the report's fish photographs. Source future species artwork from independently licensed images or commissioned illustrations, with taxon-specific review."
   ],
@@ -100,6 +106,12 @@
       "sourceId": "adb-2019-new-clark-city-biodiversity-assessment",
       "url": "https://www.adb.org/sites/default/files/project-documents/50159/50159-001-tacr-en_1.pdf",
       "supports": "Report identity and July 2019 date; freshwater fish methods; named river/creek station scope; aggregate 12-taxon summary; count conflict; strict copyright notice."
+    },
+    {
+      "sourceId": "adb-2019-new-clark-city-biodiversity-assessment",
+      "url": "https://events.development.asia/materials/20190725/preserving-biodiversity-philippines-new-clark-city-project",
+      "linkedPdf": "https://events.development.asia/sites/default/files/materials/2019/07/201907-preserving-biodiversity-philippines-new-clark-city-project.pdf",
+      "supports": "Official event date and presentation context; PDF page 69's reported aggregate and three fish name labels; no independent dataset, station crosswalk, count reconciliation, or reuse permission."
     },
     {
       "sourceId": "emb-sky-blue-new-clark-city-eis-public-summary-2023",
