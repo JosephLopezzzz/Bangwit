@@ -3,7 +3,7 @@
   "checkedOn": "2026-12-02",
   "status": "research-only-source-registry",
   "scope": "National acquisition references, freshwater spatial-source leads, shared Manila Bay marine evidence, MIMAROPA/CALABARZON/Central Luzon identity and inland-water source reviews, and Mindanao regional freshwater survey reviews. Listing is not blanket publication approval; explicitly named projection batches have separate field-level decisions.",
-  "sourceCount": 1360,
+  "sourceCount": 1362,
   "sources": [
     {
       "id": "aoyama-et-al-2015-cagayan-glass-eel-recruitment",
@@ -47636,6 +47636,88 @@
         "No fish record was returned by the selected Nucleotide, SRA, and BioProject queries; unindexed, private, differently named, or other-archive sequences may still exist.",
         "A public taxon-level sequence record alone would not establish that a sequence came from the 2018 Minalungao samples."
       ]
+    },
+    {
+      "id": "bold-minalungao-goby-bounded-philippines-query-20261202",
+      "title": "BOLD Portal bounded Philippines query for Minalungao goby names",
+      "provider": "Barcode of Life Data Systems (BOLD), Data Portal API",
+      "url": "https://www.boldsystems.org/data/api/",
+      "additionalUrls": [
+        "https://portal.boldsystems.org/api/",
+        "https://portal.boldsystems.org/record/PHILA714-13",
+        "https://portal.boldsystems.org/record/GBAAH9643-25",
+        "https://portal.boldsystems.org/api/summary?query=tax%3Aspecies%3ARhinogobius%20similis%3Bgeo%3Acountry%2Focean%3APhilippines&fields=specimens",
+        "https://portal.boldsystems.org/api/summary?query=tax%3Aspecies%3AGlossogobius%20giuris%3Bgeo%3Acountry%2Focean%3APhilippines&fields=specimens",
+        "national/reviews/central-luzon-minalungao-goby-bold-genbank-locality-crosscheck-20261202.json"
+      ],
+      "role": "Exact-name public BOLD queries for the four goby names in the 2018 Minalungao paper plus Rhinogobius similis returned 17 R. similis records, one Glossogobius giuris record, and no rows for the other three submitted names. These separate voucher/sample series do not link to the Minalungao paper.",
+      "checkedOn": "2026-12-02",
+      "sourceYear": null,
+      "citation": "Barcode of Life Data Systems. Public Data Portal API; bounded exact-name Philippines searches and record downloads retrieved 2026-12-02.",
+      "access": {
+        "status": "public-API-exact-name-query-and-document-download;17-R-similis;one-G-giuris;other-three-queries-empty;Nueva-Ecija-province-term-unresolved;research-only",
+        "rawPath": "raw/minalungao-goby-bold-link-check-20261202/",
+        "reviewFiles": [
+          "national/reviews/central-luzon-minalungao-goby-bold-genbank-locality-crosscheck-20261202.json"
+        ],
+        "reviewedSections": "BOLD API term resolution, Philippines exact-name summary counts, downloaded BCDM records, BOLD process-to-GenBank cross-references, and Nueva Ecija province filter resolution."
+      },
+      "reuse": {
+        "metadata": "The review retains only attributed query totals, public record IDs, and a summary of source-reported locality fields. Record-level metadata reuse terms were not established.",
+        "raw": "BOLD response snapshots remain in ignored local research storage; no sequence strings or photos are included in the repository.",
+        "content": "No BOLD sequence, image, or species occurrence is republished or approved for the Bangwit app."
+      },
+      "publicationApproval": false,
+      "license": null,
+      "licenseUrl": null,
+      "caveats": [
+        "BOLD exact-name query totals are bounded by the submitted taxon label and public records available on the retrieval date.",
+        "The preprocessor rewrote Nueva Ecija as record-ID terms instead of a province/state filter, so its empty result is not a Nueva Ecija locality screen.",
+        "A zero exact-name query does not prove absence from BOLD, another archive, a synonym, or an unindexed/private dataset.",
+        "BOLD labels and GenBank submissions are source-reported identities, not independent specimen determinations."
+      ],
+      "researchStatus": "central-luzon;minalungao;goby;BOLD-exact-name-query;bounded;no-sample-crosswalk;research-only"
+    },
+    {
+      "id": "ncbi-genbank-bold-minalungao-goby-sequence-crosswalk-20261202",
+      "title": "GenBank accession metadata for goby records cross-referenced by BOLD",
+      "provider": "National Center for Biotechnology Information (NCBI), Nucleotide/GenBank",
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/?term=PX381172%3APX381188%5BACCN%5D+OR+OQ386497%5BACCN%5D",
+      "additionalUrls": [
+        "https://www.ncbi.nlm.nih.gov/nuccore/PX381172",
+        "https://www.ncbi.nlm.nih.gov/nuccore/PX381188",
+        "https://www.ncbi.nlm.nih.gov/nuccore/OQ386497",
+        "https://www.ncbi.nlm.nih.gov/sra/PRJNA947503",
+        "https://www.ncbi.nlm.nih.gov/home/develop/api/",
+        "national/reviews/central-luzon-minalungao-goby-bold-genbank-locality-crosscheck-20261202.json"
+      ],
+      "role": "Primary sequence-metadata cross-check for 17 Rhinogobius similis accessions whose GenBank vouchers and BOLD cross-references resolve to source-reported collections at Danao Lake, Albay and Manapao Lake, Camarines Sur, plus one Glossogobius giuris market specimen with vendor-reported Northern Cagayan origin. No record links to the Minalungao paper samples.",
+      "checkedOn": "2026-12-02",
+      "sourceYear": null,
+      "citation": "National Center for Biotechnology Information. GenBank accessions PX381172-PX381188 and OQ386497.1; flatfile metadata retrieved 2026-12-02.",
+      "access": {
+        "status": "18-GenBank-flatfiles-cross-checked-to-BOLD;17-R-similis-source-locality-metadata;one-G-giuris-market-specimen;no-Minalungao-link;research-only",
+        "rawPath": "raw/minalungao-goby-bold-link-check-20261202/",
+        "reviewFiles": [
+          "national/reviews/central-luzon-minalungao-goby-bold-genbank-locality-crosscheck-20261202.json"
+        ],
+        "fullTextRetrieved": true
+      },
+      "reuse": {
+        "metadata": "Accession, submitted organism name, voucher, BOLD cross-reference, collection-date and locality qualifiers are summarized with attribution.",
+        "raw": "NCBI flatfiles containing nucleotide sequences remain in ignored local research storage and are not included in repository pushes.",
+        "content": "No nucleotide sequence is redistributed or used as a public Bangwit occurrence."
+      },
+      "publicationApproval": false,
+      "license": null,
+      "licenseUrl": null,
+      "caveats": [
+        "The Rhinogobius similis records cite an unpublished Bicol, Philippines study and are separate from the 2018 Minalungao samples.",
+        "The Glossogobius giuris record describes a fish purchased from Dugu Public Market and a vendor-stated Northern Cagayan origin; this is not a verified river capture locality.",
+        "Submitted names and NCBI taxon IDs do not independently validate the fish identifications.",
+        "No sequence, image, exact coordinate, or app occurrence was approved by this cross-check."
+      ],
+      "researchStatus": "central-luzon;minalungao;NCBI-GenBank;BOLD-crosswalk;goby-sequence-metadata;research-only"
     }
   ],
   "sourcePolicy": {

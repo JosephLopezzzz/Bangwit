@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-minalungao-goby-bold-genbank-locality-crosscheck-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "sourceIds": [
+    "cruz-et-al-2018-minalungao-river-goby-molecular-identification",
+    "calacademy-catalog-minalungao-goby-taxonomy-crosscheck-20261202",
+    "ncbi-taxonomy-rhinogobius-similis-minalungao-crosscheck-20261202",
+    "ncbi-eutils-minalungao-goby-sequence-accession-search-20261202",
+    "bold-minalungao-goby-bounded-philippines-query-20261202",
+    "ncbi-genbank-bold-minalungao-goby-sequence-crosswalk-20261202"
+  ],
+  "relatedReviews": [
+    "central-luzon-minalungao-river-2018-goby-molecular-source-review-20261202",
+    "central-luzon-minalungao-goby-taxonomy-sequence-crosscheck-20261202"
+  ],
+  "status": "bounded-BOLD-exact-name-search;17-Rhinogobius-similis-GenBank-records-linked-to-Albay-and-Camarines-Sur-lakes;one-Glossogobius-giuris-Cagayan-market-record;Nueva-Ecija-filter-unresolved;no-Minalungao-sample-crosswalk;research-only",
+  "question": "Do public BOLD and GenBank records for the four goby names in the 2018 Minalungao paper provide a sequence or specimen link to its samples?",
+  "scope": {
+    "targetProvince": "Nueva Ecija",
+    "targetMunicipality": "General Tinio",
+    "targetWaterbody": "Minalungao River",
+    "paperReportedNames": [
+      "Rhinogobius giurinus",
+      "Rhinogobius brunneus",
+      "Glossogobius bicirrhosus",
+      "Glossogobius giuris"
+    ],
+    "paperReportedAccessions": 0,
+    "paperReportedVoucherIds": 0,
+    "BOLDQueryGeography": "country/ocean:Philippines",
+    "provinceFilterForNuevaEcijaUsable": false,
+    "sourceRecordsCrosswalkedToPaper": 0,
+    "occurrenceRowsAdded": 0,
+    "geometryAdded": false
+  },
+  "method": {
+    "boldSearch": "On 2026-12-02, used the current public BOLD Portal API documented three-stage workflow (preprocessor, query, optional specimens summary and document download). Queried each of the four verbatim paper names plus Rhinogobius similis, constrained to geo:country/ocean:Philippines. Re-ran the exact-name queries and summaries; the record totals below reflect those responses.",
+    "boldProvinceFilter": "Tested geo:province/state:Nueva Ecija in the preprocessor. The submitted province term was rewritten to ids:processid, ids:sampleid, and ids:insdcacs rather than a geographic term; this was not accepted as a valid Nueva Ecija geographic filter and its zero result was excluded from locality absence reasoning. The control terms Cagayan and Albay remained province/state terms.",
+    "genbankCrosswalk": "Fetched NCBI GenBank flatfiles for OQ386497 and PX381172-PX381188, then cross-checked organism labels, BOLD db_xref, specimen vouchers, geo_loc_name, coordinates and collection dates against the BOLD records. The locally ignored flatfile includes sequence strings and is not committed or reproduced in this review.",
+    "minalungaoLinkage": "Compared the newly retrieved identifiers and source locality metadata with the Minalungao paper and its prior review. The 2018 paper reports no sequence accessions or voucher catalogue IDs, so no cross-source specimen-level link can be made.",
+    "rawSnapshot": {
+      "directory": "raw/minalungao-goby-bold-link-check-20261202",
+      "files": [
+        {
+          "path": "ncbi-genbank-bold-linked-goby-records.gb",
+          "sha256": "17266159c38a36f5a69d45a650aa501d252734b6d01fa88a4b9661c3402b7f55",
+          "bytes": 64676
+        },
+        {
+          "path": "rhinogobius-giurinus-preprocessor.json",
+          "sha256": "5720b0238826141ba6f90187b7277bf684a52fd3f6feb9b201c860e2d3c8d841",
+          "bytes": 277
+        },
+        {
+          "path": "rhinogobius-giurinus-documents.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rhinogobius-giurinus-summary-confirmed.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2
+        },
+        {
+          "path": "rhinogobius-similis-preprocessor.json",
+          "sha256": "c4c9fb91091268f62bd0731e74a584c610e0e2d7bbf16b99698208b93a2bf3bb",
+          "bytes": 275
+        },
+        {
+          "path": "rhinogobius-similis-documents.jsonl",
+          "sha256": "0776ede7059f50fc089ec7b131c0c2179681134d33c9a24fb5555169d4b31788",
+          "bytes": 52999
+        },
+        {
+          "path": "rhinogobius-similis-summary-confirmed.json",
+          "sha256": "c4b39f55af5f6cc2969ddb253cceb6228f27db0aa4724d6115fe2a377ac20bc6",
+          "bytes": 27
+        },
+        {
+          "path": "rhinogobius-brunneus-preprocessor.json",
+          "sha256": "247650e976831b3cc7e2cd3295b18bc2d276bb234f94cd79d1b23a61dcec701e",
+          "bytes": 277
+        },
+        {
+          "path": "rhinogobius-brunneus-documents.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "rhinogobius-brunneus-summary-confirmed.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2
+        },
+        {
+          "path": "glossogobius-bicirrhosus-preprocessor.json",
+          "sha256": "10d1955477522c6a27e82a1f2017c12a5343a35af469d2b27adb4c253c381033",
+          "bytes": 285
+        },
+        {
+          "path": "glossogobius-bicirrhosus-documents.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "glossogobius-bicirrhosus-summary-confirmed.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2
+        },
+        {
+          "path": "glossogobius-giuris-preprocessor.json",
+          "sha256": "8527732e014c2429a656cc61b5dbb74e770d6c7a1614590fbbdd5fc41f45fbca",
+          "bytes": 275
+        },
+        {
+          "path": "glossogobius-giuris-documents.jsonl",
+          "sha256": "3108fe15b6f9b4fc013eceec659bd2bc5faeed8e45ec88366775e9d23f902488",
+          "bytes": 3273
+        },
+        {
+          "path": "glossogobius-giuris-summary-confirmed.json",
+          "sha256": "740bdd757ea1aa1e38153cc579d442249e137a2eba1c6ab7d73ffe1cfff0d467",
+          "bytes": 26
+        },
+        {
+          "path": "rhinogobius-similis-nueva-ecija-preprocessor.json",
+          "sha256": "ddbb203937a06126ea1c9362f9aafd6050a5a24cef307d508b8e112d3e4488a0",
+          "bytes": 322
+        },
+        {
+          "path": "geography-preprocessor-nueva-ecija.json",
+          "sha256": "cdef51cd30008ba7fbb7dc144a8754ed2ecbd82779e6babddc94ca4905a9f77e",
+          "bytes": 200
+        },
+        {
+          "path": "geography-preprocessor-cagayan.json",
+          "sha256": "c4d0cf55aefa0302c4042a169fc4f323a0c67ff5935a950f8ab8328bc3198fcc",
+          "bytes": 147
+        },
+        {
+          "path": "geography-preprocessor-albay.json",
+          "sha256": "aeade7a7c9230a89063da27419fc10c1dadbefbfc94f9ab6b06b1c24a2cb46af",
+          "bytes": 143
+        }
+      ]
+    }
+  },
+  "findings": {
+    "boldQueries": [
+      {
+        "submittedName": "Rhinogobius giurinus",
+        "country": "Philippines",
+        "BOLDRecordCount": 0
+      },
+      {
+        "submittedName": "Rhinogobius similis",
+        "country": "Philippines",
+        "BOLDRecordCount": 17
+      },
+      {
+        "submittedName": "Rhinogobius brunneus",
+        "country": "Philippines",
+        "BOLDRecordCount": 0
+      },
+      {
+        "submittedName": "Glossogobius bicirrhosus",
+        "country": "Philippines",
+        "BOLDRecordCount": 0
+      },
+      {
+        "submittedName": "Glossogobius giuris",
+        "country": "Philippines",
+        "BOLDRecordCount": 1
+      }
+    ],
+    "rhinogobiusSimilisCrosswalk": {
+      "NCBIAccessionRange": "PX381172-PX381188",
+      "sequenceRecords": 17,
+      "sourcePublicationTitle": "Genetic Fingerprinting and Validation of Locally Identified Sinarapan and Sinarapan-Like Species, Bicol, Philippines",
+      "NCBIReferenceStatus": "Unpublished",
+      "localities": [
+        {
+          "sourceReportedLocality": "Philippines: Albay, Polangui, Danao Lake",
+          "records": 14,
+          "collectionDate": "2023-07-27",
+          "latitude": "13.359 N",
+          "longitude": "123.574 E"
+        },
+        {
+          "sourceReportedLocality": "Philippines: Camarines Sur, Buhi, Manapao Lake",
+          "records": 3,
+          "collectionDate": "2024-08-08",
+          "latitude": "13.414 N",
+          "longitude": "123.481 E"
+        }
+      ],
+      "specimenVoucherAndBOLDCrosswalk": "NCBI voucher values match the BOLD record specimen labels; GenBank db_xref values connect the accession records to BOLD process records. NCBI taxonomy ID 1263952 is the submitted organism-name cross-reference, not a new independent taxonomic identification."
+    },
+    "glossogobiusGiurisComparator": {
+      "BOLDRecordCount": 1,
+      "BOLDProcessId": "PHILA714-13",
+      "NCBIAccession": "OQ386497.1",
+      "sampleAndVoucher": "RP-240; USNM:FISH:408800",
+      "BOLDLocalityVerbatim": "Philippines, Cagayan, purchased from Dugu Public Market. Vendor stated that fish was caught in vicinity of Northern Cagayan.",
+      "NCBICoordinate": "18.257 N, 121.688 E",
+      "NCBICollectionDate": "2012-06-02",
+      "NCBIBioProject": "PRJNA947503",
+      "limitation": "This is a historical market specimen and vendor-reported broad origin, not a verified river capture site or a specimen linked to the Minalungao paper."
+    },
+    "localityDisposition": {
+      "MinalungaoSampleCrosswalkFound": false,
+      "MinalungaoLatitudeReportedByPaper": "15°17′52.36″ N",
+      "paperReportedAccessionOrVoucherIdentifiers": false,
+      "NuevaEcijaBOLDGeographicFilterResolved": false,
+      "disposition": "The searchable records belong to separate voucher/sample series. The BOLD and GenBank results do not validate or re-identify any Minalungao specimen."
+    },
+    "evidenceInterpretation": "BOLD and GenBank expose a voucher-linked but unpublished Bicol University R. similis series from two named lakes, plus a separate historical G. giuris market specimen with a vendor-reported Northern Cagayan origin. These are useful research leads for their stated source localities; neither series links to the 2018 Minalungao samples. Do not treat the market record as a river occurrence, use the coordinate as a capture point, transfer these records to Nueva Ecija, or treat the query zeros as proof of absence.",
+    "taxonomyHold": {
+      "issue": "The Catalog of Fishes and NCBI Taxonomy list Rhinogobius giurinus as a synonym of Rhinogobius similis, while the earlier exact Catalogue of Life XR result treated R. giurinus as accepted.",
+      "decision": "Keep the cross-authority name difference unresolved. The BOLD R. similis series is a separate later sample series and does not establish the identity of the paper's R. giurinus sample."
+    }
+  },
+  "rights": {
+    "BOLD": "Only public query metadata and record identifiers are summarized. Record-level reuse terms were not verified.",
+    "NCBI": "GenBank nucleotide sequences were retrieved for metadata cross-check but remain in ignored local raw storage and are not copied into the tracked review.",
+    "article": "The Minalungao article's reported sample names and weak/strong marker matches remain historical source statements; its license conflict from the companion review is unresolved.",
+    "publicationApproval": false
+  },
+  "disposition": {
+    "taxonLabelsPromoted": 0,
+    "sequenceIdentitiesResolvedForMinalungao": 0,
+    "sourceLocalityRecordsAddedToPublicChecklist": 0,
+    "occurrenceRowsAdded": 0,
+    "coordinatesCopiedToPublicData": 0,
+    "geometryAdded": false,
+    "imagesCopiedOrApproved": 0,
+    "publicationApproval": false,
+    "regionThreeCoverageComplete": false
+  },
+  "nextAction": "Keep the Minalungao goby identities unresolved without original voucher/accession IDs. Continue Region III freshwater sourcing from independent river/lake inventories and specimen records; treat the Bicol and Cagayan records as separate localities in their own regional workstreams.",
+  "sources": [
+    {
+      "sourceId": "cruz-et-al-2018-minalungao-river-goby-molecular-identification",
+      "url": "https://innspub.net/wp-content/uploads/2022/06/JBES-V13-No2-p258-264.pdf",
+      "supports": "The target paper's four verbatim goby names, reported marker matches, three sites, partial latitude and lack of published sequence accession/voucher crosswalk."
+    },
+    {
+      "sourceId": "bold-minalungao-goby-bounded-philippines-query-20261202",
+      "url": "https://www.boldsystems.org/data/api/",
+      "supports": "BOLD public Portal API workflow and bounded exact-name Philippines record queries; query summaries and downloaded BCDM documents are preserved only in local ignored research storage."
+    },
+    {
+      "sourceId": "ncbi-genbank-bold-minalungao-goby-sequence-crosswalk-20261202",
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/?term=PX381172%3APX381188%5BACCN%5D+OR+OQ386497%5BACCN%5D",
+      "supports": "GenBank metadata for the 17 R. similis accessions and one G. giuris accession, including their source-reported voucher/locality/coordinate/date qualifiers and BOLD cross-references."
+    },
+    {
+      "sourceId": "calacademy-catalog-minalungao-goby-taxonomy-crosscheck-20261202",
+      "url": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=18989",
+      "supports": "Selected Catalog of Fishes status for Rhinogobius giurinus; this is a nomenclature cross-check and not identification of the target specimens."
+    },
+    {
+      "sourceId": "ncbi-taxonomy-rhinogobius-similis-minalungao-crosscheck-20261202",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1263952&lvl=0",
+      "supports": "NCBI taxonomy synonym pointer; it does not independently establish the specimen identity."
+    }
+  ]
+}
