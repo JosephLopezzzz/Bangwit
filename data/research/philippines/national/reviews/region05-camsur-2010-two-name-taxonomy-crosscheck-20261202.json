@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "region05-camsur-2010-two-name-taxonomy-crosscheck-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L7",
+  "regionId": "0500000000",
+  "regionName": "Bicol Region (Region V)",
+  "sourceIds": [
+    "corpuz-paller-ocampo-2015-camsur-freshwater-five-habitats",
+    "calacademy-catalog-camsur-conflicted-fish-names-20261202"
+  ],
+  "relatedReviews": [
+    "national/reviews/region05-camsur-2010-five-habitat-fish-site-crosswalk-20261202.json",
+    "national-bicol-camsur-five-inland-habitats-identity-crosscheck-20261030.json"
+  ],
+  "status": "two-source-name-conflicts-crosschecked-against-cas-taxonomy;local-specimen-identity-unresolved;research-only",
+  "question": "Do current California Academy of Sciences fish-taxonomy records resolve the two inconsistent scientific-name strings in the 2010 Camarines Sur five-habitat survey?",
+  "scope": {
+    "included": "Compare Table 2, article narrative and Plate 3 scientific-name strings to selected current Catalog of Fishes and primary-type records.",
+    "excluded": "Re-identifying collected specimens or photographs, establishing a present-day/local occurrence, assigning origin status, deriving diet or catchability, reusing images, geometry, and public app publication."
+  },
+  "method": {
+    "paperCrosscheck": "Re-read the publisher PDF: Table 2 is printed on journal page 95, the continuation and Table 3 on page 96, the relevant results prose on pages 85-88, and Plate 3 on pages 98-99.",
+    "authorityCrosscheck": "Compared the spellings to official California Academy of Sciences Catalog of Fishes / Primary Types Imagebase indexed record text. The Catalog identifies its online version as updated 2026-08-13. Direct page fetches returned HTTP 403 in this review session, so the page content was reviewed through official indexed text rather than a successful direct browser open.",
+    "limitations": [
+      "The publisher article supplies no voucher or catalogue number crosswalk for either local taxon row and no recoverable specimen-to-name link was found in this review.",
+      "A valid name or synonym relationship cannot verify that a particular 2010 CamSur specimen or photograph was correctly identified.",
+      "The Catalog distribution text for Barbonymus gonionotus lists Southeast Asian regions outside the Philippines and says introduced elsewhere; this flags the CamSur source claim for verification but does not by itself disprove an introduced local population.",
+      "The publisher PDF fish photographs were not visually examined for morphology and no figure image was copied or reused."
+    ]
+  },
+  "findings": {
+    "gulaphallusBikolanus": {
+      "sourceStrings": {
+        "table2": "Gulaphallus bikolanus",
+        "articleNarrative": "Gulaphallus bikolanus",
+        "plate3": "Gullaphallus bikolanus"
+      },
+      "authorityRecord": {
+        "originalName": "Mirophallus bikolanus Herre, 1926",
+        "catalogCurrentName": "Gulaphallus bikolanus (Herre, 1926)",
+        "catalogDisposition": "CAS type record reports the name as valid in Gulaphallus, citing Parenti 1989 and later references.",
+        "typeLocalityAsListed": "Lake Bato and Lake Lanigay, Luzon, Philippines"
+      },
+      "disposition": "The table and narrative match the CAS current-name spelling; Plate 3 has an extra l in the genus. This resolves the spelling-level taxonomy crosswalk only, not the survey specimen or pictured fish identity."
+    },
+    "gonionotusCyprinid": {
+      "sourceStrings": {
+        "table2": "Borbodes gonionotus",
+        "articleNarrative": "Borboides gonionotus",
+        "plate3": "Barbodes gonionotus"
+      },
+      "authorityRecord": {
+        "catalogCurrentName": "Barbonymus gonionotus (Bleeker, 1849)",
+        "catalogTreatment": "Eschmeyer's Catalog of Fishes marks Barbonymus gonionotus valid and records Barbodes gonionotus as a historical valid combination in cited treatments.",
+        "catalogDistributionText": "Southeast Asia: Sumatra, Java, southern Borneo/Kalimantan and Mekong River basin; introduced elsewhere."
+      },
+      "disposition": "Barbodes gonionotus on Plate 3 is a supported historical-name crosswalk to current Barbonymus gonionotus. Table 2's Borbodes and the narrative's Borboides are not normalized silently. Because the local survey row has no voucher crosswalk and the Catalog distribution flags the Philippine report as potentially introduced or otherwise needing verification, retain the CamSur occurrence as unresolved research evidence only."
+    },
+    "publicationDecision": {
+      "acceptedTaxaAdded": 0,
+      "localOccurrenceRowsAdded": 0,
+      "photosCopiedOrApproved": 0,
+      "publicAppRowsAdded": 0,
+      "publicationApproval": false,
+      "reason": "The cross-check resolves name relationships, not the identity, provenance or present-day occurrence of the surveyed fish."
+    }
+  },
+  "sources": [
+    {
+      "url": "https://asianscientificjournal.com/new/publication/index.php/ajob/article/download/696/1730#page=16",
+      "supports": "Table 2 site matrix and the source spelling Gulaphallus bikolanus; printed journal page 95."
+    },
+    {
+      "url": "https://asianscientificjournal.com/new/publication/index.php/ajob/article/download/696/1730#page=17",
+      "supports": "Table 2 continuation and Table 3; printed journal page 96."
+    },
+    {
+      "url": "https://asianscientificjournal.com/new/publication/index.php/ajob/article/download/696/1730#page=19",
+      "supports": "Plate 3 label strings including Gullaphallus bikolanus and Barbodes gonionotus; printed journal pages 98-99."
+    },
+    {
+      "url": "https://researcharchive.calacademy.org/research/ichthyology/types/index.asp?Family=Phallostethidae&OrderBy=Family%2C+TypeName%2C+CatNum&PageStyle=Multiple&RecStyle=Full&xAction=Search",
+      "supports": "CAS primary-type record for Mirophallus bikolanus and its current valid treatment as Gulaphallus bikolanus."
+    },
+    {
+      "url": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=31210",
+      "supports": "Eschmeyer's Catalog of Fishes current valid treatment of Barbonymus gonionotus and its cited historical combinations and distribution."
+    }
+  ]
+}
