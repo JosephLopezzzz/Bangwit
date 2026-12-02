@@ -1,9 +1,11 @@
 {
   "schemaVersion": 1,
   "reviewedOn": "2026-10-24",
+  "updatedOn": "2026-12-02",
+  "genusLabelCrosscheckFile": "national/reviews/central-luzon-agno-paniqui-genus-photo-label-crosscheck-20261202.json",
   "phaseId": "L3",
   "regionId": "0300000000",
-  "status": "historical-single-station-table-and-dataset-reconciled;date-taxonomy-and-current-presence-limits-retained",
+  "status": "historical-single-station-table-and-dataset-reconciled;genus-label-conflict-added;date-taxonomy-and-current-presence-limits-retained",
   "sources": {
     "article": {
       "id": "agno-river-basin-fish-assemblage-2026",
@@ -155,7 +157,11 @@
         "totalCount": 4,
         "articleTable4SiteMark": true,
         "taxonomicRank": "genus-level",
-        "status": "held-unresolved"
+        "status": "held-unresolved",
+        "articleTable4Spelling": "Barboides sp.",
+        "articleFigure2Spelling": "Barbodes sp. (panel h, 37 cm; basin-wide montage with no ARB7/voucher crosswalk)",
+        "genusLabelCrosscheckFile": "national/reviews/central-luzon-agno-paniqui-genus-photo-label-crosscheck-20261202.json",
+        "resolution": "Do not normalize or resolve: Table 4 and dataset use different valid genus names, and the Figure 2 panel is not station- or voucher-linked."
       }
     ],
     "totals": {
@@ -333,6 +339,7 @@
   "conflictsAndCaveats": [
     "The article says 23 species and 13 families overall; only the ten ARB7-marked source rows are reviewed here.",
     "Dataset CSV spells Oreochromis mozambicus; article Table 4 and Fig. 2 spell Oreochromis mossambicus. Preserve both source forms and hold the specimen-name linkage as a crosswalk candidate.",
+    "For ARB7, article Table 4 prints Barboides sp., while Fish_count.csv prints Barbodes sp.; Figure 2 panel (h) is labelled Barbodes sp. but is not linked to a station or voucher. These are distinct genus names, so keep the row unresolved and do not use the montage image as a verified Paniqui species photo. See national/reviews/central-luzon-agno-paniqui-genus-photo-label-crosscheck-20261202.json.",
     "The article prints Cyprinus carpio with the apparent author/year typo Linnaues, 1975; preserve it in source transcriptions and separate it from the accepted-name authority.",
     "Article methods say fish sampling was wet-season July and dry-season January, but research-data landing-page metadata and filenames label January wet and July dry. No date-to-season assignment is made for counts.",
     "The abstract gives a Shannon range ending at 1.62 while Table 5 gives ARB7 Shannon 1.74. Diversity indices are not used in this site review.",

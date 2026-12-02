@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-agno-paniqui-genus-photo-label-crosscheck-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "status": "arb7-genus-label-conflict-unresolved;figure-photo-not-station-linked;research-only",
+  "question": "Do the Agno article, its dataset, and its specimen montage agree on the genus label for the ARB7/Paniqui fish row, and can the figure photo identify that station record?",
+  "sourceIds": [
+    "agno-river-basin-fish-assemblage-2026",
+    "agno-river-basin-fish-dataset-2026",
+    "calacademy-catalog-agno-genus-label-crosscheck-20261202"
+  ],
+  "sources": {
+    "article": {
+      "id": "agno-river-basin-fish-assemblage-2026",
+      "citation": "Tenio, K. F. C., et al. (2026). Diversity and distribution of freshwater fish in mineralized watersheds of the Agno River Basin, Northern Philippines. Watershed Ecology and the Environment, 8, 248-260.",
+      "doi": "10.1016/j.wsee.2026.05.001",
+      "url": "https://doi.org/10.1016/j.wsee.2026.05.001",
+      "fullTextUrl": "https://researchonline.ljmu.ac.uk/id/eprint/28808/1/Diversity%20and%20distribution%20of%20freshwater%20fish%20in%20mineralized%20watersheds%20of%20the%20Agno%20River%20Basin%2C%20northern%20Philippines.pdf",
+      "license": "CC BY 4.0",
+      "sectionsReviewed": [
+        "Table 4: ARB7/Paniqui taxon labels",
+        "Figure 2 caption and panel labels: basin-wide specimen montage",
+        "Methods: specimen photography and validation"
+      ]
+    },
+    "dataset": {
+      "id": "agno-river-basin-fish-dataset-2026",
+      "title": "Diversity and Distribution of Freshwater Fish in Mineralized Watersheds of the Agno River Basin, Northern Philippines [Data Collection]",
+      "doi": "10.5525/gla.researchdata.2287",
+      "url": "https://researchdata.gla.ac.uk/2287/",
+      "fileReviewed": "Fish_count.csv",
+      "license": "CC BY 4.0"
+    },
+    "taxonomyAuthority": {
+      "name": "Eschmeyer's Catalog of Fishes, California Academy of Sciences",
+      "url": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?family=Cyprinidae&tbl=genus",
+      "accessNote": "The official Catalog genus-list text was returned in an indexed search result on 2026-12-02; direct page retrieval was unavailable through the browser tool.",
+      "records": [
+        {
+          "genus": "Barboides",
+          "currentStatus": "Valid as Barboides Brüning 1929",
+          "family": "Cyprinidae",
+          "subfamily": "Smiliogastrinae"
+        },
+        {
+          "genus": "Barbodes",
+          "currentStatus": "Valid as Barbodes Bleeker 1859",
+          "family": "Cyprinidae",
+          "subfamily": "Smiliogastrinae"
+        }
+      ],
+      "interpretation": "These are separate genus names in the Catalog, not spelling variants that can be automatically normalized. Nomenclature authority does not identify the collected Paniqui specimen."
+    }
+  },
+  "site": {
+    "station": "ARB7",
+    "locality": "Paniqui, Tarlac",
+    "stationReferenceCoordinate": {
+      "latitude": 15.6974,
+      "longitude": 120.4977,
+      "meaning": "Study-station reference only; not a specimen capture point or a waterbody boundary."
+    }
+  },
+  "observations": {
+    "articleTable4": {
+      "printedName": "Barboides sp.",
+      "family": "Cyprinidae",
+      "siteMark": "ARB7",
+      "articleStatus": "Introduced"
+    },
+    "datasetStationRow": {
+      "printedName": "Barbodes sp.",
+      "station": "ARB7",
+      "wetLabelCount": 0,
+      "dryLabelCount": 4,
+      "total": 4,
+      "seasonDateMapping": "Unresolved in the existing station review; retain source labels."
+    },
+    "articleFigure2PanelH": {
+      "printedName": "Barbodes sp.",
+      "length": "37 cm",
+      "figureScope": "The figure is a montage of fish specimens sampled across the Agno River Basin.",
+      "stationOrVoucherLink": "No panel-to-station, specimen, or voucher crosswalk is reported; panel (h) cannot be assigned to ARB7 from the figure."
+    }
+  },
+  "assessment": {
+    "conflict": "For the ARB7 row, article Table 4 prints Barboides sp. while Fish_count.csv prints Barbodes sp. The spellings refer to separate valid genera in the checked Catalog of Fishes; the existing evidence does not establish which label is correct for the Paniqui specimens.",
+    "photoDecision": "Figure 2 panel (h) is labelled Barbodes sp., but it is not linked to ARB7 or to a voucher. Do not treat it as a verified image for the Paniqui record or use it to resolve the Table 4/dataset disagreement.",
+    "resolution": "Keep the row at unresolved genus level, retain each source's exact wording, and do not merge, correct, or normalize either label pending an author or voucher-level crosswalk."
+  },
+  "reuseAndPublication": {
+    "articleAndDatasetLicense": "The reviewed article and dataset records state CC BY 4.0; retain attribution and license terms for any permitted reuse.",
+    "identityLimit": "An open license permits reuse subject to its terms; it does not establish specimen identity, authorize a taxonomic correction, or approve a Bangwit public species/photo claim.",
+    "publicationApproval": false
+  },
+  "disposition": {
+    "canonicalSpeciesRowsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "dietRowsAdded": 0,
+    "photoAssetsCopied": 0,
+    "publicAppRowsAdded": 0,
+    "regionalCompletionApproved": false
+  },
+  "nextStep": "Seek an author or museum voucher/specimen crosswalk for ARB7 before resolving the genus label or assigning any Figure 2 photo to the Paniqui record."
+}
