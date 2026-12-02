@@ -103,5 +103,61 @@
     "The underlying thesis sample dates to 2015 and was for bacterial analyses, not a complete lake fish inventory.",
     "No public species records, images, diet guidance, fishing advice, or occurrence geometries were changed."
   ],
-  "nextAction": "Seek a CLSU catalog record or authenticated copy and a voucher/diagnostic trail for the Thai-catfish label. Compare candidate species against Bangwit's current Luzon records and do not create species-level lake records until the underlying thesis evidence is authenticated and the identity question is resolved."
+  "existingAppOverlap": {
+    "filesReviewed": [
+      "src/data/palico-river-survey-evidence.json",
+      "src/data/feeding-guides.json",
+      "src/lib/species-images.ts"
+    ],
+    "separateWaterbodyEvidence": {
+      "waterbody": "Palico-Lian River, Batangas",
+      "sourceId": "corpuz-2025-palico-lian",
+      "overlappingTaxa": [
+        "Channa striata",
+        "Clarias batrachus",
+        "Cyprinus carpio",
+        "Oreochromis niloticus"
+      ],
+      "disposition": "These are existing evidence rows for a separate Palico-Lian River survey. They do not establish occurrence at Nabao Lake or validate Habal's specimens."
+    },
+    "feedingGuideOverlap": [
+      {
+        "taxon": "Channa striata",
+        "sourceLocality": "Lake Mainit, Caraga",
+        "disposition": "Keep the study-location and sample caveat; do not present it as a Nabao Lake diet observation."
+      },
+      {
+        "taxon": "Oreochromis niloticus",
+        "sourceLocality": "Laguna de Bay",
+        "disposition": "Keep the study-location and sample caveat; do not present it as a Nabao Lake diet observation."
+      }
+    ],
+    "visualAssetReview": [
+      {
+        "taxon": "Channa striata",
+        "taxonKey": "worms:280130",
+        "file": "public/assets/species/channa-striata-bedo-commons-854138233.jpg",
+        "sourceMetadata": "The image registry identifies the media as a BEDO species-labeled Channa striata photo under CC BY-SA 4.0.",
+        "visualFinding": "The image shows a long-bodied snakehead form with mottled body and extended dorsal fin; its visible form is consistent with the registry's Channa striata label.",
+        "NabaoEvidence": false
+      },
+      {
+        "taxon": "Oreochromis niloticus",
+        "taxonKey": "worms:293639",
+        "file": "public/assets/species/oreochromis-niloticus-commons-925316833.jpg",
+        "sourceMetadata": "The image registry identifies the media through FishBase image record 13729 as Oreochromis niloticus from Egypt under CC BY 3.0.",
+        "visualFinding": "The image shows a deep-bodied tilapia form with a spiny dorsal fin; its visible form is consistent with the registry's Oreochromis niloticus label.",
+        "NabaoEvidence": false
+      }
+    ],
+    "candidateTaxaWithoutExactRegisteredImage": [
+      "Anabas testudineus",
+      "Trichopodus pectoralis",
+      "Clarias batrachus",
+      "Cyprinus carpio",
+      "Monopterus albus"
+    ],
+    "imageDisposition": "The existing two images align with their species-image registry metadata, but neither is evidence of Nabao occurrence. No exact species-image entry was found for the other five crosswalk candidates, and no thesis image was copied."
+  },
+  "nextAction": "Seek an authenticated CLSU thesis record or copy and a voucher/diagnostic trail for the Thai-catfish label. Until provenance and identity are resolved, keep the seven taxa as source-reported historical research candidates, do not create Nabao occurrence rows, and source any missing species artwork separately from permission-cleared, taxon-identified media."
 }
