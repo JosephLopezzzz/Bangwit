@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-minalin-table-2-visual-integrity-audit-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "provinceName": "Pampanga",
+  "municipalityNameAsReported": "Minalin",
+  "waterbodyNameAsReported": "Minalin Channel",
+  "status": "publisher-pdf-visually-verified;table-1-and-2-crosscheck-complete;source-internal-classification-and-count-conflicts;research-only",
+  "sourceIds": [
+    "baysa-et-al-2019-minalin-channel-fish-survey"
+  ],
+  "question": "Does direct visual review of the publisher PDF confirm the Minalin Channel fish-table transcription, and are the seasonal group labels and Table 2 count and relative-abundance values internally consistent?",
+  "source": {
+    "title": "Fish diversity and physico-chemical characteristics of the Minalin Channel-Pampanga River Basin during dry and wet season, Minalin, Pampanga, Philippines",
+    "authors": [
+      "Rodrigo P. Baysa",
+      "Dante M. Mendoza",
+      "Genny A. Villanueva",
+      "Rosana P. Mula",
+      "Myer G. Mula"
+    ],
+    "doi": "10.24327/ijrsr.2019.1007.3749",
+    "publisherPdf": "https://www.recentscientific.com/sites/default/files/13985-A-2019.pdf",
+    "publisherLandingPage": "https://www.recentscientific.com/fish-diversity-and-physico-chemical-characteristics-minalin-channel-pampanga-river-basin-during-dry",
+    "publisherCopyrightPolicy": "https://www.recentscientific.com/node/8",
+    "publicationYear": 2019,
+    "license": "CC BY 4.0",
+    "localSnapshot": {
+      "path": "raw/central-luzon-minalin-baysa-2019/13985-A-2019.pdf",
+      "bytes": 919086,
+      "sha256": "245B083E884536502C5CCDC709DBD8D0242BF02435604F2A0ECB2C564C28AF3B",
+      "retention": "Local research copy only; not staged or committed."
+    }
+  },
+  "visualReview": {
+    "pdfPage": 3,
+    "printedJournalPage": "33788",
+    "tablesInspected": [
+      "Table 1: Catch composition in Minalin Channel-Pampanga River Basin in both seasons",
+      "Table 2: Catch abundance in Minalin Channel-Pampanga River Basin in both seasons"
+    ],
+    "method": "Downloaded the publisher-hosted PDF, verified its SHA-256 against the already-recorded source snapshot, rendered the page locally, and visually compared row labels, group headings, seasonal counts, and relative-abundance columns against the searchable PDF text."
+  },
+  "verifiedTableFacts": {
+    "table1": {
+      "uniqueSourceLabelCount": 24,
+      "freshwaterLabelsAsGrouped": 16,
+      "marineLabelsAsGrouped": 8,
+      "drySeasonRichnessAsPrinted": 17,
+      "wetSeasonRichnessAsPrinted": 19
+    },
+    "table2": {
+      "uniqueSourceLabelCount": 24,
+      "freshwaterLabelsAsGrouped": 15,
+      "marineLabelsAsGrouped": 9,
+      "dryFishCountSumFromRows": 6097,
+      "dryFishCountTotalAsPrinted": 6097,
+      "wetFishCountSumFromRows": 1145,
+      "wetFishCountTotalAsPrinted": 1145,
+      "dryRelativeAbundanceSumAsPrinted": 100.00,
+      "wetRelativeAbundanceSumAsPrinted": 99.99,
+      "wetRelativeAbundanceRowsMatchingCountOver1143RoundedToTwoDecimals": 23,
+      "wetRelativeAbundanceRowCount": 24
+    }
+  },
+  "sourceConflicts": [
+    {
+      "type": "freshwater-marine-group-label-conflict",
+      "sourceNameAsPrinted": "Hypostomus Plecostomus",
+      "table1Group": "Freshwater Fishes",
+      "table2Group": "Marine Fishes",
+      "table1SeasonalPresence": {
+        "dry": true,
+        "wet": true
+      },
+      "table2CountsAsPrinted": {
+        "dry": 52,
+        "wet": 18
+      },
+      "decision": "Preserve both table placements verbatim. Do not choose a corrected group or infer a taxon identity from this reporting conflict."
+    },
+    {
+      "type": "wet-relative-abundance-denominator-and-total-conflict",
+      "table2WetCountsSum": 1145,
+      "table2WetTotalAsPrinted": 1145,
+      "table2WetRelativeAbundanceSumAsPrinted": 99.99,
+      "calculation": "For 23 of the 24 rows, the printed wet-season relative abundance matches the row count divided by 1,143 and rounded to two decimals. The table's Arius manilensis row is the exception.",
+      "decision": "Do not substitute 1,143 for the printed 1,145 total or alter any row. The source does not establish whether a count, percentage, or total is erroneous."
+    },
+    {
+      "type": "wet-ariidae-row-count-versus-relative-abundance-conflict",
+      "sourceNameAsPrinted": "Arius manilensis",
+      "wetCountAsPrinted": 8,
+      "wetRelativeAbundancePercentAsPrinted": 0.52,
+      "wetRelativeAbundancePercentIfUsingPrintedCountTotal": 0.70,
+      "wetRelativeAbundancePercentIfUsingCommon1143Denominator": 0.70,
+      "decision": "Retain the printed count and percentage as conflicting source values; do not infer an unprinted corrected count."
+    }
+  ],
+  "findings": [
+    "Visual review confirms that the previously transcribed Table 1 displays 24 source labels and seasonal richness totals of 17 dry-season and 19 wet-season labels.",
+    "Table 1 groups Hypostomus Plecostomus under Freshwater Fishes, while Table 2 groups the same label under Marine Fishes; Table 2 also prints 52 dry-season and 18 wet-season fish for that row.",
+    "Table 2 row counts sum to the printed dry and wet totals (6,097 and 1,145). Its printed wet relative-abundance values sum to 99.99%; 23 rows align with a denominator of 1,143, while the Arius manilensis row prints 8 fish and 0.52%.",
+    "The PDF and publisher policy identify CC BY 4.0 reuse terms with attribution. This allows source-attributed audit transcription but does not resolve the paper's internal reporting conflicts or establish current occurrence."
+  ],
+  "evidenceLimits": [
+    "The paper remains a historical 2018, three-station, byakus (hoop-net) catch-composition study for Minalin Channel, not a complete Pampanga Basin checklist or a present-day occurrence survey.",
+    "No voucher identifiers, specimen-level diagnostic evidence, or independent verification of the reported fish identifications is supplied by this visual table check.",
+    "The table conflicts do not authorize taxonomic corrections, species assertion changes, abundance estimates, diet claims, or app-facing records.",
+    "The license supports attributed reuse of the article; this review does not copy its figures or approve the low-resolution appendix panels as species images."
+  ],
+  "disposition": {
+    "sourceTableVisualCheckComplete": true,
+    "sourceTableConflictsRecorded": 3,
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "appRowsAdded": 0,
+    "imagesAdded": 0,
+    "waterbodyGeometryAdded": false,
+    "publicationApproval": false,
+    "centralLuzonCoverageCompletion": false
+  },
+  "nextAction": "Keep the original 24 source labels and all printed seasonal values research-only and verbatim. If this source is later used in an attributed historical view, display the Table 1/Table 2 group conflict and Table 2 count/relative-abundance inconsistency rather than silently reconciling them. Continue independent site-resolved sources for Central Luzon.",
+  "sources": [
+    {
+      "url": "https://www.recentscientific.com/sites/default/files/13985-A-2019.pdf",
+      "supports": "Publisher PDF, page 3 (journal page 33788): direct visual verification of Table 1 and Table 2 group labels, seasonal presence, catch counts, totals, and relative-abundance values; article-level CC BY attribution statement."
+    },
+    {
+      "url": "https://www.recentscientific.com/node/8",
+      "supports": "Publisher copyright policy stating author-retained copyright under the Creative Commons license and unrestricted reuse with citation."
+    },
+    {
+      "url": "https://www.recentscientific.com/fish-diversity-and-physico-chemical-characteristics-minalin-channel-pampanga-river-basin-during-dry",
+      "supports": "Publisher landing page, article metadata, full-text PDF link, and CC BY 4.0 license link."
+    }
+  ]
+}
