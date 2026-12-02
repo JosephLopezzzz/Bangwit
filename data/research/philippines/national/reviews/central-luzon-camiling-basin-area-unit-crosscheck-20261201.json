@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-camiling-basin-area-unit-crosscheck-20261201",
+  "reviewedOn": "2026-12-01",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "province": "Tarlac",
+  "waterbodyNamesAsReported": [
+    "Camiling River",
+    "Camiling River Basin",
+    "Agno River Basin"
+  ],
+  "status": "municipal-hectare-and-basin-sq-km-values-conflict-by-factor-100;footprint-equivalence-unverified;research-only",
+  "question": "Can published area figures resolve the Camiling River drainage-area unit and support a river or basin geometry?",
+  "method": {
+    "checkedOn": "2026-12-01",
+    "scope": "Cross-check the municipal CDP statement against the official DPWH principal-basin table, a JICA-hosted historical hydropower-planning table, and PAGASA basin context. Preserve source units and distinguish whole-basin D.A. from site C.A. The indexed JICA table PDF could not be bibliographically matched to a JICA catalog file number; retain its table values with that attribution limit.",
+    "interpretation": "The repeated number 764 appears as hectares in the municipal plan and square kilometres in DPWH/JICA. The conversion is exactly 100-fold, but the sources do not prove the footprints are identical or explain whether the municipal unit is a typo or a different measurement."
+  },
+  "sourceIds": [
+    "camiling-municipality-cdp-2017-2023",
+    "dpwh-2022-principal-river-basins-annex-d2",
+    "jica-luzon-hydropower-camiling-basin-area-indexed-table",
+    "pagasa-pampanga-river-basin-description"
+  ],
+  "findings": [
+    {
+      "kind": "municipal-plan-area-statement",
+      "sourceId": "camiling-municipality-cdp-2017-2023",
+      "locator": "Chapter 2, section 2.1.2 Water Resources; printed page 12 (PDF page 30)",
+      "sourceReportedEvidence": "The municipal plan states that Camiling River has a total drainage area of 764 hectares.",
+      "limitation": "The cited passage provides no boundary file, map-derived polygon, delineation method, outlet, or coordinate set. Retain hectares as written; do not silently convert or use the figure to draw geometry."
+    },
+    {
+      "kind": "official-principal-basin-area",
+      "sourceId": "dpwh-2022-principal-river-basins-annex-d2",
+      "locator": "Annex D-2, row 68; Region 3; AREA (sq.km) column",
+      "sourceReportedEvidence": "DPWH lists the Camiling principal river basin as 764 sq km.",
+      "limitation": "A principal-basin area entry does not delineate Camiling River channel geometry, local drainage divides, or the municipality-level footprint."
+    },
+    {
+      "kind": "historical-basin-and-site-catchment-cross-check",
+      "sourceId": "jica-luzon-hydropower-camiling-basin-area-indexed-table",
+      "locator": "Appendix A, Table 3.1, Water Resources Region III (Central Luzon), Camiling row",
+      "sourceReportedEvidence": "The JICA-hosted indexed Table 3.1 gives Camiling basin D.A. as (764) km² and two Camiling project-site C.A. values as 228.7 and 250.7 km².",
+      "limitation": "This is historical hydropower-planning context. The indexed PDF’s catalog title/year mapping was not confirmed. Parenthesized D.A. and site-specific C.A. values are not proof of modern boundaries or river-channel geometry; the site catchments must not be substituted for the basin figure."
+    },
+    {
+      "kind": "tributary-context",
+      "sourceId": "pagasa-pampanga-river-basin-description",
+      "locator": "Agno River Basin description",
+      "sourceReportedEvidence": "PAGASA identifies Camiling River as one of the principal Agno River tributaries.",
+      "limitation": "The page supplies narrative hydrology context, not a Camiling basin polygon, channel route, or fish survey."
+    }
+  ],
+  "unitComparison": {
+    "sourceValuesPreserved": [
+      {
+        "sourceId": "camiling-municipality-cdp-2017-2023",
+        "value": 764,
+        "unit": "hectares"
+      },
+      {
+        "sourceId": "dpwh-2022-principal-river-basins-annex-d2",
+        "value": 764,
+        "unit": "square kilometres"
+      },
+      {
+        "sourceId": "jica-luzon-hydropower-camiling-basin-area-indexed-table",
+        "value": 764,
+        "unit": "square kilometres",
+        "sourceFormatting": "(764)"
+      }
+    ],
+    "conversionCheck": {
+      "squareKilometresAtDPWHJicaValueInHectares": 76400,
+      "municipalValueInSquareKilometres": 7.64,
+      "factor": 100
+    },
+    "decision": "The numerical match after a factor-100 conversion flags a likely unit or scope conflict but does not prove identical drainage footprints. Do not choose one number as corrected truth without clarification or independent mapped delineation."
+  },
+  "disposition": {
+    "newSourceRegistryEntries": 1,
+    "namedWaterbodyResearchLeadsAdded": 0,
+    "verifiedFishSpeciesAdded": 0,
+    "speciesAssertionsAdded": 0,
+    "occurrenceRecordsAdded": 0,
+    "geometryAdded": false,
+    "imagesAdded": 0,
+    "dietClaimsAdded": 0,
+    "publicAppRowsAdded": 0,
+    "publicationApproval": false,
+    "regionalReleaseApproved": false
+  },
+  "nextActions": [
+    "Keep the Camiling river/basin as a research-only named-waterbody lead; do not convert these area numbers into a polygon or centerline.",
+    "Seek a permissions-compatible hydrologic boundary or independent delineation with stated scale, outlet, method, and CRS; compare it with both source footprints before resolving the unit conflict.",
+    "Continue Central Luzon fish-source discovery separately; these hydrology sources add no taxa or occurrence records."
+  ],
+  "sources": [
+    {
+      "sourceId": "camiling-municipality-cdp-2017-2023",
+      "url": "https://camiling-lgu.gov.ph/wp-content/uploads/2022/09/Comprehensive-Development-Plan-2017-2023.pdf#page=30",
+      "supports": "Municipal statement of a 764-hectare total drainage area for Camiling River; retain its reported unit verbatim."
+    },
+    {
+      "sourceId": "dpwh-2022-principal-river-basins-annex-d2",
+      "url": "https://www.dpwh.gov.ph/dpwh/sites/default/files/issuances/DO_047_s2022.pdf#page=23",
+      "supports": "Annex D-2 row 68 lists the Region III Camiling basin at 764 sq km."
+    },
+    {
+      "sourceId": "jica-luzon-hydropower-camiling-basin-area-indexed-table",
+      "url": "https://openjicareport.jica.go.jp/pdf/10388700_03.pdf#page=8",
+      "supports": "Indexed Table 3.1 lists the Camiling basin D.A. and site-level C.A. values; the PDF-to-catalog title/year mapping remains unresolved."
+    },
+    {
+      "sourceId": "pagasa-pampanga-river-basin-description",
+      "url": "https://pagasa.dost.gov.ph/information/flood-forecasting-and-warning-system-river-basins",
+      "supports": "Narrative identification of Camiling River as a principal tributary of the Agno River."
+    }
+  ]
+}
