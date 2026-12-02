@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "region05-barbonymus-gonionotus-philippines-gbif-screen-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L7",
+  "regionId": "0500000000",
+  "regionName": "Bicol Region (Region V)",
+  "sourceIds": [
+    "corpuz-paller-ocampo-2015-camsur-freshwater-five-habitats",
+    "calacademy-catalog-camsur-conflicted-fish-names-20261202",
+    "pjs-guerrero-2014-introduced-fishes-caliraya",
+    "gbif-occurrence-downloads",
+    "gbif-insdc-sequences-lake-danao-albay-records",
+    "gbif-ibol-dataset-040c5662-da76-4782-a48e-cdea1892d14c"
+  ],
+  "relatedReviews": [
+    "national/reviews/region05-camsur-2010-two-name-taxonomy-crosscheck-20261202.json",
+    "national/reviews/region05-camsur-2010-five-habitat-fish-site-crosswalk-20261202.json"
+  ],
+  "status": "philippines-wide-gbif-screen;records-reconciled-to-source-sample-groups;no-camsur-locality-confirmed;research-only",
+  "question": "Does the GBIF public occurrence index independently verify the Barbonymus gonionotus name reported in a 2010 Camarines Sur freshwater survey, and do its Philippine records establish a CamSur locality?",
+  "scope": {
+    "included": "Resolve the current GBIF backbone name, query public Philippine occurrences, inspect the returned occurrence fields and dataset provenance, and screen CamSur waterbody/locality strings.",
+    "excluded": "Re-identifying the 2010 survey vouchers, establishing a present-day or wild CamSur population, deduplicating physical material without source vouchers, deriving diet/catchability, image reuse, and public app publication."
+  },
+  "method": {
+    "taxonomicMatch": "GBIF Species Match returned exact accepted species Barbonymus gonionotus (Bleeker, 1849), usageKey/speciesKey 2366114.",
+    "occurrenceQuery": {
+      "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2366114&country=PH&limit=100",
+      "filters": {
+        "taxonKey": 2366114,
+        "country": "PH",
+        "limit": 100
+      },
+      "returnedOccurrenceRows": 6,
+      "queryDate": "2026-12-02"
+    },
+    "localityScreens": [
+      {
+        "query": "country=PH&taxonKey=2366114&q=Camarines%20Sur",
+        "count": 0,
+        "interpretation": "No indexed text hit in this exact query; not evidence of species absence."
+      },
+      {
+        "query": "country=PH&taxonKey=2366114&stateProvince=Camarines%20Sur",
+        "count": 0,
+        "interpretation": "No indexed stateProvince hit; not evidence of species absence."
+      },
+      {
+        "query": "country=PH&taxonKey=2366114&q=Lake%20Bato",
+        "count": 2,
+        "interpretation": "Both returned rows describe Laguna de Bay material and are not CamSur Lake Bato records."
+      },
+      {
+        "query": "country=PH&taxonKey=2366114&q=Agos%20River",
+        "count": 0,
+        "interpretation": "Bounded indexed-text query only; not evidence of absence."
+      },
+      {
+        "query": "country=PH&taxonKey=2366114&q=Bagacay%20Falls",
+        "count": 0,
+        "interpretation": "Bounded indexed-text query only; not evidence of absence."
+      },
+      {
+        "query": "country=PH&taxonKey=2366114&q=Baao-Bula",
+        "count": 0,
+        "interpretation": "Bounded indexed-text query only; not evidence of absence."
+      },
+      {
+        "query": "country=PH&taxonKey=2366114&q=Pawili%20River",
+        "count": 0,
+        "interpretation": "Bounded indexed-text query only; not evidence of absence."
+      }
+    ],
+    "recordInspection": "Reviewed the six returned GBIF occurrence rows and their visible taxonomic name, event date, occurrenceID, catalogNumber, locality/waterBody, coordinates, basisOfRecord, dataset, license, and issue fields. The complete API response is not committed as a raw snapshot."
+  },
+  "findings": {
+    "occurrenceRows": [
+      {
+        "gbifOccurrenceKey": 5861235560,
+        "datasetKey": "040c5662-da76-4782-a48e-cdea1892d14c",
+        "recordedScientificName": "BOLD:AAD1940",
+        "eventDate": "2023-01-14",
+        "occurrenceID": "GBAAW69506-24",
+        "catalogNumber": "DOS09203-1",
+        "locality": null,
+        "coordinates": null,
+        "basisOfRecord": "MATERIAL_SAMPLE",
+        "license": "CC BY 4.0",
+        "caveat": "The row carries a BOLD BIN-like string rather than a fish scientific name, and it has no locality or coordinates; the taxonKey result alone does not verify a species-identifiable fish specimen."
+      },
+      {
+        "gbifOccurrenceKey": 6189922235,
+        "datasetKey": "d8cd16ba-bb74-4420-821e-083f2bac17c2",
+        "recordedScientificName": "Barbonymus gonionotus (Bleeker, 1849)",
+        "eventDate": "2023-01-14",
+        "occurrenceID": "PP422400",
+        "catalogNumber": "DOS09203-1",
+        "locality": null,
+        "coordinates": null,
+        "basisOfRecord": "PRESERVED_SPECIMEN",
+        "license": "CC BY 4.0",
+        "caveat": "No locality or coordinates are supplied in the occurrence row."
+      },
+      {
+        "gbifOccurrenceKey": 6190453327,
+        "datasetKey": "d8cd16ba-bb74-4420-821e-083f2bac17c2",
+        "recordedScientificName": "Barbonymus gonionotus (Bleeker, 1849)",
+        "eventDate": "2023-01-14",
+        "occurrenceID": "PP501780",
+        "catalogNumber": "DOS09203-1 12S",
+        "locality": null,
+        "coordinates": null,
+        "basisOfRecord": "PRESERVED_SPECIMEN",
+        "license": "CC BY 4.0",
+        "caveat": "The catalog number points to the DOS09203-1 sample with a 12S marker suffix; this is an accession record, not evidence for a separate individual."
+      },
+      {
+        "gbifOccurrenceKey": 2248765143,
+        "datasetKey": "040c5662-da76-4782-a48e-cdea1892d14c",
+        "recordedScientificName": "Barbonymus gonionotus (Bleeker, 1849)",
+        "eventDate": "2010-03-20",
+        "occurrenceID": "BLB051-10",
+        "catalogNumber": "Bgon1-LdB",
+        "locality": "Laguna de Bay, Aplaya",
+        "coordinates": {
+          "latitude": 14.209,
+          "longitude": 121.192
+        },
+        "basisOfRecord": "MATERIAL_SAMPLE",
+        "license": "CC BY 4.0",
+        "caveat": "The locality and coordinates place this record in Laguna de Bay, Laguna, outside CamSur."
+      },
+      {
+        "gbifOccurrenceKey": 3346768792,
+        "datasetKey": "d8cd16ba-bb74-4420-821e-083f2bac17c2",
+        "recordedScientificName": "Barbonymus gonionotus (Bleeker, 1849)",
+        "eventDate": "2010-03-20",
+        "occurrenceID": "HQ682667",
+        "catalogNumber": "Bgon1-LdB",
+        "locality": "Laguna, Calabarzon, Laguna de Bay",
+        "coordinates": {
+          "latitude": 14.21,
+          "longitude": 121.19
+        },
+        "basisOfRecord": "PRESERVED_SPECIMEN",
+        "license": "CC BY 4.0",
+        "caveat": "Shared catalog number, event date, lake locality, and near-identical coordinates strongly suggest a second feed representation of the same sample as BLB051-10; retain as a likely linked record, not a second independent fish."
+      },
+      {
+        "gbifOccurrenceKey": 1024526575,
+        "datasetKey": "d499aef2-b1d9-4890-aeb3-5f0d1237b513",
+        "recordedScientificName": "Puntius javanicus (Bleeker, 1855)",
+        "acceptedScientificName": "Barbonymus gonionotus (Bleeker, 1849)",
+        "eventDate": null,
+        "occurrenceID": "20057ff5-f538-42e2-b2a5-ab51e0503b76",
+        "catalogNumber": "32083",
+        "locality": "Bay, Bay Demonstration Fish Farm",
+        "coordinates": null,
+        "basisOfRecord": "PRESERVED_SPECIMEN",
+        "license": "CC0 1.0",
+        "caveat": "GBIF maps the preserved-fish record's historical name to the accepted backbone taxon. The locality is a fish farm in Laguna, not a CamSur waterbody; the collection date is absent."
+      }
+    ],
+    "recordChains": [
+      {
+        "chain": "DOS09203-1",
+        "rows": [
+          5861235560,
+          6189922235,
+          6190453327
+        ],
+        "interpretation": "An iBOL feed row and two ENA accessions share a sample/catalog reference and date. Treat as a linked sample/accession chain, not three independent wild fish; the location remains unknown."
+      },
+      {
+        "chain": "Bgon1-LdB",
+        "rows": [
+          2248765143,
+          3346768792
+        ],
+        "interpretation": "iBOL/BOLD and ENA rows share catalog number and event date with near-identical Laguna de Bay coordinates. Likely duplicated feed representations of one sample; do not count as two independent fish."
+      },
+      {
+        "chain": "Auburn collection 32083",
+        "rows": [
+          1024526575
+        ],
+        "interpretation": "One museum voucher row labelled from a Laguna demonstration fish farm, recorded under Puntius javanicus and currently matched by GBIF to Barbonymus gonionotus."
+      }
+    ],
+    "nationalIntroductionContext": {
+      "source": "Guerrero III 2014, Philippine Journal of Science 143(1), Table 1",
+      "finding": "The review lists Barbonymus gonionotus (Tawes), origin Indonesia, year 1956.",
+      "interpretation": "This secondary national introduction history is consistent with introduced presence in the Philippines. It does not identify a CamSur specimen, establish current presence in any specific waterbody, or validate the 2010 survey row."
+    },
+    "camSurAssessment": "This GBIF screen does not independently confirm Barbonymus gonionotus in the five CamSur survey sites. The two Lake Bato text hits are Laguna de Bay records; other CamSur site strings returned no indexed hits. These bounded query outcomes are not evidence of absence.",
+    "publicationDecision": {
+      "acceptedTaxaAdded": 0,
+      "localOccurrenceRowsAdded": 0,
+      "imagesCopiedOrApproved": 0,
+      "publicAppRowsAdded": 0,
+      "publicationApproval": false,
+      "reason": "The returned records support national introduction history and non-CamSur sample chains, but do not resolve the identity or provenance of the 2010 CamSur survey specimen."
+    }
+  },
+  "sources": [
+    {
+      "url": "https://api.gbif.org/v1/species/match?name=Barbonymus%20gonionotus",
+      "supports": "GBIF exact accepted-name match and usageKey/speciesKey 2366114."
+    },
+    {
+      "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2366114&country=PH&limit=100",
+      "supports": "The six Philippine occurrence rows and occurrence fields reviewed in this screen."
+    },
+    {
+      "url": "https://api.gbif.org/v1/dataset/040c5662-da76-4782-a48e-cdea1892d14c",
+      "supports": "iBOL dataset title, DOI, and dataset-level license metadata."
+    },
+    {
+      "url": "https://api.gbif.org/v1/dataset/d8cd16ba-bb74-4420-821e-083f2bac17c2",
+      "supports": "INSDC Sequences dataset metadata, DOI, and dataset-level license."
+    },
+    {
+      "url": "https://api.gbif.org/v1/dataset/d499aef2-b1d9-4890-aeb3-5f0d1237b513",
+      "supports": "Auburn University Museum of Natural History Fishes Voucher Collections dataset metadata."
+    },
+    {
+      "url": "https://philjournalsci.dost.gov.ph/images/pdf/pjs_pdf/vol143no1/pdf/impacts_of_introduced_freshwater_fishes_in_the_Phils.pdf#page=3",
+      "supports": "Guerrero III 2014 Table 1 row listing Barbonymus gonionotus, Indonesia, 1956."
+    },
+    {
+      "url": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=31210",
+      "supports": "Eschmeyer's Catalog current valid name and native-range summary; its indexed text says the species was introduced elsewhere."
+    }
+  ]
+}
