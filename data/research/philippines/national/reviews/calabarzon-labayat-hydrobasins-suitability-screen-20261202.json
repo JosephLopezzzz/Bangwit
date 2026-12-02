@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-labayat-hydrobasins-suitability-screen-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "provinceId": "0405600000",
+  "status": "hydrobasins-v1c-screened-not-downloaded;not-sufficient-for-local-name-crosswalk;research-only",
+  "question": "Can the public HydroBASINS v1c product independently resolve the 56 sq km Region IV-A Labayat principal-basin lead against the separate Labayat River and hydropower records?",
+  "purpose": "Screen official public HydroSHEDS metadata for product scale, limitations, access, and reuse before considering a large regional archive for the unresolved Labayat crosswalk.",
+  "waterbodyIds": [
+    "ph-wb-labayat-principal-basin-4a",
+    "ph-wb-labayat-river-quezon-laguna"
+  ],
+  "sourceIds": [
+    "hydrosheds-hydrobasins-v1c-asia-subbasins",
+    "dpwh-2022-principal-river-basins-annex-d2"
+  ],
+  "inputs": [
+    "data/research/philippines/sources.json",
+    "data/research/philippines/national/reviews/calabarzon-labayat-project-hydropower-basin-crosswalk-20261123.json",
+    "data/research/philippines/national/reviews/calabarzon-labayat-hydrorivers-geonames-triangulation-20261123.json",
+    "data/research/philippines/national/reviews/calabarzon-labayat-current-prospectus-screen-20261124.json"
+  ],
+  "method": "Reviewed the official HydroBASINS v1 product page, HydroSHEDS FAQ, and linked technical documentation. Sent an HTTP HEAD request to the official Asia all-level archive URL and inspected response metadata only; no archive body was downloaded or spatial layer opened. Compared those product statements with the existing DPWH, DOE/REDC, Atlas, GeoNames, and HydroRIVERS crosswalk findings. No local polygon selection or route comparison was attempted.",
+  "observations": [
+    {
+      "sourceTitle": "HydroBASINS v1 product page",
+      "sourceUrl": "https://www.hydrosheds.org/products/hydrobasins",
+      "locator": "HydroBASINS v1 product description, data characteristics, license, and Asia download entry.",
+      "finding": "HydroBASINS supplies globally consistent, nested sub-basin polygons extracted from HydroSHEDS core layers at 15 arc-second resolution. It offers 12 hierarchical levels and mostly geometric attributes. At the highest subdivision the page reports an average polygon area of 130.6 sq km and a 100 sq km tributary-area split criterion; neither statement guarantees a 56 sq km named basin match.",
+      "supports": [
+        "availability of a modeled global sub-basin framework and broad topology context",
+        "the product's source resolution, hierarchical design, and stated geometric attributes"
+      ],
+      "doesNotSupport": [
+        "identity of a polygon with DPWH row 101 named Labayat",
+        "a local Labayat River channel route, outlet, or project-site connection",
+        "a surveyed or legally authoritative 56 sq km boundary",
+        "fish occurrence, habitat, catchability, fishing access, or rules"
+      ]
+    },
+    {
+      "sourceTitle": "HydroSHEDS FAQ",
+      "sourceUrl": "https://www.hydrosheds.org/faq",
+      "locator": "FAQ: Can I use HydroSHEDS for local applications?",
+      "finding": "The provider says HydroSHEDS is designed primarily for large-scale applications and warns that errors and uncertainty may be substantial for small local catchments; it may be inadequate or unreliable for such purposes.",
+      "supports": [
+        "a source-stated quality limitation relevant to a small local catchment"
+      ],
+      "doesNotSupport": [
+        "a numerical accuracy estimate for the Labayat area",
+        "an assertion that every HydroBASINS polygon is unusable at local scale"
+      ]
+    },
+    {
+      "sourceTitle": "HydroBASINS Asia all-level archive response metadata",
+      "sourceUrl": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_as_lev01-12_v1c.zip",
+      "locator": "HTTP HEAD response checked 2026-12-02; status 200; content type application/zip; Content-Length 376386706 bytes; Last-Modified Wed, 28 Oct 2026 02:23:40 GMT.",
+      "finding": "The official all-level Asia archive is a 376,386,706-byte download. Only response headers were checked; no data file was downloaded, hashed, or spatially inspected.",
+      "supports": [
+        "the size and availability of the official Asia archive at the time checked"
+      ],
+      "doesNotSupport": [
+        "CRS, feature attributes, local polygon geometry, or file-level license notices",
+        "a geographic match between a model polygon and the Labayat name"
+      ]
+    },
+    {
+      "sourceTitle": "DPWH Department Order No. 47, s. 2022, Annex D-2",
+      "sourceUrl": "https://dpwh.gov.ph/dpwh/sites/default/files/issuances/DO_047_s2022.pdf#page=24",
+      "locator": "Annex D-2, row 101.",
+      "finding": "The existing source review records a Region IV-A principal river basin named Labayat with a reported area of 56 sq km; the row supplies no municipality, route, or geometry.",
+      "supports": [
+        "the source-reported name, regional classification, and area used as the comparison target"
+      ],
+      "doesNotSupport": [
+        "a boundary polygon or identification of a matching HydroBASINS feature"
+      ]
+    }
+  ],
+  "candidateAssessment": {
+    "spatialCrosswalk": "Not performed. The official product metadata does not connect a named polygon to the DPWH Labayat row, and the basin lead has no source-verified outlet coordinate for a reproducible selection.",
+    "scaleFitness": "HydroBASINS may supply broad modeled planning context, but its documented 15 arc-second source grid and provider warning for small local catchments prevent using product metadata alone to validate this local 56 sq km basin or river route.",
+    "downloadDecision": "Did not download the 376 MB Asia archive for this single speculative crosswalk. Reconsider only for a defined national hydrography batch with a reviewed extraction method, explicit CRS, quality checks, and license disposition.",
+    "reuseDecision": "The product page says the data are free for scientific, educational, and commercial use under the HydroSHEDS license. This is not a blanket CC BY grant; public distribution terms and required attribution remain unreviewed for Bangwit.",
+    "waterbodyIdentity": "Keep the DPWH Labayat principal-basin lead distinct from the Atlas-named Labayat River and Upper/Lower hydropower project catchments. Shared name and reported area alone do not establish identity.",
+    "speciesEvidence": "No fish, taxon, occurrence, habitat, or diet evidence was reviewed or changed."
+  },
+  "counts": {
+    "hydrobasinsArchivesDownloaded": 0,
+    "spatialLayersOpened": 0,
+    "localPolygonsSelected": 0,
+    "namedWaterbodyCrosswalksValidated": 0,
+    "geometryValidated": 0,
+    "speciesAssertionsAdded": 0,
+    "scopeRowsChanged": 0,
+    "publicRecordsAdmitted": 0,
+    "publicationApproval": false,
+    "scopeFrozen": false
+  },
+  "nonClaims": [
+    "No CRS or HydroBASINS feature attributes were verified because no archive content was downloaded.",
+    "The product's mean polygon size and split criterion are not a minimum size, local accuracy metric, or proof that no small polygon exists.",
+    "No HydroBASINS polygon is identified as the Labayat principal basin, Labayat River, or a hydropower catchment.",
+    "No species presence or absence, local fish habitat, fishing access, safety, legal boundary, or current water condition is inferred.",
+    "No HydroSHEDS geometry or derivative is approved for app display or redistribution."
+  ],
+  "nextAction": "Continue the L1 source-backed locality sequence with the unresolved Mamba/Cacabay lead. Keep Labayat identities and geometry separate; reopen this crosswalk only if a reproducible local source provides a georeferenced reach, verified project-site coordinates, or an explicitly matched basin polygon and a cleared reuse path.",
+  "sourceLinks": {
+    "hydrobasinsProduct": "https://www.hydrosheds.org/products/hydrobasins",
+    "hydroshedsFaq": "https://www.hydrosheds.org/faq",
+    "hydrobasinsTechnicalDocumentation": "https://data.hydrosheds.org/file/technical-documentation/HydroBASINS_TechDoc_v1c.pdf",
+    "asiaArchiveHeadOnly": "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_as_lev01-12_v1c.zip",
+    "dpwhAnnexD2": "https://dpwh.gov.ph/dpwh/sites/default/files/issuances/DO_047_s2022.pdf#page=24"
+  }
+}
