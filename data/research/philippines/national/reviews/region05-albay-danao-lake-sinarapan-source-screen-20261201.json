@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "region05-albay-danao-lake-sinarapan-source-screen-20261201",
+  "reviewedOn": "2026-12-01",
+  "phaseId": "L7",
+  "regionId": "0500000000",
+  "regionName": "Bicol Region (Region V)",
+  "waterbody": "Danao Lake, Polangui-Albay / Buhi-Camarines Sur boundary candidate",
+  "sourceIds": [
+    "bicolu-2024-lake-danao-biophysical-profile-abstract",
+    "house-2025-hb4011-danao-lake-sinarapan-proposal",
+    "senate-2013-sbn1046-sinarapan-sanctuary-proposal",
+    "gbif-2026-mistichthys-luzonensis-ph-occurrence-screen",
+    "iucn-2021-mistichthys-luzonensis-bicol-range-assessment",
+    "nfrdi-2025-lake-buhi-manapao-sinarapan-assessment-summary",
+    "sanchez-et-al-2015-bicol-presumed-sinarapan-dna-samples"
+  ],
+  "relatedReviews": [
+    "national-bicol-lake-buhi-assessment-evidence-review-20261030.json",
+    "national-bicol-danao-lakelets-sequence-source-review-20261030.json",
+    "national-bicol-camsur-five-inland-habitats-identity-crosscheck-20261030.json"
+  ],
+  "status": "iucn-historical-range-record;later-nfrdi-sample-nondetection;local-knowledge-claim;current-status-unresolved;research-only",
+  "question": "How do the IUCN range record, NFRDI sample result, 2015 DNA study, and local knowledge claim jointly inform sinarapan at Danao Lake, without treating either non-detection or local names as definitive?",
+  "scope": {
+    "included": "Review the 2024 Bicol University proceedings abstract for 2023 Danao Lake work; the prior-reviewed IUCN range assessment; the 2025 NFRDI summary of its bounded lake sampling; the 2015 Bicol DNA-barcode study; official House and Senate proposals; and a GBIF exact-name query for Mistichthys luzonensis in the Philippines.",
+    "excluded": "Treating a historical range record as current occupancy, treating a bounded non-detection as permanent absence, treating local names as scientific identifications, treating bills as enacted law, assigning nearby coordinates to Danao, building a lake boundary, or adding public app rows."
+  },
+  "method": {
+    "publicSources": "Reviewed a university-hosted conference abstract, official legislative texts/listings, and prior-captured full text for the IUCN and NFRDI sources. Re-read the 2015 DNA-barcode article. GBIF Backbone exact match returned usageKey 2377477; country-filtered occurrence search returned 32 rows.",
+    "limitations": "The full 2023 bio-ecological report and sample-level NFRDI table remain unavailable in the reviewed public sources. The NFRDI feature omits per-waterbody sampling effort and detection limits. The older DNA paper reports no successful species resolution for the Lake Danao samples and has inconsistent Danao locality wording. The IUCN result is a range-level claim assessed in 2020, not a recent georeferenced capture record."
+  },
+  "findings": [
+    {
+      "id": "iucn-historical-range",
+      "result": "The previously reviewed IUCN assessment, assessed in 2020, includes Danao Lake in Polangui, Albay in the species' Bicol range narrative.",
+      "implication": "Retain as historical/range-level evidence for a Danao candidate; do not treat it as a current site-level capture or survey."
+    },
+    {
+      "id": "nfrdi-bounded-sample-nondetection",
+      "result": "NFRDI's 2025 feature says analyzed samples from Lakes Bato, Danao, Katugday, and Makuao yielded no true sinarapan; the reported confirmed result was from Lake Manapao. Public detail does not expose Danao-specific dates, sample counts, stations, or detection limits.",
+      "implication": "Record as a time-bounded sample non-detection, not proof of permanent absence. It conflicts with the broad IUCN range record and local knowledge claim in method/time scope, not necessarily in fact."
+    },
+    {
+      "id": "2015-dna-study",
+      "result": "The 2015 paper says it collected three tissue samples each from Buhi, Danao, Manapao, and Bato, but only samples from two of the four lakes were successfully sequenced. Its resolved examples are L1S1 from Buhi and L4S1 from Bato; Lake Danao (study code L2) was not given a species-level barcode result. The paper also gives conflicting Danao location wording, naming the Albay-Buhi boundary in one place and “Danao, Masbate” in another.",
+      "implication": "Do not assign the paper's Buhi or Bato identities to Danao or infer that its unresolved Danao samples were Mistichthys."
+    },
+    {
+      "id": "bicolu-local-knowledge",
+      "result": "The Bicol University proceedings abstract describes 2023 physical profiling and indigenous-knowledge work at an 18 hectare crater lake. It lists tilapias, catfish, mudfish, and carps as exploited fish groups, says small gobies are collectively called tabios, and reports a local claim that sinarapan abounds. It names no fish species, fish collection method, voucher, taxon-by-station table, or sample coordinates.",
+      "implication": "Keep as a valuable local-knowledge and survey lead. Do not convert tabios or the common-name groups into species rows."
+    },
+    {
+      "id": "legislative-claims-and-geography",
+      "result": "House Bill 4011 names Mistichthys luzonensis as a Danao Lake conservation target and is shown pending with the House Committee on Tourism. A 2013 Senate bill proposed a Sinarapan Sanctuary and describes Lake Danao at the Polangui-Buhi boundary.",
+      "implication": "Treat these as legislative intent and locality context, not a completed survey, enacted boundary, or confirmation of present occurrence."
+    },
+    {
+      "id": "gbif-exact-name-screen",
+      "result": "The exact GBIF Backbone match is usageKey 2377477. The Philippines occurrence query returned 32 rows; none of the returned fields contains Danao. Eight records contain Manapao, are dated 2024-08-08, and share coordinates 123.481 E, 13.414 N without reported coordinate uncertainty.",
+      "implication": "Do not transfer the Manapao-labelled points to Danao. A missing GBIF Danao text match is not evidence of biological absence."
+    },
+    {
+      "id": "waterbody-scope",
+      "result": "The Senate proposal describes the lake at a municipal boundary, while the 2024 abstract reports it at Polangui, Albay. Neither reviewed source provides a current authoritative lake boundary.",
+      "implication": "Keep one unresolved cross-municipality waterbody identity and confirm its official extent before geospatial placement."
+    }
+  ],
+  "decision": {
+    "publicAppRowsAdded": 0,
+    "speciesRowsAdded": 0,
+    "geometryRowsAdded": 0,
+    "publicationApproval": false,
+    "reason": "The public record contains an IUCN range-level Danao record and a local abundance claim, but also a later NFRDI sample non-detection; the only reviewed Danao DNA study did not resolve its Lake Danao samples. No dated, locally georeferenced, voucher-linked current species record is available for publication."
+  },
+  "nextAction": "Seek the complete 2023 Bicol University report and taxon/voucher/location table; obtain the NFRDI Danao sample dates, effort and detection details; resolve the 2015 L2 sample locality/sequence status; and check current Buhi Wildlife Sanctuary/PAMB survey records and authoritative waterbody geometry. Keep Danao separate from Buhi lakelets and continue other Region V waters in parallel.",
+  "sources": [
+    {
+      "url": "https://uz.edu.ph/wp-content/uploads/2024/11/PBOA-2nd-National-Research-Congress-2024-v3.pdf#page=90",
+      "supports": "Bicol University author's conference abstract describing 2023 Lake Danao physical profiling and local knowledge reports for exploited fish groups, small gobies called tabios, and a sinarapan abundance claim."
+    },
+    {
+      "url": "https://nfrdi.da.gov.ph/2025/09/01/feature-saving-lake-buhis-sinarapan-safeguarding-biodiversity-and-local-livelihoods/",
+      "supports": "Official NFRDI feature reporting that samples from Danao, Bato, Katugday, and Makuao did not yield true sinarapan, while describing the Manapao sample result; effort and detection limits are not stated in the public summary."
+    },
+    {
+      "url": "https://www.vliz.be/imisdocs/publications/ocrd/308819.pdf",
+      "supports": "Full 2015 DNA-barcode article: four lakes were sampled, only two lakes' samples were successfully sequenced, the resolved examples are from Buhi and Bato, and the article's Danao locality wording conflicts."
+    },
+    {
+      "url": "https://dx.doi.org/10.2305/IUCN.UK.2021-2.RLTS.T13586A117405712.en",
+      "supports": "Previously reviewed IUCN assessment (assessed 2020) whose Bicol range narrative includes Lake Danao in Polangui, Albay; it is not a current station-level occurrence record."
+    },
+    {
+      "url": "https://www.researchgate.net/publication/368243485_Mistichthys_luzonensis_Sinarapan_THE_IUCN_RED_LIST_OF_THREATENED_SPECIES",
+      "supports": "Accessible full-text copy of the IUCN assessment reviewed in the prior Lake Buhi evidence screen; used only for its range-level wording."
+    },
+    {
+      "url": "https://docs.congress.hrep.online/legisdocs/basic_20/HB04011.pdf",
+      "supports": "House Bill 4011 text naming Mistichthys luzonensis as a Danao Lake conservation target; proposal text only."
+    },
+    {
+      "url": "https://www.congress.gov.ph/index.php/committees/committee/view/0538",
+      "supports": "House committee listing showing HB 4011 pending with the Committee on Tourism since 2025-08-27."
+    },
+    {
+      "url": "https://web.senate.gov.ph/lisdata/1708514300%21.pdf",
+      "supports": "Senate Bill 1046 as-filed text describing Lake Danao at the Polangui-Buhi boundary as part of a proposed Sinarapan Sanctuary."
+    },
+    {
+      "url": "https://legacy.senate.gov.ph/publications/ILS/Linkages%20Circular_pdf/16th%20Congress/LinkCircular%20Vol.%209%20No.%202.6%20August2013.pdf#page=20",
+      "supports": "Senate referral listing for Senate Bill 1046, supporting its status as a referred proposal."
+    },
+    {
+      "url": "https://api.gbif.org/v1/species/match?name=Mistichthys%20luzonensis",
+      "supports": "GBIF Backbone exact species match returning usageKey 2377477."
+    },
+    {
+      "url": "https://api.gbif.org/v1/occurrence/search?taxonKey=2377477&country=PH&limit=300",
+      "supports": "Bounded Philippines occurrence query and the 32-row count; no Danao string in returned fields, and eight Manapao-labelled records sharing one point."
+    }
+  ]
+}
