@@ -87,15 +87,15 @@
   ],
   "revisedEisAccessFollowUp": {
     "checkedOn": "2026-12-02",
-    "status": "official-index-confirms-revised-eis-entry;full-document-not-retrieved",
-    "finding": "The official EMB Revised EIA Report for Public Comments index has an indexed entry for Sky Blue New Clark City Golf Course and Resort, posted 02 January 2024, listing a Public Hearing Report and a Revised Environmental Impact Study (EIS). This confirms that a revised EIS is listed, but not what its fish section contains.",
-    "access": "Opening the official index returned HTTP 403 in both the web viewer and a direct read attempt. Exact-title searches found the separately linked Public Hearing Report PDF, but did not expose the Revised EIS attachment URL. The 2023 public executive summary remains the only EIS document whose indexed fish passage was reviewed here; it gives no fish scientific names or station-level results.",
+    "status": "official-index-ui-inspected;revised-eis-entry-not-hyperlinked;full-document-not-retrieved",
+    "finding": "A direct browser inspection of the official EMB Revised EIA Report for Public Comments index shows the Sky Blue New Clark City Golf Course and Resort row, posted 02 January 2024. The row exposes a clickable Public Hearing Report link, while Revised Environmental Impact Study (EIS) is rendered as plain text without a link in the observed accessibility tree. This verifies the listing, not the revised EIS contents or a downloadable attachment URL.",
+    "access": "The EMB index rendered in the browser UI even though the web reader returned HTTP 403 for the index URL. Its Sky Blue row exposed the Public Hearing Report hyperlink and the Revised EIS label only as plain text. Following the hearing-report link opened its PDF URL in the browser, but this pass did not inspect its page text; a direct web-reader fetch of that PDF returned HTTP 403. Exact-title search still did not expose a direct Revised EIS attachment. The 2023 public executive summary remains the only EIS document whose fish passage was reviewed; it gives no fish scientific names or station-level results.",
     "limits": "The public-hearing report and indexed listing cannot substitute for the full revised EIS, its annexes, fish tables, station records, or reuse terms. No species identity, fish occurrence, waterbody-to-taxon link, geometry, image, or app row is supported by this access follow-up.",
     "sources": [
       {
         "title": "EMB Revised EIA Report for Public Comments index",
         "url": "https://eia.emb.gov.ph/?page_id=1806",
-        "supports": "Indexed Sky Blue entry dated 02 January 2024 and listing a Public Hearing Report and Revised Environmental Impact Study (EIS); the index itself was inaccessible during direct open attempts."
+        "supports": "Browser-visible Sky Blue entry dated 02 January 2024; the Public Hearing Report is linked, while Revised Environmental Impact Study (EIS) is plain text without an attachment link in the observed accessibility tree. The web reader's direct open returned HTTP 403."
       },
       {
         "title": "Sky Blue New Clark City Golf Course and Resort Public Hearing Report",
