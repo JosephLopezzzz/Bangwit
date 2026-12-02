@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-mamba-cacabay-2015-sepp-cross-version-check-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "status": "official-cross-version-name-and-protected-area-context-confirmed;channel-locality-crosswalk-unresolved;research-only",
+  "question": "Does the official 2015 Cavite profile improve the source-backed name and locality crosswalk for Mamba/Cacabay River beyond the prior 2014 profile?",
+  "waterbodyId": "ph-wb-mamba-cacabay-river-protected-landscape",
+  "sourceIds": [
+    "cavite-sepp-2014-protected-landscape-rivers",
+    "cavite-sepp-2015-protected-landscape-rivers"
+  ],
+  "inputs": [
+    "data/research/philippines/calabarzon-scope.json",
+    "data/research/philippines/sources.json",
+    "data/research/philippines/national/reviews/calabarzon-mamba-cacabay-name-relationship-review-20261121.json",
+    "data/research/philippines/national/reviews/calabarzon-region-only-leads-osm-route-candidate-screen-20261118.json"
+  ],
+  "snapshotHashes": {
+    "scope": "0c327893f8a0540846d8bcd78b38a3df17176e064939fd9e3b5c031367245ec3",
+    "sourceRegistryBeforeReview": "0861c5629c4bfac7d5837d76026ec278dba871c9404e2be6d3c062f22e7a9fdf",
+    "sourceRegistry": "b75362740daf06a8026e2099109fc09c811338e142899d8442f29f002fb1c24e",
+    "priorNameReview": "e3e179219018391eb47fd724790d1d0ffe324c06310ce5b2dfda622412e97f8c",
+    "priorRouteCandidateScreen": "db65be7bf2004dab341736e18e52e932b678a3755a791259171abce34b2b349c"
+  },
+  "method": "Opened the official Provincial Government of Cavite 2015 Chapter 3 PDF and reviewed printed pages 28–29. Compared its river name, management-zone statements, park extent, and locality table against the previously reviewed official 2014 profile. Also attempted a read-only Overpass name-filter screen using the broad park-context coordinate envelope; the public endpoints returned HTTP 406, timeout, DNS failure, and HTTP 502, so no query result or absence finding was obtained.",
+  "sourceFindings": [
+    {
+      "sourceId": "cavite-sepp-2015-protected-landscape-rivers",
+      "locator": "Printed p. 28, Sustainable Use and Multiple Use zone descriptions.",
+      "finding": "The profile uses the source-form name “Mamba/Cacabay River” and says a portion of its stretch occurs in both the Sustainable Use Zone and the Multiple Use Zone of the Mts. Palay-Palay and Mataas na Gulod Protected Landscape. It provides no named stations, channel linework, or municipality for either portion."
+    },
+    {
+      "sourceId": "cavite-sepp-2015-protected-landscape-rivers",
+      "locator": "Printed pp. 28–29; protected-landscape extent and Table 3H.",
+      "finding": "The profile places the broader protected landscape across Ternate and Maragondon in Cavite and part of Nasugbu in Batangas. Table 3H lists Sitio Cacabay among sites in Barangay Pinagsanhan B, Maragondon, but does not state that a named Mamba/Cacabay reach passes through that sitio or municipality."
+    },
+    {
+      "sourceId": "cavite-sepp-2014-protected-landscape-rivers",
+      "locator": "Printed p. 28; protected-landscape management zones.",
+      "finding": "The earlier official profile uses the same compound river name and management-zone context. The 2015 profile corroborates this historical name/context; it does not add exact reach identity or a local administrative crosswalk."
+    }
+  ],
+  "routeSearch": {
+    "method": "Read-only public Overpass waterway-name query for Mamba, Cacabay/Casabay, Pinagsanhan, and Cayapas within a broad 14.15–14.32 N, 120.60–120.75 E envelope used only as park-context search bounds.",
+    "endpointsAttempted": [
+      {
+        "endpoint": "https://overpass-api.de/api/interpreter",
+        "result": "HTTP 406 Not Acceptable"
+      },
+      {
+        "endpoint": "https://overpass.kumi.systems/api/interpreter",
+        "result": "Request timeout after 50 seconds"
+      },
+      {
+        "endpoint": "https://overpass.nchc.org.tw/api/interpreter",
+        "result": "DNS lookup failed"
+      },
+      {
+        "endpoint": "https://overpass-api.de/api/interpreter",
+        "result": "HTTP 502 Bad Gateway"
+      }
+    ],
+    "result": "No successful query response; candidate count unknown. This is not a no-feature or fish-absence finding."
+  },
+  "identityAssessment": {
+    "officialSourceForm": "Mamba/Cacabay River",
+    "nameDisposition": "Retain the compound name only as an unresolved research lead. Do not split or merge Mamba and Cacabay or add aliases without an authoritative hydrography or route-scale name crosswalk.",
+    "localityDisposition": "Keep municipality and barangay assignment unresolved. The profile's park-wide municipal extent and Sitio Cacabay table row do not establish a named river reach's exact administrative location.",
+    "geometryDisposition": "No point, channel, catchment, protected-area boundary, or fishing-area geometry admitted."
+  },
+  "decision": "The official 2015 profile strengthens cross-version evidence that Mamba/Cacabay is a historical source-used compound river name and that portions occur in two protected-landscape zones. It does not resolve whether the compound represents one waterway or two, locate a precise route, or support a municipality assignment. Keep this lead research-only; add no species, occurrence, geometry, access, safety, or current-regulation claim.",
+  "counts": {
+    "waterbodyResearchLeadsBefore": 164,
+    "waterbodyResearchLeadsAfter": 164,
+    "scopeRowsChanged": 0,
+    "municipalityCodeAssignments": 0,
+    "geometryValidated": 0,
+    "speciesAssertionsAdded": 0,
+    "publicRecordsAdmitted": 0,
+    "publicationApproval": false,
+    "scopeFrozen": false
+  },
+  "nonClaims": [
+    "A shared protected-landscape label is not a route crosswalk.",
+    "The park's extent across three municipalities and two provinces is not the course or administrative coverage of the river.",
+    "Listing Sitio Cacabay in Barangay Pinagsanhan B does not prove the river passes through that sitio.",
+    "Management-zone overlap does not establish public access or fishing legality.",
+    "The failed Overpass requests did not return zero matching features.",
+    "No fish survey, occurrence, species image, salinity, current water quality, safety condition, or fishing rule was established."
+  ],
+  "nextAction": "Move to the next CALABARZON route/locality lead, Bucal (Lalangnan), and assess historical basin-register claims separately from any named river geometry. Keep Mamba/Cacabay unresolved pending a source that links an identifiable reach to the compound name and administrative boundary."
+}
