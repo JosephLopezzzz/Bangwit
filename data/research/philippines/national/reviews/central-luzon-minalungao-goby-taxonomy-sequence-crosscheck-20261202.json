@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-minalungao-goby-taxonomy-sequence-crosscheck-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "sourceIds": [
+    "cruz-et-al-2018-minalungao-river-goby-molecular-identification",
+    "calacademy-catalog-minalungao-goby-taxonomy-crosscheck-20261202",
+    "ncbi-taxonomy-rhinogobius-similis-minalungao-crosscheck-20261202",
+    "ncbi-eutils-minalungao-goby-sequence-accession-search-20261202"
+  ],
+  "status": "four-source-reported-taxa;selected-catalog-name-crosscheck;Rhinogobius-giurinus-authority-conflict;bounded-NCBI-search-no-fish-records;research-only",
+  "question": "Do current taxonomic authorities agree on the four goby names reported in the 2018 Minalungao paper, and can a public NCBI record be linked to its fish samples or sequences?",
+  "scope": {
+    "province": "Nueva Ecija",
+    "municipality": "General Tinio",
+    "protectedArea": "Minalungao National Park",
+    "articleWaterbodyName": "Minalungao River",
+    "reportedTaxa": 4,
+    "sequenceAccessionsReportedByPaper": 0,
+    "voucherCatalogueIdentifiersReportedByPaper": 0,
+    "occurrenceRowsAdded": 0,
+    "geometryAdded": false
+  },
+  "method": {
+    "taxonomyReview": "Checked selected current records in Eschmeyer's Catalog of Fishes, the NCBI Taxonomy entry for Rhinogobius similis, and the earlier 2026-10-30 Catalogue of Life XR exact-name result. Direct Catalog pages returned HTTP 403 in this session; Catalog status text was available in official indexed record results. This is a selected-name check, not a complete taxonomic revision.",
+    "sequenceReview": "On 2026-12-02, ran bounded NCBI E-utilities ESearch queries in Nucleotide, SRA and BioProject for the locality Minalungao and for each paper-reported fish name. Fetched the only locality-wide Nucleotide hit to distinguish it from fish records.",
+    "limitations": [
+      "A zero locality-name query does not prove that a record or sequence does not exist under another locality, spelling, submitter, project, accession, private archive, or metadata field.",
+      "Taxonomic authority status does not identify the 2018 specimens or validate their reported marker matches.",
+      "Search results indexed for the Catalog of Fishes were reviewed because direct pages returned HTTP 403; no full Catalog text was copied or retained."
+    ]
+  },
+  "taxonomyCrosscheck": [
+    {
+      "sourceNameVerbatim": "Rhinogobius giurinus",
+      "catalogOfFishes": {
+        "currentStatus": "Synonym of Rhinogobius similis Gill 1859",
+        "recordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=18989",
+        "catalogVersion": "Online version updated 2026-08-13"
+      },
+      "ncbiTaxonomy": {
+        "currentName": "Rhinogobius similis Gill, 1859",
+        "taxonId": 1263952,
+        "otherName": "heterotypic synonym Rhinogobius giurinus (Rutter, 1897)",
+        "recordUrl": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1263952&lvl=0",
+        "authorityCaveat": "NCBI states that its Taxonomy database is not an authoritative nomenclatural source."
+      },
+      "catalogueOfLifeXr": {
+        "checkedOn": "2026-10-30",
+        "matchedName": "Rhinogobius giurinus (Rutter, 1897)",
+        "matchedStatus": "ACCEPTED",
+        "usageKey": "4S8Z9",
+        "recordUrl": "https://api.gbif.org/v2/species/match?scientificName=Rhinogobius%20giurinus&checklistKey=7ddf754f-d193-4cc9-b351-99906754a03b"
+      },
+      "disposition": "Unresolved cross-authority status difference. Keep the 2018 paper's verbatim name as a historical source label; do not silently normalize it to R. similis, and do not use the authority crosswalk as specimen re-identification."
+    },
+    {
+      "sourceNameVerbatim": "Rhinogobius brunneus",
+      "catalogOfFishes": {
+        "currentStatus": "Valid as Rhinogobius brunneus (Temminck & Schlegel 1845)",
+        "recordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=18986",
+        "catalogVersion": "Online version updated 2026-08-13",
+        "indexedDistributionExcerpt": "Western Pacific: Geoje and Gadeok Islands, Korea and middle and southern Japan; localized introduced/reported areas elsewhere."
+      },
+      "paperReportedMatch": "97% CO1",
+      "disposition": "Catalog name status does not validate the reported Minalungao specimen. The indexed distribution excerpt not listing the Philippines is not evidence of absence; retain the name only as the paper's historical report pending accession/voucher review."
+    },
+    {
+      "sourceNameVerbatim": "Glossogobius bicirrhosus",
+      "catalogOfFishes": {
+        "currentStatus": "Valid as Glossogobius bicirrhosus (Weber 1894)",
+        "recordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=18731",
+        "catalogVersion": "Online version updated 2026-08-13",
+        "indexedDistributionExcerpt": "Eastern Indian Ocean and western Pacific, east to the Philippines and New Guinea."
+      },
+      "paperReportedMatch": "82% D-loop",
+      "disposition": "The source-reported marker identity is weak for species assignment. A broad published distribution and a valid name do not resolve this paper's specimen; retain as an unresolved historical candidate only."
+    },
+    {
+      "sourceNameVerbatim": "Glossogobius giuris",
+      "catalogOfFishes": {
+        "currentStatus": "Valid as Glossogobius giuris (Hamilton 1822)",
+        "recordUrl": "https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=18735",
+        "catalogVersion": "Online version updated 2026-08-13"
+      },
+      "paperReportedMatch": "87% CO1",
+      "disposition": "The source-reported marker identity is weak for species assignment. Valid nomenclatural status does not resolve the specimen; retain as an unresolved historical candidate only."
+    }
+  ],
+  "sequenceSearch": {
+    "provider": "NCBI E-utilities",
+    "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+    "searchedOn": "2026-12-02",
+    "results": [
+      {
+        "id": "nuccore-locality-all",
+        "database": "nuccore",
+        "query": "Minalungao[All Fields]",
+        "count": 1,
+        "returnedUids": ["2755088876"],
+        "rawResponse": {
+          "path": "raw/minalungao-goby-ncbi-link-check-20261202/nuccore-minalungao-all.json",
+          "sha256": "d9cbb67166b6c551e80bd7ec4afd9f3a5289cab59c409cb086c8589a9faa6d63"
+        }
+      },
+      {
+        "id": "nuccore-fish-locality",
+        "database": "nuccore",
+        "query": "Minalungao[All Fields] AND (Actinopterygii[Organism] OR Gobiidae[Organism])",
+        "count": 0,
+        "returnedUids": [],
+        "rawResponse": {
+          "path": "raw/minalungao-goby-ncbi-link-check-20261202/nuccore-minalungao-fish.json",
+          "sha256": "951590190e339ed024c7cb768df282ae222e86c58debc37a9d7d0d2b17694017"
+        }
+      },
+      {
+        "id": "nuccore-name-rhinogobius-giurinus",
+        "database": "nuccore",
+        "query": "Minalungao[All Fields] AND \"Rhinogobius giurinus\"[Organism]",
+        "count": 0,
+        "returnedUids": [],
+        "rawResponse": {
+          "path": "raw/minalungao-goby-ncbi-link-check-20261202/nuccore-rhinogobius-giurinus-location.json",
+          "sha256": "85b2020d91526dc64b0bf82dbab79296eeca146708ad33f9f77cec14a550769b"
+        }
+      },
+      {
+        "id": "nuccore-name-rhinogobius-similis",
+        "database": "nuccore",
+        "query": "Minalungao[All Fields] AND \"Rhinogobius similis\"[Organism]",
+        "count": 0,
+        "returnedUids": [],
+        "rawResponse": {
+          "path": "raw/minalungao-goby-ncbi-link-check-20261202/nuccore-rhinogobius-similis-location.json",
+          "sha256": "61db6c8de8a515ebc0beba19461be49c04f5bc1bf9ee6a03362c1a56b71a8af2"
+        }
+      },
+      {
+        "id": "nuccore-name-rhinogobius-brunneus",
+        "database": "nuccore",
+        "query": "Minalungao[All Fields] AND \"Rhinogobius brunneus\"[Organism]",
+        "count": 0,
+        "returnedUids": [],
+        "rawResponse": {
+          "path": "raw/minalungao-goby-ncbi-link-check-20261202/nuccore-rhinogobius-brunneus-location.json",
+          "sha256": "c3274270a0febb8355ab818856b6edfcfd3701251d0eea6137f65bdada0607c5"
+        }
+      },
+      {
+        "id": "nuccore-name-glossogobius-bicirrhosus",
+        "database": "nuccore",
+        "query": "Minalungao[All Fields] AND \"Glossogobius bicirrhosus\"[Organism]",
+        "count": 0,
+        "returnedUids": [],
+        "rawResponse": {
+          "path": "raw/minalungao-goby-ncbi-link-check-20261202/nuccore-glossogobius-bicirrhosus-location.json",
+          "sha256": "27f37d7c2186082700f0a5468077dda19ad0b57977ead27e612086eff5b8a0e5"
+        }
+      },
+      {
+        "id": "nuccore-name-glossogobius-giuris",
+        "database": "nuccore",
+        "query": "Minalungao[All Fields] AND \"Glossogobius giuris\"[Organism]",
+        "count": 0,
+        "returnedUids": [],
+        "rawResponse": {
+          "path": "raw/minalungao-goby-ncbi-link-check-20261202/nuccore-glossogobius-giuris-location.json",
+          "sha256": "1b5bc687036b37691c7a84cc0a731a3c27fb43e9f28b7fdeb38cca2a8bb60bae"
+        }
+      },
+      {
+        "id": "bioproject-locality-fish",
+        "database": "bioproject",
+        "query": "Minalungao[All Fields] AND fish[All Fields]",
+        "count": 0,
+        "returnedUids": [],
+        "rawResponse": {
+          "path": "raw/minalungao-goby-ncbi-link-check-20261202/bioproject-minalungao-fish.json",
+          "sha256": "9b836ec3e5c0db7a398b35205ddd7c3d4e648c1619751b451e2293fd4f882d1a"
+        }
+      },
+      {
+        "id": "sra-locality-fish",
+        "database": "sra",
+        "query": "Minalungao[All Fields] AND fish[All Fields]",
+        "count": 0,
+        "returnedUids": [],
+        "rawResponse": {
+          "path": "raw/minalungao-goby-ncbi-link-check-20261202/sra-minalungao-fish.json",
+          "sha256": "9b836ec3e5c0db7a398b35205ddd7c3d4e648c1619751b451e2293fd4f882d1a"
+        }
+      }
+    ],
+    "onlyLocalityWideHit": {
+      "uid": "2755088876",
+      "accession": "PP568447.1",
+      "scientificName": "Bactrocera ochroma",
+      "specimenVoucher": "UHIM.ms08372",
+      "locality": "Philippines: Luzon, Nueva Ecija, Minalungao",
+      "coordinates": "15.3073 N 121.122 E",
+      "collectionDate": "2015-06-06",
+      "recordUrl": "https://www.ncbi.nlm.nih.gov/nuccore/PP568447.1",
+      "rawSummary": {
+        "path": "raw/minalungao-goby-ncbi-link-check-20261202/nuccore-minalungao-hit-esummary.json",
+        "sha256": "e1d299bf3b991f0d5d9ffff4d9347892e9d2bf624ec0a0d12dbea5c870c1b4c8"
+      },
+      "rawRecord": {
+        "path": "raw/minalungao-goby-ncbi-link-check-20261202/nuccore-minalungao-hit-record.gb.txt",
+        "sha256": "1cee79d8b513757d7f1c456cd5603771147e4f692e2e13c668c47a380d10ee4c"
+      },
+      "classification": "Insect COI barcode. It is not fish, not a Minalungao goby sequence, and not a fish-voucher crosswalk."
+    }
+  },
+  "decision": {
+    "nameHandling": "Preserve all names exactly as reported in the 2018 source. Record the current Catalog/NCBI synonym treatment for R. giurinus alongside the conflicting COL XR result; do not silently rename or select an authority as a specimen determination.",
+    "sequenceHandling": "No public NCBI fish nucleotide, SRA or BioProject record was found by the bounded Minalungao/fish queries. The lone locality-wide nucleotide hit is an insect. The search is not proof that unpublished, differently indexed, private or elsewhere-deposited fish sequences do not exist.",
+    "publication": "No species checklist entry, occurrence, current presence, abundance, geometry, diet, catchability, safety claim, image, or app row is approved."
+  },
+  "disposition": {
+    "sourceReportedTaxaCrosschecked": 4,
+    "authorityConflictRetained": true,
+    "ncbiFishSequenceRecordsLocated": 0,
+    "unrelatedLocalitySequenceRecordsFound": 1,
+    "sequenceToSampleCrosswalkLocated": false,
+    "acceptedNamesAssigned": 0,
+    "occurrenceRowsAdded": 0,
+    "coordinatesCopiedToApp": 0,
+    "imagesAdded": 0,
+    "publicationApproval": false,
+    "regionThreeCoverageCompletion": false
+  },
+  "nextAction": "Seek the 2018 authors' original voucher identifiers and per-sample sequence accessions or chromatograms, and ask whether the two low-identity BLAST assignments were re-evaluated. Keep the watercourse-name crosswalk and publication status open."
+}
