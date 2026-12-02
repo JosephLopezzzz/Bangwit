@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "calabarzon-bucal-jomalig-geonames-locality-screen-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L1",
+  "regionId": "0400000000",
+  "status": "approximate-GeoNames-Bucal-River-point-near-Jomalig-Bukal;identity-with-Quezon-advisory-and-77sqkm-basin-unresolved;research-only",
+  "question": "Does the GeoNames Bucal River point near Jomalig resolve the relationship between Quezon advisory “Bucal (Lalangan)” and DPWH/JICA “Bucal (Lalangnan)”?",
+  "waterbodyId": "ph-wb-bucal-lalangnan-principal-basin-4a",
+  "sourceIds": [
+    "geonames-quezon-bucal-river-jomalig-point",
+    "nominatim-quezon-bucal-jomalig-reverse-screen",
+    "quezon-provincial-jomalig-bukal-locality-profile",
+    "quezon-pdrrmo-2026-flood-advisory-14-watercourses",
+    "dpwh-2022-principal-river-basins-annex-d2",
+    "jica-dpwh-2004-principal-rivers-supporting-report-annexes"
+  ],
+  "inputs": [
+    "data/research/philippines/calabarzon-scope.json",
+    "data/research/philippines/sources.json",
+    "data/research/philippines/calabarzon-quezon-bucal-lalangan-advisory-variant-review-20261101.json",
+    "data/research/philippines/national/reviews/calabarzon-quezon-bucal-lalangnan-jica-basin-history-review-20261123.json",
+    "data/research/philippines/national/reviews/calabarzon-region-only-leads-osm-route-candidate-screen-20261118.json"
+  ],
+  "snapshotHashes": {
+    "scope": "0c327893f8a0540846d8bcd78b38a3df17176e064939fd9e3b5c031367245ec3",
+    "sourceRegistryBeforeReview": "b75362740daf06a8026e2099109fc09c811338e142899d8442f29f002fb1c24e",
+    "sourceRegistry": "b2d48609b2a472b6b43e0610cffa10b43a59f7b2d528000484b29a627f06bdd6",
+    "advisoryVariantReview": "39ea48ee5dca12f30e13a87cba2489cabbf119b26d5ee0c5b7468e729aab2567",
+    "basinHistoryReview": "0bda676f869ff253e0802e001207cef87a618db829ac49524319292be0471888",
+    "priorOsmRouteScreen": "db65be7bf2004dab341736e18e52e932b678a3755a791259171abce34b2b349c"
+  },
+  "method": "Reviewed the official GeoNames Quezon Province full-text result table at startRow=2200, then reverse-geocoded its Bucal River approximate point through Nominatim at zoom levels 13, 16, and 18. Opened the Provincial Government of Quezon locality page for Jomalig. Compared these point/locality hints with the already reviewed Quezon advisory, DPWH 2022 Annex D-2, and JICA/DPWH historical basin register. No feature-detail page, river line, basin polygon, or exact advisory crosswalk was obtained.",
+  "findings": [
+    {
+      "sourceId": "geonames-quezon-bucal-river-jomalig-point",
+      "locator": "GeoNames Quezon Province full-text search result, row 2250.",
+      "finding": "The result lists “Bucal River” as feature class stream at approximate coordinates 14.685571, 122.414232, grouped under Quezon, Calabarzon. It is a single gazetteer point, not a channel line; the exact feature-detail page was not retrieved."
+    },
+    {
+      "sourceId": "nominatim-quezon-bucal-jomalig-reverse-screen",
+      "locator": "Nominatim reverse queries for the GeoNames point at zoom 13, 16, and 18; checked 2026-12-02.",
+      "finding": "At zoom 13, Nominatim returned the OSM Jomalig administrative relation (relation 2809054). At zooms 16 and 18, it returned the nearby Kanaway to Bukal Road object in Petisan, Bukal, Jomalig (way 212399775), whose returned location is about 627 m from the input GeoNames point. These are reverse-geocoder context results, not the point's exact barangay determination or a river route."
+    },
+    {
+      "sourceId": "quezon-provincial-jomalig-bukal-locality-profile",
+      "locator": "Municipality of Jomalig profile; land area and Barangays sections.",
+      "finding": "The Provincial Government page lists Jomalig's land area as 5,170 hectares and names Bukal among its five barangays. It does not name or map a Bucal River and does not connect the GeoNames point, advisory label, or basin to Barangay Bukal."
+    },
+    {
+      "sourceId": "quezon-pdrrmo-2026-flood-advisory-14-watercourses",
+      "locator": "General Flood Advisory No. 14, 7 August 2026.",
+      "finding": "The advisory lists “Bucal (Lalangan)” within its Quezon watercourse list but gives no municipality, barangay, coordinates, or route for that label."
+    },
+    {
+      "sourceId": "dpwh-2022-principal-river-basins-annex-d2",
+      "locator": "Department Order No. 47, s. 2022, Annex D-2, row 100.",
+      "finding": "The DPWH list records regional “Bucal (Lalangnan)” under Region IV-A with a reported 77 sq km area. The area/name row does not provide a municipality or link to the GeoNames point or advisory label."
+    },
+    {
+      "sourceId": "jica-dpwh-2004-principal-rivers-supporting-report-annexes",
+      "locator": "2004 report, Annex 4, code 4105.",
+      "finding": "The historical register gives Bucal (Lalangnan) code 4105 and a reported drainage area of 77 sq km. This corroborates the historical basin entry, not the Jomalig stream point or Quezon advisory crosswalk."
+    }
+  ],
+  "candidateAssessment": {
+    "geonamesFeature": "Bucal River, single approximate point at 14.685571, 122.414232; generic short name.",
+    "localityHint": "Possibly in or near Jomalig and the Bukal locality based on reverse-geocoder context, but the geocoder returned a nearby road object and its OSM administrative relation rather than an exact Barangay Bukal boundary determination.",
+    "nameRelationship": "The common “Bucal” string alone does not establish that this GeoNames stream is the advisory’s Bucal (Lalangan) or the DPWH/JICA Bucal (Lalangnan) principal basin.",
+    "disposition": "Keep as a separate, unassigned research candidate. Do not merge it into the 77 sq km basin, add a municipality-code assignment, or promote its point as public geometry."
+  },
+  "counts": {
+    "waterbodyResearchLeadsBefore": 164,
+    "waterbodyResearchLeadsAfter": 164,
+    "scopeRowsChanged": 0,
+    "municipalityCodeAssignments": 0,
+    "geometryValidated": 0,
+    "fishAssertionsAdded": 0,
+    "publicRecordsAdmitted": 0,
+    "publicationApproval": false,
+    "scopeFrozen": false
+  },
+  "nonClaims": [
+    "No exact Barangay Bukal point-in-polygon check or legally authoritative boundary determination was performed.",
+    "The nearby road returned by reverse geocoding is not the Bucal River location.",
+    "No route or catchment geometry is inferred from a gazetteer point, road, place name, reported basin area, or municipal land area.",
+    "No identity or alias relationship is established among the GeoNames stream, Quezon advisory label, and DPWH/JICA basin.",
+    "No fish presence or absence, species list, water quality, current safety condition, access permission, or fishing rule is established."
+  ],
+  "decision": "Record the GeoNames point as a separate approximate Bucal River discovery candidate near Jomalig. The municipal/barangay name context is useful for follow-up, but it does not resolve the name relationship or the 77 sq km basin. Retain the existing DPWH/JICA basin record and Quezon advisory variant without merging them; add no scope, geometry, fish, or public-app row.",
+  "nextAction": "Before admitting any Jomalig Bucal feature, seek an independently sourced channel line or site-resolved fish survey that names the waterbody and exact locality. Continue the Luzon rollout from the active regional queue; do not use the GeoNames point to fill the basin crosswalk.",
+  "snapshotRefreshNote": "This is a new source-resolution review; upstream scope and prior basin/advisory reviews were hashed as read-only inputs."
+}
