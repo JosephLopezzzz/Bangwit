@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-clsu-2012-goby-thesis-abstract-integrity-followup-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "sourceId": "clsu-daquigan-central-luzon-goby-thesis-2012",
+  "status": "official-indexed-abstract-rechecked;internal-pcr-rflp-length-inconsistency;author-and-taxon-bounded-sequence-search-no-matches;full-thesis-unavailable;research-only",
+  "question": "Does the accessible institutional thesis abstract provide internally consistent PCR-RFLP fragment lengths, and can its reported goby labels be linked to publicly indexed sequence records?",
+  "sourceAccess": {
+    "record": "The official CLSU CVSM Research and Publications page exposes a dynamic Student Thesis section. Its indexed result contains this 2012 thesis metadata and abstract; direct page text extraction still does not expose the individual record.",
+    "manuscriptRetrieved": false,
+    "itemSpecificReuseTermsFound": false,
+    "notes": "This is an abstract-level integrity review only. No thesis manuscript, gel image, laboratory worksheet, sample table, voucher, or sequence record linked to this study was retrieved."
+  },
+  "abstractMeasurementsAsIndexed": {
+    "reportedPcrProductLengthBp": 250,
+    "reportedRestrictionFragmentLengthsBp": {
+      "HhaI": [
+        { "sourceTaxonLabel": "Acentrogobius puntang or Exyrias puntang", "lengthBp": 500 },
+        { "sourceTaxonLabel": "Stenogobius ngenivittatus", "lengthBp": 510 },
+        { "sourceTaxonLabel": "Glossogobius aureus", "lengthBp": 400 }
+      ],
+      "Hinf1": [
+        { "sourceTaxonLabel": "Acentrogobius puntang or Exyrias puntang", "resultAsIndexed": "not digested" },
+        { "sourceTaxonLabel": "Stenogobius genivittatus", "lengthBp": 550 },
+        { "sourceTaxonLabel": "Glossogobius aureus", "lengthBp": 300 }
+      ],
+      "Taq1": [
+        { "sourceTaxonLabel": "Acentrogobius puntang or Exyrias puntang", "lengthBp": 500 },
+        { "sourceTaxonLabel": "Stenogobius genivittatus", "lengthBp": 510 },
+        { "sourceTaxonLabel": "Glossogobius aureus", "lengthBp": 600 }
+      ]
+    },
+    "reportedStenogobiusLabelVariants": [
+      "Stenogobius genivi ttatus",
+      "Stenogobius ngenivittatus",
+      "Stenogobius genivittatus"
+    ]
+  },
+  "integrityAssessment": {
+    "finding": "The indexed abstract says the PCR product was 250 bp but reports individual restriction-fragment lengths of 300–600 bp. A restriction fragment from that same amplicon cannot be longer than the original 250 bp molecule as written.",
+    "classification": "unresolved source-text or measurement inconsistency",
+    "possibleExplanationsNotDistinguishedByAvailableEvidence": [
+      "abstract transcription or typesetting error",
+      "a reported product length or fragment length is incorrect",
+      "the values describe different products or units than the abstract wording indicates"
+    ],
+    "limit": "The indexed abstract alone cannot identify which value or wording is wrong. This flags the reported PCR-RFLP confirmation as unauditable from the abstract; it does not establish that the underlying thesis experiments were invalid."
+  },
+  "sequenceSearch": {
+    "database": "NCBI Nucleotide via E-utilities esearch",
+    "checkedOn": "2026-12-02",
+    "queries": [
+      { "term": "Daquigan[Author] AND goby[All Fields]", "resultCount": 0 },
+      { "term": "Daquigan[Author] AND Gobiidae[Organism]", "resultCount": 0 },
+      { "term": "Daquigan[Author] AND (Acentrogobius[Organism] OR Exyrias[Organism] OR Stenogobius[Organism] OR Glossogobius[Organism])", "resultCount": 0 },
+      { "term": "Daquigan[All Fields] AND goby[All Fields]", "resultCount": 0 }
+    ],
+    "broadAuthorQuery": {
+      "term": "Daquigan[Author]",
+      "resultCount": 33,
+      "interpretation": "The broad author-only result is not taxon- or study-specific and was not treated as evidence for this thesis."
+    },
+    "interpretation": "No matching records were returned by these bounded author-and-goby/taxon queries. This is not proof that no relevant sequence exists under another author string, organism annotation, database, or unindexed thesis supplement."
+  },
+  "localityAndTaxonomyLimits": [
+    "The source's first label remains an unresolved alternative between Acentrogobius puntang and Exyrias puntang; no specimen-level identity is admitted.",
+    "Preserve the three Stenogobius spellings as source-text variants. Do not silently correct them or infer that any spelling identifies a sampled specimen.",
+    "The abstract gives no waterbody names, sample-to-province assignments, collection dates, station coordinates, sample identifiers, vouchers, or sequence accessions.",
+    "The thesis year is not a verified sampling year. The seven-province statement is broad study scope, not a province-by-species occurrence matrix."
+  ],
+  "disposition": {
+    "researchSourceRegistered": true,
+    "taxonomicCrosswalksChanged": 0,
+    "speciesAssertionsAdded": 0,
+    "provinceSpeciesAssignmentsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "waterbodyRowsAdded": 0,
+    "sequenceRecordsAdded": 0,
+    "coordinatesCopied": 0,
+    "geometryAdded": false,
+    "photosCopiedOrApproved": 0,
+    "publicAppRowsAdded": 0,
+    "publicationApproval": false,
+    "centralLuzonCoverageCompletion": false
+  },
+  "nextAction": "Keep the thesis as an abstract-only discovery lead and do not use its PCR-RFLP statements as verified molecular identifications until the manuscript or primary lab/sequence records can resolve the length mismatch. Prioritize independently accessible, site-resolved freshwater surveys with traceable methods and reuse terms; Central Luzon and Luzon remain incomplete.",
+  "sources": [
+    {
+      "url": "https://clsucvsm.edu.ph/research-and-publications",
+      "supports": "Official CLSU CVSM page and its indexed Student Thesis abstract, including the 250 bp PCR product statement, reported restriction-fragment lengths, source-name variants, and seven-province study wording."
+    },
+    {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nuccore&term=Daquigan%5BAuthor%5D%20AND%20goby%5BAll%20Fields%5D&retmode=json",
+      "supports": "Dated bounded NCBI Nucleotide query result; zero matches for this author-plus-goby query on 2026-12-02."
+    }
+  ]
+}
