@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-tarlac-new-clark-city-adb-freshwater-assessment-review-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "province": "Tarlac",
+  "waterbodyNames": [
+    "Bangut River",
+    "Cutcut River",
+    "Maruglu Creek"
+  ],
+  "status": "full-adb-hosted-report-retrieved;freshwater-fish-survey-reported;table-total-conflict;strict-copyright-notice;research-only",
+  "question": "Does the full New Clark City biodiversity assessment provide independent site-resolved freshwater fish evidence relevant to the Central Luzon review, and can its tables or imagery be reused?",
+  "sourceIds": [
+    "adb-2019-new-clark-city-biodiversity-assessment"
+  ],
+  "inputs": [
+    "data/research/philippines/national/reviews/central-luzon-tarlac-kamanawan-isip-skyblue-eis-summary-screen-20261130.json"
+  ],
+  "method": {
+    "scope": "Reviewed the ADB-hosted 269-page final report's freshwater-ecology methods, station descriptions, fish-results narrative and count-table totals, publication metadata, and rights notice. No report PDF, table, figure, coordinate, photograph, or complete species list was retained or reproduced.",
+    "access": "The official ADB project page returned HTTP 403 in this review interface. The ADB-hosted direct PDF was retrieved and the report sections relevant to freshwater fish were reviewed. The report is dated July 2019 and is credited to Pro-Seeds Development Association, Inc., prepared for ADB.",
+    "reuse": "The report's copyright page says all rights are reserved and that no section or element may be reproduced, electronically stored, or transmitted without written permission from Pro-Seeds Development Association, Inc. No permission or separate data license was located. This review records concise attributed findings only; it does not copy the report's table, full taxon roster, fish photographs, station coordinates, or other report elements."
+  },
+  "evidence": [
+    {
+      "kind": "freshwater-site-scope",
+      "sourceReportedEvidence": "The freshwater assessment describes nine stations across Bangut River and Cutcut River, with one station on Maruglu Creek; the report describes Maruglu Creek as a tributary to Cutcut River. The stations are associated with barangays in Capas, Tarlac.",
+      "limitation": "These are source-reported station and hydronym relationships, not independently verified stream geometry or legal waterbody boundaries. This report does not establish a name crosswalk from Bangut, Cutcut, or Maruglu to Kamanawan Creek, Isip Creek, or Lucong River in the separate 2023 Sky Blue public EIS. Keep the two source scopes distinct."
+    },
+    {
+      "kind": "fish-method-and-identification",
+      "sourceReportedEvidence": "The report says fish were collected with seine nets, some identified in situ and returned alive, and a minimal set of difficult-to-identify specimens preserved in 70% ethyl alcohol for laboratory identification. Interviews using a photo guide were also used to identify fish not captured by the study methods.",
+      "limitation": "The report's methods mix direct captures and interview/photo-guide identification. The station-by-taxon table alone does not supply voucher catalog numbers or a per-taxon diagnostic record. Fish-specific collection dates were not established in this bounded review."
+    },
+    {
+      "kind": "internal-count-reconciliation",
+      "sourceReportedEvidence": "The narrative reports 934 fish individuals across nine stations. The printed station totals and the sum of its taxon rows each reconcile to 839, a difference of 95 from the narrative total.",
+      "limitation": "This is an arithmetic discrepancy calculated from the report's printed table; it does not determine which total is correct. Do not use either abundance total as a validated quantity until the authors or an independent data file resolve it. The complete table is not reproduced here."
+    },
+    {
+      "kind": "taxon-summary",
+      "sourceReportedEvidence": "The report describes a 12-taxon fish table and classifies its entries in aggregate as three Philippine-endemic, two native, and seven introduced taxa.",
+      "limitation": "The source's full roster and status labels were not copied into Bangwit. Names and status require independent taxonomy, provenance, and current status review before any app use. This report does not establish current presence, catchability, legality, safety, diet, or bait advice."
+    }
+  ],
+  "decision": {
+    "waterbodyScopeLeadsAdded": 3,
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "geometryAdded": false,
+    "imagesAdded": 0,
+    "publicProjectionAdded": false,
+    "publicationApproval": false,
+    "decisionText": "Retain the ADB assessment as a source-attributed, research-only survey lead for the named Capas freshwater systems. Hold any species roster and counts from app admission because the report's count totals conflict and its reproduction terms are restrictive. Seek a permissions-compatible primary dataset or written permission before using the list, tables, station details, or photos."
+  },
+  "nextActions": [
+    "Search for a separate openly licensed publication or dataset from the same Capas field survey and verify whether it reproduces or corrects the 95-individual discrepancy.",
+    "Keep Bangut, Cutcut, and Maruglu separate from Kamanawan, Isip, and Lucong until an independent name/location crosswalk is found.",
+    "Do not extract or use the report's fish photographs. Source future species artwork from independently licensed images or commissioned illustrations, with taxon-specific review."
+  ],
+  "sources": [
+    {
+      "sourceId": "adb-2019-new-clark-city-biodiversity-assessment",
+      "url": "https://www.adb.org/sites/default/files/project-documents/50159/50159-001-tacr-en_1.pdf",
+      "supports": "Report identity and July 2019 date; freshwater fish methods; named river/creek station scope; aggregate 12-taxon summary; count conflict; strict copyright notice."
+    },
+    {
+      "sourceId": "emb-sky-blue-new-clark-city-eis-public-summary-2023",
+      "url": "https://eia.emb.gov.ph/wp-content/uploads/2023/08/Sky-Blue-Golf-ESP-English.pdf",
+      "supports": "Separate project-summary scope naming Kamanawan Creek, Isip Creek, and downstream Lucong River; no crosswalk to the ADB report's river names was found."
+    }
+  ]
+}
