@@ -8,7 +8,13 @@ const researchRoot = "data/research/philippines";
 const manifestPath = `${researchRoot}/luzon-completion-manifest.json`;
 const sourcesPath = `${researchRoot}/sources.json`;
 const reviewsRoot = `${researchRoot}/national/reviews`;
-const outputPath = `${reviewsRoot}/luzon-evidence-index-20261202.json`;
+const outputManifest = JSON.parse(readFileSync(path.join(root, manifestPath), "utf8"));
+const outputAbsolutePath = path.resolve(root, process.argv[2] ?? outputManifest.evidenceAuditIndex);
+const outputRelativePath = path.relative(root, outputAbsolutePath);
+if (outputRelativePath.startsWith("..") || path.isAbsolute(outputRelativePath)) {
+  throw new Error("Audit output path must stay inside the repository.");
+}
+const outputPath = outputRelativePath.replaceAll("\\", "/");
 const rawRoot = path.resolve(root, researchRoot, "raw");
 const slash = (value) => value.replaceAll("\\", "/");
 
