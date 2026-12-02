@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "region05-manapao-rhinogobius-sequence-crosscheck-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L7",
+  "regionId": "0500000000",
+  "regionName": "Bicol Region (Region V)",
+  "sourceIds": [
+    "ncbi-genbank-bold-minalungao-goby-sequence-crosswalk-20261202",
+    "bold-minalungao-goby-bounded-philippines-query-20261202",
+    "gbif-insdc-sequences-lake-danao-albay-records",
+    "gbif-ibol-lake-danao-barcode-records",
+    "nfrdi-2025-lake-buhi-manapao-sinarapan-assessment-summary"
+  ],
+  "relatedReviews": [
+    "national-bicol-danao-lakelets-sequence-source-review-20261030.json",
+    "national/reviews/central-luzon-minalungao-goby-bold-genbank-locality-crosscheck-20261202.json"
+  ],
+  "status": "manapao-sequence-linked-goby-candidates;three-accession-voucher-crosswalk;duplicate-feeds-deduplicated;research-only",
+  "question": "Do public sequence and occurrence archives contain distinct accession and voucher records linked to Manapao Lake, Buhi, Camarines Sur, and are any of them independently verified at species level for Bangwit?",
+  "scope": {
+    "included": "Three GenBank accessions whose source metadata names Manapao Lake, Buhi, Camarines Sur; their BOLD/iBOL and GBIF/INSDC mirror records; accession, voucher, submitted name, date and source-reported coordinate crosswalk.",
+    "excluded": "A complete Lake Manapao or Lake Buhi checklist, other lakelets and rivers, current presence, abundance, population status, independent taxonomic re-identification, catchability, legal status, safety, diet, image selection, and public app publication."
+  },
+  "method": {
+    "genbank": "On 2026-12-02, reviewed only the metadata qualifiers for PX381186.1, PX381187.1 and PX381188.1 in the previously downloaded NCBI GenBank flatfile. Cross-checked organism label, specimen_voucher, geo_loc_name, lat_lon and collection_date. Sequence strings remain in ignored local research storage and are not copied into this review.",
+    "bold": "Matched each GenBank accession to the BOLD document row by insdc_acs and process ID. BOLD labels these rows Rhinogobius similis and assigns BIN BOLD:AAI0449; the BOLD occurrence feed is a linked representation of the same sample, not an independent specimen identification.",
+    "gbif": "Queried the public GBIF Occurrence Search API for each accession using q and catalogNumber, then retrieved the six returned GBIF occurrence records by gbifID. Exact free-text q returned one INSDC row and one iBOL/BOLD mirror per accession; catalogNumber returned zero because the accession is in occurrenceID while catalogNumber contains the voucher code. Direct record metadata was compared by occurrenceID, catalogNumber, datasetKey, scientificName, coordinates, date, reference URL and license.",
+    "crossReview": "Compared the Manapao accessions with the existing Lake Danao, Polangui sequence review. The Danao review covers 14 Rhinogobius similis sample rows (PX381172-PX381185); these three later accessions have Manapao voucher codes and a separate source locality, and were not folded into the Danao lakelet records.",
+    "rawSnapshot": {
+      "directory": "raw/minalungao-goby-bold-link-check-20261202",
+      "files": [
+        {
+          "path": "ncbi-genbank-bold-linked-goby-records.gb",
+          "sha256": "17266159c38a36f5a69d45a650aa501d252734b6d01fa88a4b9661c3402b7f55",
+          "bytes": 64676,
+          "containsSequenceStrings": true
+        },
+        {
+          "path": "rhinogobius-similis-documents.jsonl",
+          "sha256": "0776ede7059f50fc089ec7b131c0c2179681134d33c9a24fb5555169d4b31788",
+          "bytes": 52999,
+          "containsSequenceStrings": true
+        },
+        {
+          "path": "gbif-manapao-accession-mirror-check.json",
+          "sha256": "1605fd723e95ddfbdbf6db5eef9a09b9a8edc115150de9b4fe948d9234c37652",
+          "bytes": 60655,
+          "containsSequenceStrings": false
+        }
+      ]
+    },
+    "limitations": [
+      "GenBank and GBIF/BOLD/iBOL records are linked archives of the same accession/sample identifiers, not independent biological collections.",
+      "The coordinates are identical across the three accessions, have no reported coordinate uncertainty, and do not establish exact stations or an official Lake Manapao polygon.",
+      "NCBI describes the source publication as Unpublished. No full manuscript, voucher repository, diagnostic morphology, identification method or independent taxonomic review was located for these specimens.",
+      "The GBIF API results reflect public records indexed at retrieval time; nonmatches in a specific parameter are not evidence of regional absence.",
+      "The NFRDI Lake Buhi/Manapao sinarapan assessment is a separate taxon/evidence line and does not verify these Rhinogobius samples."
+    ]
+  },
+  "findings": {
+    "sampleCrosswalk": [
+      {
+        "submittedName": "Rhinogobius similis",
+        "accession": "PX381186.1",
+        "voucherCode": "47B_Manapao",
+        "boldProcessId": "GBAAH9729-25",
+        "boldBin": "BOLD:AAI0449",
+        "gbifInsdcId": "6190136668",
+        "gbifIbolId": "5900150644",
+        "sourceReportedLocality": "Philippines: Camarines Sur, Buhi, Manapao Lake",
+        "sourceReportedCollectionDate": "2024-08-08",
+        "sourceReportedCoordinate": { "latitude": 13.414, "longitude": 123.481, "uncertaintyMeters": null }
+      },
+      {
+        "submittedName": "Rhinogobius similis",
+        "accession": "PX381187.1",
+        "voucherCode": "81B_Manapao",
+        "boldProcessId": "GBAAH9778-25",
+        "boldBin": "BOLD:AAI0449",
+        "gbifInsdcId": "6190049381",
+        "gbifIbolId": "5899491329",
+        "sourceReportedLocality": "Philippines: Camarines Sur, Buhi, Manapao Lake",
+        "sourceReportedCollectionDate": "2024-08-08",
+        "sourceReportedCoordinate": { "latitude": 13.414, "longitude": 123.481, "uncertaintyMeters": null }
+      },
+      {
+        "submittedName": "Rhinogobius similis",
+        "accession": "PX381188.1",
+        "voucherCode": "84B_1_Manapao",
+        "boldProcessId": "GBAAH9760-25",
+        "boldBin": "BOLD:AAI0449",
+        "gbifInsdcId": "6190141226",
+        "gbifIbolId": "5900166601",
+        "sourceReportedLocality": "Philippines: Camarines Sur, Buhi, Manapao Lake",
+        "sourceReportedCollectionDate": "2024-08-08",
+        "sourceReportedCoordinate": { "latitude": 13.414, "longitude": 123.481, "uncertaintyMeters": null }
+      }
+    ],
+    "distinctAccessionVoucherLabels": 3,
+    "independentBiologicalIndividualsConfirmed": 0,
+    "archiveOccurrenceRows": 6,
+    "archiveOccurrenceRowsByFeed": {
+      "enaInscd": 3,
+      "ibolBold": 3
+    },
+    "catalogNumberVsAccession": "GBIF catalogNumber searches returned zero for the three accession strings. Exact free-text searches returned two archive rows per accession because the accession is indexed as occurrenceID and the matching sample also has a linked BOLD/iBOL row. The accession string must not be treated as the catalogNumber or as two fish samples.",
+    "sampleCountInterpretation": "Three different voucher codes and accessions are represented. Public archive metadata does not establish whether all three are biologically independent individual fish, so this review confirms three distinct accession/voucher labels only.",
+    "speciesInterpretation": "All archives report or reproduce the name Rhinogobius similis/BOLD:AAI0449 for the same three accession/voucher labels. This is a source-submitted sequence-linked candidate, not an independent expert re-identification or an accepted Bangwit species determination.",
+    "localityInterpretation": "The source metadata explicitly names Manapao Lake, Buhi, Camarines Sur, and reports one identical coordinate for all three vouchers. Null coordinate uncertainty means the point is not a surveyed station or a precise lake boundary."
+  },
+  "rights": {
+    "metadata": "Attribute NCBI GenBank accessions and the linked BOLD records; cite the source dataset DOI for GBIF-mediated records. The dataset license shown on the GBIF records is CC BY 4.0, but it does not authorize unreviewed scientific claims or turn mirrored rows into independent samples.",
+    "raw": "GenBank and BOLD raw files containing DNA sequence strings stay in ignored local storage and are not committed or republished.",
+    "content": "No sequence, image, occurrence assertion, distribution claim or derived species fact is approved for public Bangwit use by this review.",
+    "publicationApproval": false
+  },
+  "disposition": {
+    "sampleLabelsCrosswalked": 3,
+    "distinctCandidateSpecies": 1,
+    "mirroredFeedRowsDeduplicated": 3,
+    "publicSpeciesRowsAdded": 0,
+    "publicOccurrenceRowsAdded": 0,
+    "coordinatesAddedToApp": 0,
+    "geometryAdded": false,
+    "imagesCopiedOrApproved": 0,
+    "dietOrPredationClaimsAdded": 0,
+    "legalOrSafetyClaimsAdded": 0,
+    "publicationApproval": false,
+    "regionFiveCoverageComplete": false,
+    "reason": "The three accessions are valuable locality leads, but all share a point with no stated uncertainty, the source study is marked unpublished, and voucher repository, identification method and independent taxonomic validation were not established. GBIF/BOLD feed rows mirror the same accession/voucher labels; biological independence is not confirmed."
+  },
+  "nextAction": "Continue Region V inland-water screening by named waterbody, keeping Lake Buhi, Manapao Lake, Katugday Lake, Danao Lake, rivers and estuaries separate. Seek the underlying Bicol University SIBA-LADA report, voucher-catalogue details and identification methods; add no public checklist rows until source and rights review are complete.",
+  "sources": [
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/PX381186.1",
+      "supports": "GenBank source metadata for voucher 47B_Manapao, submitted organism name, Manapao Lake locality, coordinate and 2024-08-08 collection date."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/PX381187.1",
+      "supports": "GenBank source metadata for voucher 81B_Manapao, submitted organism name, Manapao Lake locality, coordinate and 2024-08-08 collection date."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/PX381188.1",
+      "supports": "GenBank source metadata for voucher 84B_1_Manapao, submitted organism name, Manapao Lake locality, coordinate and 2024-08-08 collection date."
+    },
+    {
+      "url": "https://api.gbif.org/v1/occurrence/search?q=PX381186",
+      "supports": "Exact accession free-text query returns an ENA/INSDC row and a linked iBOL/BOLD row for voucher 47B_Manapao."
+    },
+    {
+      "url": "https://api.gbif.org/v1/occurrence/search?q=PX381187",
+      "supports": "Exact accession free-text query returns an ENA/INSDC row and a linked iBOL/BOLD row for voucher 81B_Manapao."
+    },
+    {
+      "url": "https://api.gbif.org/v1/occurrence/search?q=PX381188",
+      "supports": "Exact accession free-text query returns an ENA/INSDC row and a linked iBOL/BOLD row for voucher 84B_1_Manapao."
+    },
+    {
+      "url": "https://techdocs.gbif.org/en/openapi/v1/occurrence",
+      "supports": "GBIF Occurrence API search fields, including q, occurrenceID, and catalogNumber."
+    },
+    {
+      "url": "https://portal.boldsystems.org/record/GBAAH9729-25",
+      "supports": "BOLD cross-reference for the PX381186 sample record."
+    },
+    {
+      "url": "https://portal.boldsystems.org/record/GBAAH9778-25",
+      "supports": "BOLD cross-reference for the PX381187 sample record."
+    },
+    {
+      "url": "https://portal.boldsystems.org/record/GBAAH9760-25",
+      "supports": "BOLD cross-reference for the PX381188 sample record."
+    },
+    {
+      "url": "https://www.gbif.org/dataset/d8cd16ba-bb74-4420-821e-083f2bac17c2",
+      "supports": "GBIF-hosted INSDC Sequences source dataset for the three accession records."
+    },
+    {
+      "url": "https://www.gbif.org/dataset/040c5662-da76-4782-a48e-cdea1892d14c",
+      "supports": "GBIF-hosted iBOL dataset for the three linked BOLD barcode records."
+    },
+    {
+      "url": "https://nfrdi.da.gov.ph/2025/09/01/feature-saving-lake-buhis-sinarapan-safeguarding-biodiversity-and-local-livelihoods/",
+      "supports": "Separate NFRDI Lake Buhi/Manapao sinarapan assessment context; not identification evidence for these Rhinogobius samples."
+    }
+  ]
+}

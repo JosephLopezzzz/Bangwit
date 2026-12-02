@@ -12665,16 +12665,17 @@
         "https://doi.org/10.15468/sbmztx",
         "https://api.gbif.org/v1/dataset/d8cd16ba-bb74-4420-821e-083f2bac17c2"
       ],
-      "role": "Sequence-derived occurrence metadata with 21 sample codes labelled Danao in the Lake Danao, Polangui, Albay search window; candidate records, not a complete lake checklist or population estimate.",
-      "checkedOn": "2026-11-11",
+      "role": "Sequence-derived occurrence metadata with 21 sample codes labelled Danao in the Lake Danao, Polangui, Albay search window and three Rhinogobius similis accessions reported from Manapao Lake, Buhi, Camarines Sur; these are candidate sample records, not a complete waterbody checklist or population estimate.",
+      "checkedOn": "2026-12-02",
       "sourceYear": 2026,
-      "citation": "European Bioinformatics Institute (EMBL-EBI), GBIF Helpdesk. (2026). INSDC Sequences, Version 1.192. European Nucleotide Archive. Occurrence dataset https://doi.org/10.15468/sbmztx, metadata accessed through GBIF on 2026-11-05; bounded Cagayan occurrence review accessed 2026-11-06.",
+      "citation": "European Bioinformatics Institute (EMBL-EBI), GBIF Helpdesk. (2026). INSDC Sequences, Version 1.195, published 2026-11-28. European Nucleotide Archive. Occurrence dataset https://doi.org/10.15468/sbmztx; Manapao accession cross-check accessed 2026-12-02.",
       "access": {
-        "status": "GBIF metadata and 21 Lake Danao rows were previously reviewed; a bounded northern Luzon screen found 35 distinct eel accessions across 36 coordinate-bearing rows. AB469437 is specifically reconciled as one ENA accession plus its exact-sequence BOLD/GenBank-mined feed representation, not two samples.",
+        "status": "GBIF metadata and 21 Lake Danao rows were previously reviewed; a bounded northern Luzon screen found 35 distinct eel accessions across 36 coordinate-bearing rows. AB469437 is reconciled as one ENA accession plus its exact-sequence BOLD/GenBank-mined feed representation. The 2026-12-02 follow-up crosswalked three Manapao accessions via occurrenceID; catalogNumber-only queries did not match them.",
         "reviewFiles": [
           "national-bicol-danao-lakelets-sequence-source-review-20261030.json",
           "national-freshwater-cagayan-b0380-geometry-gbif-locality-screen-20261106.json",
-          "national-freshwater-cagayan-anguilla-luzonensis-ab469437-feed-duplicate-crosswalk-20261106.json"
+          "national-freshwater-cagayan-anguilla-luzonensis-ab469437-feed-duplicate-crosswalk-20261106.json",
+          "national/reviews/region05-manapao-rhinogobius-sequence-crosscheck-20261202.json"
         ],
         "fullTextRetrieved": false
       },
@@ -12693,7 +12694,9 @@
         "The same 21 Lake Danao sample codes also occur in the iBOL/BOLD feed; do not count those duplicate sequence feeds as 42 specimens.",
         "The adapter labels them PRESERVED_SPECIMEN, but the physical voucher repository and identification method were not verified.",
         "The Cagayan eel window contains one record duplicate across NCBI-mined and INSDC feeds; do not count it as an additional sequence accession or independent specimen.",
-        "No Mistichthys record in the Lake Danao query is not evidence of absence from the lake."
+        "No Mistichthys record in the Lake Danao query is not evidence of absence from the lake.",
+        "The three Manapao accessions PX381186-PX381188 are also represented in the iBOL/BOLD GBIF feed. Count three sample labels, not six biological samples; the accession is stored as occurrenceID, not catalogNumber.",
+        "The Manapao point (13.414, 123.481) has no reported coordinate uncertainty and does not identify exact collection stations or a surveyed lake boundary."
       ]
     },
     {
@@ -12705,16 +12708,17 @@
         "https://doi.org/10.15468/inygc6",
         "https://api.gbif.org/v1/dataset/040c5662-da76-4782-a48e-cdea1892d14c"
       ],
-      "role": "BOLD barcode records that crosswalk by sample code with 21 ENA/INSDC records in the Lake Danao, Polangui, Albay search window; BIN identifiers are not species names.",
-      "checkedOn": "2026-11-27",
+      "role": "BOLD barcode records that crosswalk by sample code with 21 ENA/INSDC records in the Lake Danao, Polangui, Albay search window and three Manapao Lake accessions; BIN identifiers are not accepted species names and the feed rows are mirrors of the same sample labels.",
+      "checkedOn": "2026-12-02",
       "sourceYear": 2026,
-      "citation": "International Barcode of Life Consortium. (2026). International Barcode of Life project (iBOL). Occurrence dataset https://doi.org/10.15468/inygc6, accessed through GBIF on 2026-10-30.",
+      "citation": "International Barcode of Life Consortium. (2026). International Barcode of Life project (iBOL). Occurrence dataset https://doi.org/10.15468/inygc6; Danao and Manapao rows checked through GBIF on 2026-12-02.",
       "access": {
-        "status": "GBIF metadata and 21 Lake Danao occurrence rows were reviewed. For those Lake Danao rows, BOLD records have BIN identifiers and genus-level context. A separate northern Luzon review crosswalked process GBMNA14387-19 to AB469437 and verified its COI fragment is an exact substring of the INSDC accession sequence.;Bataan coordinate screen includes 19 additional iBOL material records; market labels are not verified capture stations and barcode IDs are not species determinations.",
+        "status": "GBIF metadata and 21 Lake Danao occurrence rows were reviewed. For those rows, BOLD records have BIN identifiers and genus-level context. A separate northern Luzon review crosswalked process GBMNA14387-19 to AB469437 and verified its COI fragment is an exact substring of the INSDC accession sequence. The 2026-12-02 follow-up crosswalked three Manapao sample-code mirrors to INSDC; BOLD BINs are not species determinations.",
         "reviewFiles": [
           "national-bicol-danao-lakelets-sequence-source-review-20261030.json",
           "national-freshwater-cagayan-anguilla-luzonensis-ab469437-feed-duplicate-crosswalk-20261106.json",
-          "national/reviews/central-luzon-bataan-georeferenced-gbif-fish-screen-20261127.json"
+          "national/reviews/central-luzon-bataan-georeferenced-gbif-fish-screen-20261127.json",
+          "national/reviews/region05-manapao-rhinogobius-sequence-crosscheck-20261202.json"
         ],
         "fullTextRetrieved": false,
         "additionalRawPaths": [
@@ -12733,7 +12737,8 @@
       "caveats": [
         "BIN labels are unranked barcode clusters, not accepted species names.",
         "The 21 records match 21 INSDC records by sample code; do not double-count.",
-        "All records share a coordinate without uncertainty and do not identify capture stations."
+        "All records share a coordinate without uncertainty and do not identify capture stations.",
+        "For Manapao accessions PX381186-PX381188, each BOLD/iBOL record is paired with the corresponding ENA/INSDC row. Do not count the six archive rows as six specimens."
       ]
     },
     {
@@ -47655,10 +47660,11 @@
       "sourceYear": null,
       "citation": "Barcode of Life Data Systems. Public Data Portal API; bounded exact-name Philippines searches and record downloads retrieved 2026-12-02.",
       "access": {
-        "status": "public-API-exact-name-query-and-document-download;17-R-similis;one-G-giuris;other-three-queries-empty;Nueva-Ecija-province-term-unresolved;research-only",
+        "status": "public-API-exact-name-query-and-document-download;17-R-similis;one-G-giuris;other-three-queries-empty;Nueva-Ecija-province-term-unresolved;research-only;three-Manapao-accession-crosswalked-to-GenBank-and-GBIF-mirrors;research-only;three-Manapao-accessions-crosswalked-to-GenBank-and-GBIF-mirrors",
         "rawPath": "raw/minalungao-goby-bold-link-check-20261202/",
         "reviewFiles": [
-          "national/reviews/central-luzon-minalungao-goby-bold-genbank-locality-crosscheck-20261202.json"
+          "national/reviews/central-luzon-minalungao-goby-bold-genbank-locality-crosscheck-20261202.json",
+          "national/reviews/region05-manapao-rhinogobius-sequence-crosscheck-20261202.json"
         ],
         "reviewedSections": "BOLD API term resolution, Philippines exact-name summary counts, downloaded BCDM records, BOLD process-to-GenBank cross-references, and Nueva Ecija province filter resolution."
       },
@@ -47680,7 +47686,7 @@
     },
     {
       "id": "ncbi-genbank-bold-minalungao-goby-sequence-crosswalk-20261202",
-      "title": "GenBank accession metadata for goby records cross-referenced by BOLD",
+      "title": "GenBank accession metadata for Philippine goby records cross-referenced by BOLD",
       "provider": "National Center for Biotechnology Information (NCBI), Nucleotide/GenBank",
       "url": "https://www.ncbi.nlm.nih.gov/nuccore/?term=PX381172%3APX381188%5BACCN%5D+OR+OQ386497%5BACCN%5D",
       "additionalUrls": [
@@ -47689,6 +47695,9 @@
         "https://www.ncbi.nlm.nih.gov/nuccore/OQ386497",
         "https://www.ncbi.nlm.nih.gov/sra/PRJNA947503",
         "https://www.ncbi.nlm.nih.gov/home/develop/api/",
+        "https://www.ncbi.nlm.nih.gov/nuccore/PX381186.1",
+        "https://www.ncbi.nlm.nih.gov/nuccore/PX381187.1",
+        "https://www.ncbi.nlm.nih.gov/nuccore/PX381188.1",
         "national/reviews/central-luzon-minalungao-goby-bold-genbank-locality-crosscheck-20261202.json"
       ],
       "role": "Primary sequence-metadata cross-check for 17 Rhinogobius similis accessions whose GenBank vouchers and BOLD cross-references resolve to source-reported collections at Danao Lake, Albay and Manapao Lake, Camarines Sur, plus one Glossogobius giuris market specimen with vendor-reported Northern Cagayan origin. No record links to the Minalungao paper samples.",
@@ -47699,7 +47708,8 @@
         "status": "18-GenBank-flatfiles-cross-checked-to-BOLD;17-R-similis-source-locality-metadata;one-G-giuris-market-specimen;no-Minalungao-link;research-only",
         "rawPath": "raw/minalungao-goby-bold-link-check-20261202/",
         "reviewFiles": [
-          "national/reviews/central-luzon-minalungao-goby-bold-genbank-locality-crosscheck-20261202.json"
+          "national/reviews/central-luzon-minalungao-goby-bold-genbank-locality-crosscheck-20261202.json",
+          "national/reviews/region05-manapao-rhinogobius-sequence-crosscheck-20261202.json"
         ],
         "fullTextRetrieved": true
       },
@@ -47717,7 +47727,7 @@
         "Submitted names and NCBI taxon IDs do not independently validate the fish identifications.",
         "No sequence, image, exact coordinate, or app occurrence was approved by this cross-check."
       ],
-      "researchStatus": "central-luzon;minalungao;NCBI-GenBank;BOLD-crosswalk;goby-sequence-metadata;research-only"
+      "researchStatus": "philippines;NCBI-GenBank;BOLD-crosswalk;goby-sequence-metadata;research-only"
     }
   ],
   "sourcePolicy": {
