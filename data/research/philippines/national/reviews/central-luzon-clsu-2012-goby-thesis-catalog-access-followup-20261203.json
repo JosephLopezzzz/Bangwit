@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-clsu-2012-goby-thesis-catalog-access-followup-20261203",
+  "reviewedOn": "2026-12-03",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "status": "official-thesis-record-reconfirmed;official-library-opac-route-confirmed;catalog-endpoint-timeout;no-title-level-catalog-result;abstract-only;research-only",
+  "question": "Did a targeted public search or the current official CLSU library catalog expose the full 2012 goby thesis or an item-level holdings record that could resolve its PCR-RFLP abstract inconsistency?",
+  "sourceIds": ["clsu-daquigan-central-luzon-goby-thesis-2012"],
+  "relatedReviews": [
+    "central-luzon-clsu-2012-goby-thesis-abstract-review-20261128",
+    "central-luzon-clsu-2012-goby-thesis-abstract-integrity-followup-20261202"
+  ],
+  "targetedSearch": {
+    "queries": [
+      "\\\"SPECIES DIFFERNTIATION OF PHILIPPINE GOBY\\\"",
+      "\\\"SPECIES DIFFERENTIATION OF PHILIPPINE GOBY THROUGH MORPHOLOGY\\\"",
+      "\\\"Daquigan\\\" \\\"PCR-RFLP\\\" goby",
+      "\\\"PCR PRODUCTS FROM DNA EXTRACT HAD 250 BASE PAIRS\\\""
+    ],
+    "result": "The relevant result was the same official CLSU CVSM Student Thesis abstract. The search did not surface a separately hosted manuscript, specimen table, gel image, lab record, voucher list, or sequence supplement. This is a bounded web-index search, not proof that these materials do not exist.",
+    "abstractReconfirmed": {
+      "reportedPcrProductLengthBp": 250,
+      "reportedRestrictionFragmentLengthRangeBp": [300, 600],
+      "interpretation": "The published indexed abstract still contains the length inconsistency documented in the prior review. No new evidence resolves which reported value or wording is wrong."
+    },
+    "absenceInference": false
+  },
+  "catalogRoute": {
+    "officialLibraryPage": "https://ulis.clsu.edu.ph/",
+    "finding": "The CLSU University Library and Information Services page links its Online Public Access Catalog and identifies a Filipiniana and Theses section. It describes searching library collections, retrieving a call number, and asking library assistance for closed-shelf materials.",
+    "currentCatalogEndpoint": "https://opac.clsu.edu.ph/",
+    "endpointAttempt": {
+      "method": "Read-only HTTPS GET",
+      "timeoutSeconds": 15,
+      "result": "The request timed out before an OPAC page or search result was returned.",
+      "catalogSearchCompleted": false,
+      "authenticationAttempted": false,
+      "accessControlsBypassed": false
+    },
+    "interpretation": "The official library confirms a catalog route and a theses collection, but the catalog endpoint did not respond during this check. No exact-title catalog search, holdings record, call number, or availability result is claimed."
+  },
+  "decision": {
+    "fullThesisRetrieved": false,
+    "catalogSearchCompleted": false,
+    "catalogRecordLocated": false,
+    "absenceInference": false,
+    "abstractIntegrityResolved": false,
+    "speciesAssertionsAdded": 0,
+    "provinceSpeciesAssignmentsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "waterbodyRowsAdded": 0,
+    "sequenceRecordsAdded": 0,
+    "coordinatesCopied": 0,
+    "geometryAdded": false,
+    "photosCopiedOrApproved": 0,
+    "publicAppRowsAdded": 0,
+    "contactOrAccessRequestSent": false,
+    "interpretation": "This is a catalog-access limitation, not evidence that CLSU has no thesis copy. Keep the source-reported goby labels and province list abstract-only; do not treat the molecular confirmation, species identities, or province pairings as verified occurrences."
+  },
+  "nextStep": "Retry an exact-title and author search in the official OPAC when its endpoint is reachable. If a holdings record appears, use its call number and the library's published assistance route to establish whether a manuscript can be consulted. Recheck the PCR/RFLP sizes against that primary text before any taxonomic or locality crosswalk; no inquiry was sent in this review.",
+  "sources": [
+    {
+      "url": "https://clsucvsm.edu.ph/research-and-publications",
+      "supports": "Official CLSU CVSM Student Thesis metadata and indexed abstract, including its 250 bp PCR product statement and larger reported restriction fragments."
+    },
+    {
+      "url": "https://ulis.clsu.edu.ph/",
+      "supports": "Official CLSU University Library page linking the OPAC and identifying its Filipiniana and Theses section and library-collection search process."
+    },
+    {
+      "url": "https://opac.clsu.edu.ph/",
+      "supports": "Current catalog endpoint linked from the official library page; a read-only request timed out before a catalog search or result."
+    }
+  ]
+}
