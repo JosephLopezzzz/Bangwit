@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-aurora-ditumabo-point-hydrography-crosscheck-20261202",
+  "reviewedOn": "2026-12-02",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "province": "Aurora",
+  "waterbodyNames": [
+    "Ditumabo River",
+    "Diteki River"
+  ],
+  "status": "published-point-near-unnamed-osm-river;official-diteki-watershed-context;name-alias-unresolved;research-only",
+  "question": "Does the publisher's Table 1 coordinate for the reported Ditumabo River site link to independently named hydrography strongly enough to map the site or resolve a Diteki/Ditumabo alias?",
+  "sourceIds": [
+    "dimaquibo-2025-north-luzon-teleost-dna-barcode-dataset",
+    "osm-ditumabo-published-point-waterway-screen-20261202",
+    "psa-rsso3-central-luzon-rset-2020-watershed-table",
+    "proclamation-no20-diteki-river-watershed-1992"
+  ],
+  "relatedReviews": [
+    "central-luzon-aurora-ditumabo-river-barcode-supplement-crosswalk-20261202",
+    "central-luzon-aurora-maria-aurora-supplement-site-method-crosscheck-20261127"
+  ],
+  "inputSha256": {
+    "articleSupplementCrosswalkReview": "EF86BC30876D96AEEF0397753F3224681036396060AABF6B3F12B3EF0BE82370"
+  },
+  "method": {
+    "publishedPoint": {
+      "longitude": 121.4748,
+      "latitude": 15.685911,
+      "sourceLabel": "Ditumabo River",
+      "sourceCoordinateRole": "Table 1 sampling-site reference point; not specimen-level GPS",
+      "datumAndUncertainty": "Not stated in the reviewed table"
+    },
+    "openStreetMapScreen": {
+      "retrievedOn": "2026-12-02",
+      "bbox": [
+        121.45,
+        15.67,
+        121.5,
+        15.7
+      ],
+      "apiUrl": "https://api.openstreetmap.org/api/0.6/map?bbox=121.45,15.67,121.50,15.70",
+      "rawMap": {
+        "path": "data/research/philippines/raw/national/ditumabo-point-osm-20261202/map.xml",
+        "gitIgnored": true,
+        "bytes": 524409,
+        "sha256": "8E7468A52A2978AE8617064AC08627EEABC00D48AABCE3A0C62EBA5456FE50B2"
+      },
+      "nearestWaterway": {
+        "osmWayId": "275716573",
+        "nameTag": null,
+        "waterwayTag": "river",
+        "approximatePointToSegmentDistanceMeters": 12.5,
+        "distanceMethod": "Local equirectangular approximation from the OSM way vertices near the published point"
+      },
+      "nearestNamedRiver": {
+        "osmWayId": "701281391",
+        "name": "Duongan River",
+        "waterwayTag": "river",
+        "approximatePointToSegmentDistanceMeters": 2269.2
+      },
+      "limitations": "This is a dated community-map proximity screen, not authoritative hydrography, field verification, a complete waterway extract, or proof that either OSM line is the source-named river."
+    },
+    "reverseGeocode": {
+      "url": "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=15.685911&lon=121.4748&zoom=16",
+      "rawResponse": {
+        "path": "data/research/philippines/raw/national/ditumabo-point-osm-20261202/reverse.json",
+        "gitIgnored": true,
+        "bytes": 721,
+        "sha256": "6153B7C5BD02A71E7BBEC1E348E28502DB21229CE92B9A78166FA67818EF0376"
+      },
+      "returnedFeature": {
+        "osmType": "way",
+        "osmId": "275734452",
+        "category": "highway",
+        "type": "unclassified",
+        "name": "Ditumabo Falls Hike Path"
+      },
+      "interpretation": "Reverse geocoding returns a nearby mapped feature. The returned hike path is not a river identity or sampling-site verification."
+    }
+  },
+  "officialNameContext": [
+    {
+      "sourceId": "proclamation-no20-diteki-river-watershed-1992",
+      "finding": "Proclamation No. 20 names the Diteki River Watershed Forest Reserve and places the reserved parcel in San Luis and Maria Aurora, Aurora. The proclamation text reviewed here does not identify Ditumabo River as an alias and does not supply a validated channel centerline for this sample point."
+    },
+    {
+      "sourceId": "psa-rsso3-central-luzon-rset-2020-watershed-table",
+      "finding": "The 2020 Central Luzon Regional Statistical Yearbook's Table 4.6 lists Diteki River Watershed Forest Reserve under Aurora, Maria Aurora and San Luis, with 12,970 hectares and Proclamation No. 20. This is a compiled watershed summary, not river geometry or a point-to-channel crosswalk."
+    }
+  ],
+  "interpretation": "The published point is approximately 12.5 m from an unnamed OSM river-tagged line, while OSM reverse geocoding returns a nearby hiking path. Official records establish a Diteki River watershed name in the same two municipalities, but neither source resolves the point to a named channel or proves Ditumabo River is an alias of Diteki River. Keep the article's label and coordinate as source-reported only; do not substitute the Diteki name, publish the point as exact specimen GPS, or derive river geometry from it.",
+  "evidenceDecision": {
+    "sourceLabelChanged": false,
+    "aliasConfirmed": false,
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "publicCoordinatesAdded": 0,
+    "geometryAdded": false,
+    "appProjectionApproved": false,
+    "publicationApproval": false
+  },
+  "limitations": [
+    "The article provides a study-site reference coordinate without a datum, stated accuracy, or specimen-level coordinate link.",
+    "OpenStreetMap is community maintained and can be incomplete or change; proximity to a river-tagged line does not establish that it is the sampled river.",
+    "The official Diteki watershed sources support the watershed name and municipal coverage, not a Diteki/Ditumabo alias or fish sampling locality.",
+    "The publisher article is CC BY-NC-ND 4.0, and separate reuse terms for the specimen supplement remain unverified; this review adds no specimen rows or copied article content.",
+    "No current presence, abundance, catchability, fishing access, diet, legal rule, safety, or species identity is established by this hydrography check."
+  ],
+  "nextAction": "Keep this site crosswalk unresolved and continue with other independently sourced Central Luzon waters. Reopen only if a rights-cleared source, field record, author clarification, or authoritative site-to-watercourse dataset links the published point to a named channel; no author or agency was contacted in this review.",
+  "sources": [
+    {
+      "sourceId": "dimaquibo-2025-north-luzon-teleost-dna-barcode-dataset",
+      "url": "https://www.nature.com/articles/s41597-025-05758-3.pdf#page=3",
+      "supports": "Table 1's source-reported Ditumabo River sampling-site label and published coordinate."
+    },
+    {
+      "sourceId": "proclamation-no20-diteki-river-watershed-1992",
+      "url": "https://www.lawphil.net/executive/proc/proc1992/proc_20_1992.html",
+      "supports": "Text of Proclamation No. 20 naming the Diteki River Watershed Forest Reserve and the municipalities of San Luis and Maria Aurora."
+    },
+    {
+      "sourceId": "psa-rsso3-central-luzon-rset-2020-watershed-table",
+      "url": "https://rsso03.psa.gov.ph/sites/default/files/2024-05/2020-RSET-Central-Luzon.pdf#page=219",
+      "supports": "Table 4.6 listing the Diteki River Watershed Forest Reserve, Aurora municipalities, area, and proclamation number."
+    },
+    {
+      "sourceId": "osm-ditumabo-published-point-waterway-screen-20261202",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=121.45,15.67,121.50,15.70",
+      "supports": "Dated OSM river/stream feature geometry and tags used only for the approximate point-to-line proximity screen."
+    },
+    {
+      "sourceId": "osm-ditumabo-published-point-waterway-screen-20261202",
+      "url": "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=15.685911&lon=121.4748&zoom=16",
+      "supports": "Dated reverse-geocoding result for the paper's site reference point; not treated as hydrography identity evidence."
+    }
+  ]
+}
