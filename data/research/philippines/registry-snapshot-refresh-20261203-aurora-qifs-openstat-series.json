@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "philippines-source-registry-snapshot-refresh-20261203-aurora-qifs-openstat-series",
+  "reviewedOn": "2026-12-03",
+  "status": "source-registry-receipts-refreshed;referenced-source-content-rechecked;research-only",
+  "purpose": "Refresh current full-file source-registry receipts after updating the existing PSA OpenSTAT QIFS source record with a directly queried Aurora 2021-2025 annual series. No source ID was added, and no taxonomic, waterbody, occurrence, or public-app decision changed.",
+  "inputs": {
+    "priorRegistrySha256": "0f703edc9e70aafbf9c5f063f441a4170957be94e72c16d97e9d49ac1c860bcd",
+    "currentRegistrySha256": "136419460f8f89f1526c9c6e2d7b76f8be11904e4fb47e15d3628811fc936178",
+    "priorSourceCount": 1397,
+    "currentSourceCount": 1397,
+    "newSourceIds": [],
+    "changedExistingSourceIds": [
+      "psa-openstat-qifs-inland-volume-2026-08-06"
+    ]
+  },
+  "method": "Compared the current sources.json against the prior committed registry: exactly one existing PSA OpenSTAT source record changed, while the other 1,396 source records remained byte-equivalent as parsed objects. Updated every current JSON receipt pin matching the prior registry hash except the historical receipt and regenerated Luzon index. Then refreshed the dependent Labayat hash chain in dependency order and rebuilt the Luzon evidence index and hash-only Palico projection.",
+  "findings": {
+    "registryHashReceiptsRefreshed": 17,
+    "receiptFilesUpdated": [
+      {
+        "path": "data/research/philippines/national/reviews/calabarzon-labayat-atlas-locality-crosswalk-20261123.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/calabarzon-labayat-doe-plant-coordinate-crosscheck-20261123.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/calabarzon-labayat-engineering-map-gap-review-20261123.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/calabarzon-labayat-hydrorivers-geonames-triangulation-20261123.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/calabarzon-labayat-project-hydropower-basin-crosswalk-20261123.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/calabarzon-locality-linkage-gap-audit-20261118.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/calabarzon-mamba-cacabay-name-relationship-review-20261121.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/central-luzon-aquino-2025-national-museum-accession-crosscheck-20261128.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/central-luzon-bataan-ilanin-bay-inaturalist-record-crosscheck-20261128.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/central-luzon-bataan-remaining-inaturalist-context-review-20261128.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/central-luzon-bulacan-bayabas-gma-pinas-sarap-media-review-20261128.json",
+        "fields": [
+          "$.inputs.sourceRegistrySha256",
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/central-luzon-clsu-2012-goby-thesis-abstract-review-20261128.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/central-luzon-nueva-ecija-balbalungao-srip-fish-data-availability-review-20261128.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/central-luzon-tarlac-sacobia-lahar-lake-1994-thesis-abstract-review-20261128.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/national/reviews/ncr-administrative-denominator-reconciliation-20261119.json",
+        "fields": [
+          "$.snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "data/research/philippines/palico-river-decisions.json",
+        "fields": [
+          "$.snapshotHashes.registry"
+        ]
+      }
+    ],
+    "sourceObjectsUnchanged": 1396,
+    "referencedSourceObjectsChanged": 1,
+    "changedSourceId": "psa-openstat-qifs-inland-volume-2026-08-06",
+    "downstreamDependencyHashesRefreshed": 10,
+    "dependencyRefreshReviews": [
+      {
+        "path": "national/reviews/calabarzon-labayat-atlas-locality-crosswalk-20261123.json",
+        "reviewId": "calabarzon-labayat-atlas-locality-crosswalk-20261123",
+        "fields": [
+          "snapshotHashes.sourceRegistry"
+        ]
+      },
+      {
+        "path": "national/reviews/calabarzon-labayat-project-hydropower-basin-crosswalk-20261123.json",
+        "reviewId": "calabarzon-labayat-project-hydropower-basin-crosswalk-20261123",
+        "fields": [
+          "snapshotHashes.sourceRegistry",
+          "snapshotHashes.labayatAtlasLocalityCrosswalk"
+        ]
+      },
+      {
+        "path": "national/reviews/calabarzon-labayat-hydrorivers-geonames-triangulation-20261123.json",
+        "reviewId": "calabarzon-labayat-hydrorivers-geonames-triangulation-20261123",
+        "fields": [
+          "snapshotHashes.sourceRegistry",
+          "snapshotHashes.labayatAtlasLocalityCrosswalk",
+          "snapshotHashes.labayatHydropowerBasinReview"
+        ]
+      },
+      {
+        "path": "national/reviews/calabarzon-labayat-doe-plant-coordinate-crosscheck-20261123.json",
+        "reviewId": "calabarzon-labayat-doe-plant-coordinate-crosscheck-20261123",
+        "fields": [
+          "snapshotHashes.sourceRegistry",
+          "snapshotHashes.labayatAtlasLocalityCrosswalk",
+          "snapshotHashes.labayatHydropowerBasinReview",
+          "snapshotHashes.labayatHydroRiversGeonamesTriangulation"
+        ]
+      },
+      {
+        "path": "national/reviews/calabarzon-locality-linkage-gap-audit-20261118.json",
+        "reviewId": "calabarzon-locality-linkage-gap-audit-20261118",
+        "fields": [
+          "snapshotHashes.sourceRegistry",
+          "snapshotHashes.labayatAtlasLocalityCrosswalk"
+        ]
+      },
+      {
+        "path": "national/reviews/calabarzon-labayat-engineering-map-gap-review-20261123.json",
+        "reviewId": "calabarzon-labayat-engineering-map-gap-review-20261123",
+        "fields": [
+          "snapshotHashes.sourceRegistry",
+          "snapshotHashes.labayatProjectHydropowerBasinReview",
+          "snapshotHashes.labayatDoePlantCoordinateCrosscheck",
+          "snapshotHashes.labayatHydroRiversGeonamesTriangulation"
+        ]
+      }
+    ],
+    "dependencyRefreshDisposition": "Only full-file fingerprints changed after the shared source registry changed. Scientific findings, locality assignments, geometry, species assertions, and public rows in these dependent reviews are unchanged.",
+    "derivedProjectionHashRefreshed": {
+      "path": "src/data/palico-river-survey-evidence.json",
+      "admittedAssertions": 12,
+      "heldRows": 3,
+      "disposition": "Only its source-registry provenance hash changed; all public species assertions and holds are unchanged."
+    }
+  }
+}

@@ -6475,25 +6475,27 @@
         "https://openstat.psa.gov.ph/Metadata/2E4GVIP0",
         "https://openstat.psa.gov.ph/API-Documentation",
         "https://openstat.psa.gov.ph/Portals/0/files/Fisheries%20Technical%20Notes.pdf",
-        "https://psa.gov.ph/content/psa-greenlights-conduct-2025-quarterly-fisheries-surveys"
+        "https://psa.gov.ph/content/psa-greenlights-conduct-2025-quarterly-fisheries-surveys",
+        "https://openstat.psa.gov.ph/About"
       ],
       "role": "Official provincial, regional and national statistical series of inland fishery catch production categories. It is not a waterbody-level occurrence inventory or taxonomic checklist.",
-      "checkedOn": "2026-10-24",
+      "checkedOn": "2026-12-03",
       "access": {
-        "status": "official-metadata-and-2025-bulacan-quarterly-category-values-directly-queried-from-openstat-api",
+        "status": "official-qifs-metadata-and-aurora-2021-2025-annual-category-values-directly-queried-from-openstat-api",
         "reviewFiles": [
-          "central-luzon-bulacan-qifs-statistical-profile-20261024.json"
+          "central-luzon-bulacan-qifs-statistical-profile-20261024.json",
+          "central-luzon-aurora-qifs-openstat-annual-series-followup-20261203.json"
         ],
         "rawPath": "raw/bulacan-qifs-2025-quarterly-categories-openstat.csv",
         "rawSha256Recorded": true
       },
       "reuse": {
-        "metadata": "PSA OpenSTAT identifies QIFS, metric tons, quarterly update, and defines production as catch from inland waters including household use/gifts/rejected catch. Its footnotes distinguish unavailable data from zero.",
-        "raw": "The canonical official PSA PxWeb API endpoint returned the 2025 Bulacan QIFS quarterly category table on 2026-10-24. A local ignored CSV snapshot is pinned by SHA-256; a two-request fetch script can retrieve and cross-check it again.",
+        "metadata": "PSA OpenSTAT identifies QIFS, metric tons, quarterly updates, and catch from inland waters including home-consumption, given-away, and rejected catch. Table footnotes define . as not applicable and .. as data not available. PSA OpenSTAT About states data are freely reusable and redistributable with proper source attribution.",
+        "raw": "The canonical PSA PXWeb API endpoint returned Bulacan 2025 quarterly and Aurora 2021-2025 annual QIFS category data on the recorded review dates. The Bulacan CSV snapshot remains pinned locally by SHA-256; the Aurora response hash is recorded in its review artifact and no raw Aurora CSV was retained.",
         "content": "Keep common-name/statistical categories verbatim. Do not invent scientific names, individual waterbody assignments, current wild presence, abundance, catchability, legal advice, safety or bait guidance. No app projection is approved."
       },
       "publicationApproval": false,
-      "researchStatus": "bulacan-2025-provincial-qifs-catch-statistics;official-quarterly-category-values-directly-verified;no-app-projection",
+      "researchStatus": "bulacan-2025-and-aurora-2021-2025-provincial-qifs-catch-statistics;official-category-values-directly-verified;no-app-projection",
       "datasetId": "2E/FS/0052E4GVIP0.px",
       "reportedUnit": "metric tons",
       "updateFrequency": "Quarterly"
