@@ -15,6 +15,8 @@ if (outputRelativePath.startsWith("..") || path.isAbsolute(outputRelativePath)) 
   throw new Error("Audit output path must stay inside the repository.");
 }
 const outputPath = outputRelativePath.replaceAll("\\", "/");
+const outputSnapshotDate = path.basename(outputPath).match(/^luzon-evidence-index-(\d{8})\.json$/)?.[1];
+if (!outputSnapshotDate) throw new Error("Audit output filename must include the Luzon evidence-index date.");
 const rawRoot = path.resolve(root, researchRoot, "raw");
 const slash = (value) => value.replaceAll("\\", "/");
 
@@ -582,7 +584,7 @@ const publicProjections = [...publicProjectionComponents.entries()].map(([name, 
 
 const index = {
   schemaVersion: 1,
-  snapshotId: "luzon-evidence-audit-20261202",
+  snapshotId: `luzon-evidence-audit-${outputSnapshotDate}`,
   status: "generated-read-only-audit;review-linkage-complete;phase-id-namespace-separated;publication-exceptions-open",
   purpose: "Reconcile existing regional review artifacts and their explicit JSON reference chains. The global sources.json catalog and Luzon manifest are linkage leaves rather than regional scope edges; this index does not admit research rows or change regional completion status.",
   inputs: [...inputPaths]
