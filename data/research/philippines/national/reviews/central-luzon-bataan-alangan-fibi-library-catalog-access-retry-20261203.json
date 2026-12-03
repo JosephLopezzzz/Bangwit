@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-bataan-alangan-fibi-library-catalog-access-retry-20261203",
+  "reviewedOn": "2026-12-03",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "waterbodyNames": [
+    "Alangan River System"
+  ],
+  "status": "official-webopac-entrypoint-confirmed;linked-catalog-endpoint-timed-out-on-two-dates;catalog-search-not-completed;research-only",
+  "question": "Did a later read-only retry of the official BPSU Main Campus WebOPAC expose the Alangan River FIBI catalog record?",
+  "sourceIds": [
+    "central-luzon-bataan-alangan-fibi-study-lead-2023-2024",
+    "bpsu-lis-main-campus-webopac-entrypoint"
+  ],
+  "relatedReviews": [
+    "central-luzon-bataan-alangan-fibi-study-discovery-20261201",
+    "central-luzon-bataan-alangan-fibi-library-catalog-access-followup-20261201"
+  ],
+  "catalogRoute": {
+    "officialLibraryPage": "https://sites.google.com/bpsu.edu.ph/lismc/webopac",
+    "finding": "The official BPSU Library and Information Services Main Campus page links to its Online Public Access Catalog.",
+    "linkedCatalogEndpoint": "http://122.3.33.146:8086/",
+    "endpointDiscoveryMethod": "Read-only inspection of the official library page link target.",
+    "requestAttempts": [
+      {
+        "attemptedOn": "2026-12-01",
+        "method": "GET",
+        "timeoutSeconds": 25,
+        "result": "The catalog host did not respond before the request timeout; no HTTP status or catalog page was received.",
+        "authenticationAttempted": false,
+        "accessControlsBypassed": false
+      },
+      {
+        "attemptedOn": "2026-12-03",
+        "method": "GET",
+        "timeoutSeconds": 20,
+        "result": "The request was canceled when the configured HttpClient timeout elapsed; no HTTP status, catalog page, or search result was received.",
+        "authenticationAttempted": false,
+        "accessControlsBypassed": false
+      }
+    ]
+  },
+  "titleSearch": {
+    "result": "The catalog endpoint was unreachable on both recorded attempts, so no title or author search was completed. This retry does not establish whether an item-level catalog record or thesis copy exists.",
+    "absenceInference": false
+  },
+  "decision": {
+    "catalogRecordLocated": false,
+    "catalogSearchCompleted": false,
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "geometryAdded": false,
+    "publicProjectionAdded": false,
+    "contactOrAccessRequestSent": false,
+    "interpretation": "Two endpoint timeouts are an access limitation, not evidence that the catalog record or thesis does not exist. The FIBI remains a research lead only; no fish names, sampling details, or occurrence evidence were added."
+  },
+  "nextStep": "Continue with independently accessible public literature and dataset searches for Central Luzon freshwater and brackish sites. Retry the catalog only if it becomes reachable; if a record is later found, verify the underlying report before transcribing taxa, dates, stations, methods, vouchers, locality, or reuse terms. No contact was sent.",
+  "sources": [
+    {
+      "url": "https://sites.google.com/bpsu.edu.ph/lismc/webopac",
+      "supports": "Official BPSU Library and Information Services Main Campus page linking its WebOPAC."
+    },
+    {
+      "url": "http://122.3.33.146:8086/",
+      "supports": "The endpoint linked by the official BPSU page; read-only GET attempts timed out on 2026-12-01 and 2026-12-03 without an HTTP response."
+    }
+  ]
+}
