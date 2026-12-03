@@ -347,7 +347,7 @@ Keyboard focus uses a 3px aqua outline with a 3px offset. Honor reduced-motion p
 ### Species Photography
 - Route every canonical species image through `SpeciesImage` and `src/lib/species-images.ts`; registry entries require a local asset path, media source, explicit cleared rights, and an independent identification source.
 - Use a quiet 4:3 bay-mist frame, 1px line, 8px corners, and `object-fit: contain` so the whole animal remains visible. Keep the image itself unmodified unless the recorded rights allow a derivative. Do not add decorative shadows, species clip art, or AI-generated images as biological references.
-- Show photo source/creator, license or permission label, and identification reference below the image. Describe visible traits in alt text. If there is no cleared, identified photo, show the explicit localized fallback; never use another species or the Bilog mascot as a substitute.
+- Show photo source/creator, license or permission label, and identification reference below the image. Describe visible traits in alt text. If there is no cleared, identified photo or a registered local asset fails to load, show the explicit localized fallback and hide its credits; never use another species or the Bilog mascot as a substitute.
 - Personal catch photos stay in the private catch journal and `My Species` collection; they are not canonical reference images. Keep species assets out of the install precache; the bounded runtime image cache may retain recently viewed images only. See [Species Image Standard](docs/SPECIES_IMAGE_STANDARD.md).
 
 ### Navigation

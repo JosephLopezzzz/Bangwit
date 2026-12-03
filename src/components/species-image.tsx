@@ -1,6 +1,6 @@
 import { Fish } from "lucide-react";
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { SpeciesImageRecord } from "@/lib/species-images";
 
 export type SpeciesImageLabels = {
@@ -46,7 +46,9 @@ export function SpeciesImage({
   sizes = "(max-width: 640px) 100vw, 480px",
   className,
 }: SpeciesImageProps) {
-  const allowedImage = image && isAllowedLocalImage(image) ? image : null;
+  const [failedSource, setFailedSource] = useState<string | null>(null);
+  const registeredImage = image && isAllowedLocalImage(image) ? image : null;
+  const allowedImage = registeredImage?.src === failedSource ? null : registeredImage;
   const figureClassName = ["species-image", className].filter(Boolean).join(" ");
 
   return (
@@ -62,6 +64,7 @@ export function SpeciesImage({
             loading="lazy"
             unoptimized
             className="species-image__asset"
+            onError={() => setFailedSource(allowedImage.src)}
           />
         ) : (
           <div className="species-image__fallback">

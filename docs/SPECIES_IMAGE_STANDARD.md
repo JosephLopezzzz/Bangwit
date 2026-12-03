@@ -37,7 +37,7 @@ Pending or rejected media belongs in the research review ledger, not the UI regi
 ## Data and offline behavior
 
 - `src/lib/species-images.ts` is the typed registry. Each entry must have `rights.status: "cleared"`, media provenance, an explicit rights record, and a taxonomic identification reference. Use `SpeciesImage` for the display and let it render the common fallback when there is no approved entry.
-- Use a stable filename based on the taxon key and media identifier; do not rename files to suggest an identification that the source does not support.
+- Use a stable filename based on the taxon key and media identifier; do not rename files to suggest an identification that the source does not support. If a registered file is missing or fails to load, the component must use the same localized unavailable-photo fallback and hide the photo credits.
 - The photo slot uses fixed 960×720 layout dimensions, lazy loading, a local-only `/assets/species/` path, and the original source file without Next's image optimizer. The shared Serwist image runtime rule is bounded to 64 image entries for up to 30 days; species media is excluded from the install precache so a growing national photo set does not inflate the initial offline bundle. Only recently viewed images may be available offline; nationwide offline photo coverage is not guaranteed.
 - Continue to distinguish canonical reference images from catch-log photos in screens, exports and privacy copy. Canonical assets are public app content; personal catch images remain local user data.
 
@@ -136,7 +136,7 @@ The photo is registered under `worms:1006861` for the Palawan goby feeding-guide
 
 ## Asset-to-registry visual cross-check
 
-**Reviewed:** 24 November 2026. This pass rechecks that the six local files match their registry assignments and visible descriptions, and that their SHA-256 values remain unchanged from the individual reviews. It is not an independent scientific re-identification of the photographed specimens.
+**Reviewed:** 3 December 2026. This pass rechecks that the six local files match their registry assignments and visible descriptions, and that their SHA-256 values remain unchanged from the individual reviews. It is not an independent scientific re-identification of the photographed specimens.
 
 | Registry taxon | Visual cross-check |
 | --- | --- |
@@ -148,6 +148,8 @@ The photo is registered under `worms:1006861` for the Palawan goby feeding-guide
 | *Stiphodon palawanensis* | Banded goby on stream rock with dorsal-fin spots matches the registry alt text; the source panel marker `d` is retained. |
 
 All six mapped paths resolve to the intended local files, and their current SHA-256 values match the hashes recorded in the individual reviews above. The shared `SpeciesImage` component uses the local registry, a 4:3 `object-fit: contain` frame, and source/creator/license/identification credits; an unregistered taxon continues to receive the neutral fallback. No image was edited or added, and the photo set does not establish local occurrence for any fishing area.
+
+The current files were viewed again on 3 December 2026; all six still match their visible descriptions and recorded hashes. A failed local image load now switches to the neutral fallback and hides that image's credits.
 
 ## Held photo candidate: *Stolephorus commersonnii*
 
