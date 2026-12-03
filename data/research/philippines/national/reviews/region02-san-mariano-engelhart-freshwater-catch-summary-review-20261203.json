@@ -8,6 +8,31 @@
   "municipality": "San Mariano",
   "status": "worldfish-fao-chapter-full-text-reviewed;historical-municipal-freshwater-catch-summary;engelhart-thesis-reference-conflict;13-reported-taxa;20-trips-eight-villages;no-village-crosswalk;thesis-context-only;research-only",
   "question": "Can independently accessible academic sources add historically bounded freshwater fishery evidence for San Mariano without overstating occurrence locality or present-day status?",
+  "taxonomicNameScreen": {
+    "sourceId": "gbif-2026-san-mariano-taxon-name-screen",
+    "checkedOn": "2026-12-03",
+    "method": "Checked the GBIF.org taxon page for each scientific name as printed in WorldFish/FAO Table 1. This records a name-page and checklist-usage cross-reference only; the GBIF species-match API was documented but no API response was captured in this review.",
+    "results": [
+      { "sourceName": "Oreochromis niloticus", "gbifKey": "6SSRC", "gbifPage": "https://www.gbif.org/taxon/6SSRC", "authorshipDisplayed": "Linnaeus, 1758", "classificationSourceDisplayed": "Checklist Bank" },
+      { "sourceName": "Barbonymus gonionotus", "gbifKey": "KMNM", "gbifPage": "https://www.gbif.org/taxon/KMNM", "authorshipDisplayed": "Bleeker, 1849", "classificationSourceDisplayed": "Catalogue of Life" },
+      { "sourceName": "Ellochelon vaigiensis", "gbifKey": "39BX8", "gbifPage": "https://www.gbif.org/taxon/39BX8", "authorshipDisplayed": "Quoy & Gaimard, 1825", "classificationSourceDisplayed": "Checklist Bank" },
+      { "sourceName": "Carassius carassius", "gbifKey": "R32J", "gbifPage": "https://www.gbif.org/taxon/R32J", "authorshipDisplayed": "Linnaeus, 1758", "classificationSourceDisplayed": "Catalogue of Life" },
+      { "sourceName": "Oxyeleotris marmorata", "gbifKey": "6TFJV", "gbifPage": "https://www.gbif.org/taxon/6TFJV", "authorshipDisplayed": "Bleeker, 1852", "classificationSourceDisplayed": "Catalogue of Life" },
+      { "sourceName": "Oreochromis mossambicus", "gbifKey": "6T53D", "gbifPage": "https://www.gbif.org/taxon/6T53D", "authorshipDisplayed": "Peters, 1852", "classificationSourceDisplayed": "Catalogue of Life" },
+      { "sourceName": "Netuma thalassina", "gbifKey": "479RD", "gbifPage": "https://www.gbif.org/taxon/479RD", "authorshipDisplayed": "Rüppell, 1837", "classificationSourceDisplayed": "Catalogue of Life" },
+      { "sourceName": "Channa striata", "gbifKey": "TM4H", "gbifPage": "https://www.gbif.org/taxon/TM4H", "authorshipDisplayed": "Bloch, 1793", "classificationSourceDisplayed": "Catalogue of Life" },
+      { "sourceName": "Clarias batrachus", "gbifKey": "VR9G", "gbifPage": "https://www.gbif.org/taxon/VR9G", "authorshipDisplayed": "Linnaeus, 1758", "classificationSourceDisplayed": "Catalogue of Life" },
+      { "sourceName": "Awaous melanocephalus", "gbifKey": "5VZ8J", "gbifPage": "https://www.gbif.org/taxon/5VZ8J", "authorshipDisplayed": "Bleeker, 1849", "classificationSourceDisplayed": "Catalogue of Life" },
+      { "sourceName": "Clarias fuscus", "gbifKey": "5Z7WX", "gbifPage": "https://www.gbif.org/taxon/5Z7WX", "authorshipDisplayed": "Lacepède, 1803", "classificationSourceDisplayed": "Catalogue of Life" },
+      { "sourceName": "Dermogenys pusilla", "gbifKey": "34XG2", "gbifPage": "https://www.gbif.org/taxon/34XG2", "authorshipDisplayed": "Kuhl & van Hasselt, 1823", "classificationSourceDisplayed": "Catalogue of Life" },
+      { "sourceName": "Zenarchopterus dispar", "gbifKey": "5D2CK", "gbifPage": "https://www.gbif.org/taxon/5D2CK", "authorshipDisplayed": "Valenciennes, 1847", "classificationSourceDisplayed": "Checklist Bank" }
+    ],
+    "limits": [
+      "All 13 source spellings have an exact GBIF taxon page, but the pages draw from more than one checklist and a GBIF name match is not specimen identification or proof of local occurrence.",
+      "GBIF exposes multiple checklist usages for some names. Oreochromis niloticus, for example, appears under an accepted Checklist Bank usage and a separate Catalogue of Life usage labeled provisionally accepted; do not treat usage keys/statuses as interchangeable without setting a taxonomy policy.",
+      "No WorldFish catch-table taxa were converted to canonical species, site occurrence, current checklist, native/introduced, diet, or app rows."
+    ]
+  },
   "sourceFindings": {
     "worldFishChapter": {
       "sourceId": "worldfish-2017-san-mariano-freshwater-catch-summary",
@@ -106,6 +131,11 @@
     {
       "url": "https://www.researchgate.net/publication/292984402_Swallowed_by_a_cayman_integrating_cultural_values_in_Philippine_crocodile_conservation",
       "supports": "Van der Ploeg's 2013 dissertation bibliography lists Engelhart (2010) as a BSc thesis at Van Hall Institute, showing a conflicting year and institution label; it is not a source for the catch table."
+    },
+    {
+      "sourceId": "gbif-2026-san-mariano-taxon-name-screen",
+      "url": "https://techdocs.gbif.org/en/openapi/v1/species",
+      "supports": "Official GBIF Species API documentation and the 13 GBIF taxon page links recorded in taxonomicNameScreen; this source supports taxonomy page/usage lookup, not the historical local catch identifications."
     }
   ]
 }
