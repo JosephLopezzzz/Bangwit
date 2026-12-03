@@ -290,3 +290,7 @@ A bounded literature review compared the two current WoRMS labels with no accept
 ### Central Luzon Sacobia Lahar Lake thesis access route — 3 December 2026
 
 The DLSU repository still lists accession TU06348 at an archival shelf location but says the thesis is unavailable online. Current library guidance calls for an appointment and librarian referral, with separate University Archivist approval for archival material; it does not establish independent-researcher eligibility or access to this item. No contact or appointment was made. All six historical fish labels remain abstract-only research leads, with no species or waterbody rows added. See [the access-route review](data/research/philippines/national/reviews/central-luzon-tarlac-sacobia-lahar-lake-thesis-access-route-review-20261203.json).
+
+### Central Luzon Sky Blue revised EIS access route — 3 December 2026
+
+An EMB public-hearing notice states that the project EIS and public summary are available through its Notice of Public Hearing/Consultation route and lists three physical-copy locations. The revised-EIA index lists a Revised EIS, but no direct revised-file URL could be verified and the full report was not retrieved. This adds an access lead only; the existing public summary still exposes no scientific fish names or station-level fish results. See [the access-route review](data/research/philippines/national/reviews/central-luzon-tarlac-skyblue-revised-eis-public-access-followup-20261203.json).
