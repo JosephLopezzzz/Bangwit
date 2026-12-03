@@ -5,7 +5,7 @@
   "phaseId": "L5",
   "regionIds": ["0200000000"],
   "province": "Isabela",
-  "status": "freshwater-eis-fish-list-lead;ten-reported-table-rows;six-exact-taxonomic-name-matches;three-provisional-spelling-corrections;one-genus-only;source-identifications-unverified;survey-method-date-unverified;fish-site-crosswalk-unresolved;direct-pdf-403;reuse-unverified;research-only",
+  "status": "freshwater-eis-fish-list-lead;ten-reported-table-rows;six-exact-taxonomic-name-matches;three-provisional-spelling-corrections;one-genus-only;source-identifications-unverified;survey-method-date-unverified;fish-site-crosswalk-unresolved;ludong-secondary-lineage-crosschecked;direct-pdf-403;reuse-unverified;research-only",
   "question": "Can the Ilaguen 3A Revised EIS support an Isabela freshwater fish checklist or fish-by-river assertion from its Table 51?",
   "project": {
     "name": "19.7MW Ilaguen 3A Hydro-Electric Power Plant",
@@ -27,6 +27,17 @@
         "captionContextAsIndexed": "The caption says the fish was observed during data collection in the area.",
         "disposition": "Source-reported figure identification only. The project context is Ilaguen River near Barangay San Miguel, Echague, but there is no figure-linked station, collection date, voucher, diagnostic evidence, or reach crosswalk; do not create an occurrence row.",
         "additionalDistributionLead": "The same indexed page attributes to BFAR a statement that Ludong inhabits deep pools of Addalem River in Aglipay, Quirino, and rapids of Didimpit in Lacab, Jones, Isabela. No BFAR report, survey date, voucher, or specimen-level source is cited in the excerpt; retain this as a secondary distribution lead only.",
+        "sourceLineageCrosscheck": {
+          "status": "secondary-report-parallels-found;primary-bfar-report-not-located",
+          "assessment": "The 2008 Philstar report contains the same Addalem/Didimpit locality pairing, with a variant locality spelling (Laoab), and reports the Ludong claim without linking a technical survey or specimen record. The 2010 Philstar report quotes BFAR project leader Evelyn Ame and calls the listed sites suspected habitats while saying exploratory teams were still set to investigate. These parallels show an older BFAR-attributed reporting trail, but do not prove that the EIS copied either article or identify the underlying BFAR dataset.",
+          "reportedLocalityVariants": [
+            "2008 Philstar: Addalem River, Aglipay, Quirino; Didimpit, Laoab/Jones, Isabela.",
+            "2010 Philstar: Addalem River, Aglipay, Quirino; Dasimpit rapids, Jones, Isabela; described among suspected habitats.",
+            "Indexed EIS excerpt: Addalem River, Aglipay, Quirino; Didimpit in Lacab, Jones, Isabela."
+          ],
+          "primaryStudyComparison": "Escaño et al. (2022) is a primary NFRDI COI-barcode study with dated sample codes and GenBank accessions. Its named sample localities include Abulug/Aparri in Cagayan and Ilagan City/Maconacon in Isabela, but it does not list Addalem or Didimpit as sample sites. This does not establish absence from those rivers; the paper and accession locality qualifiers also have conflicts already documented in national-ludong-2022-nfrdi-genbank-crosscheck-20261030.json.",
+          "disposition": "Keep the Addalem/Didimpit statement as an unattributed-in-document, secondary historical habitat lead. Do not create Cestraeus plicatilis or Cestraeus goldiei occurrence rows for either waterbody from these reports."
+        },
         "additionalLimits": [
           "The EIS text alternates among Cestreus plicatilis, Cestraeus plicatilis, and the already recorded table spelling Cestraeus pliicatilis; do not normalize this narrative claim to a validated taxon record.",
           "The EIS's statement that Ludong is herbivorous is attributed to FishBase in the text and is not adopted as local diet or bait guidance."
@@ -169,7 +180,7 @@
     "publicAppRows": 0,
     "publicationApproval": false
   },
-  "nextAction": "Locate a directly accessible copy or page images of the revised EIS and verify Table 51 and Figure 71 against the printed pages; recover fish-survey dates, methods, stations, exact receiving water, salinity context, identifications and voucher/photo documentation; seek the primary BFAR source behind the Addalem/Didimpit Ludong statement; confirm whether any listed species were stocked or aquaculture-associated; and verify item-specific reuse terms before admitting any species-level evidence.",
+  "nextAction": "Locate a directly accessible copy or page images of the revised EIS and verify Table 51 and Figure 71 against the printed pages; recover fish-survey dates, methods, stations, exact receiving water, salinity context, identifications and voucher/photo documentation; seek the underlying BFAR project report, expedition notes or specimen records for the historically reported Addalem/Didimpit habitat leads; confirm whether any listed species were stocked or aquaculture-associated; and verify item-specific reuse terms before admitting any species-level evidence.",
   "sources": [
     {
       "url": "https://www.itis.gov/",
@@ -182,6 +193,18 @@
     {
       "url": "https://eia.emb.gov.ph/wp-content/uploads/2019/06/PDR_RIONORTE.pdf",
       "supports": "Project-level Ilaguen River and infrastructure-location context only; its proposed weir and powerhouse coordinates are not fish sampling coordinates."
+    },
+    {
+      "url": "https://www.philstar.com/business/agriculture/2008/11/16/415340/rps-tastiest-most-expensive-fish-on-verge-of-extinction",
+      "supports": "Secondary 2008 report containing the Addalem/Didimpit locality pairing and reporting historical Ludong claims; it provides no survey event, voucher, coordinates or link to an underlying BFAR technical report. The article prints a variant locality spelling and a scientific-name spelling error."
+    },
+    {
+      "url": "https://www.philstar.com/business/agriculture/2010/11/14/629456/bfar-firms-plan-save-ludong",
+      "supports": "Secondary 2010 report quoting BFAR's Ludong project leader; says exploratory habitat fishing was planned and lists Addalem and Dasimpit among suspected habitat leads, not verified detections."
+    },
+    {
+      "url": "https://repository.nfrdi.da.gov.ph/items/405e7034-8af9-4801-b8c1-42dff5c103c9",
+      "supports": "Existing primary NFRDI study cross-check: 25 northern 'ludong' samples were identified by COI analysis as Cestraeus goldiei; the reported sample localities do not name Addalem or Didimpit. See national-ludong-2022-nfrdi-genbank-crosscheck-20261030.json for paper/GenBank locality conflicts."
     }
   ]
 }
