@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-aurora-nmp-gbif-specimen-screen-20261203",
+  "reviewedOn": "2026-12-03",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "province": "Aurora",
+  "waterbodyNames": [],
+  "status": "two-aurora-administrative-records;landing-market-or-capture-origin-unresolved;no-waterbody-assignment;research-only",
+  "question": "Does the currently published National Museum fish specimen dataset contain Aurora administrative-text records that can be assigned to named waters?",
+  "sourceIds": [
+    "asean-cb-national-museum-fish-collection-gbif"
+  ],
+  "relatedReviews": [
+    "central-luzon-aurora-dibut-river-source-review-20261024",
+    "central-luzon-aurora-ditumabo-river-barcode-supplement-crosswalk-20261202",
+    "central-luzon-aurora-psa-2021-inland-municipal-production-review-20261203"
+  ],
+  "dataset": {
+    "title": "Fish Specimen Collection of National Museum, Philippines",
+    "publisher": "ASEAN Centre for Biodiversity",
+    "collectionInstitution": "National Museum of the Philippines",
+    "gbifDatasetKey": "18896efa-22df-4fbd-9782-42f47257e753",
+    "iptResourceId": "ph_fish_collection_museum_b1",
+    "version": "1.38",
+    "published": "2026-09-11",
+    "reportedCoreRecordCount": 8225,
+    "license": "CC-BY-4.0",
+    "sourceDescription": "The dataset describes a museum collection of common and commercial fish species; samples are collected at landing sites and markets of commercial ports and nearby seas. The metadata does not give a per-record rule distinguishing capture site from landing or market location."
+  },
+  "query": {
+    "purpose": "Exact country and source administrative-text filter against the NMP/ACB GBIF dataset; the result is a candidate screen, not a named-waterbody search.",
+    "url": "https://api.gbif.org/v1/occurrence/search?datasetKey=18896efa-22df-4fbd-9782-42f47257e753&country=PH&stateProvince=Aurora&limit=100",
+    "retrievedOn": "2026-12-03",
+    "resultCount": 2,
+    "returnedRows": 2,
+    "responseSha256": "752146a4102f6a25b78bc70eaa4bf2bf7926efd8738c012c381d03a1f4771372",
+    "rawResponse": {
+      "path": "data/research/philippines/raw/central-luzon-aurora-nmp-gbif-screen-20261203/stateProvince-Aurora.json",
+      "sha256": "752146a4102f6a25b78bc70eaa4bf2bf7926efd8738c012c381d03a1f4771372"
+    },
+    "snapshotIgnoredByGit": true
+  },
+  "candidateRecords": [
+    {
+      "gbifId": 3046181170,
+      "occurrenceId": "796166",
+      "catalogNumber": "NMI 5196",
+      "recordedScientificName": "Leiognathus daura (Cuvier, 1829)",
+      "gbifBackboneAcceptedName": "Karalla daura (Cuvier, 1829)",
+      "gbifBackboneStatus": "SYNONYM",
+      "basisOfRecord": "PRESERVED_SPECIMEN",
+      "sourceStateProvince": "Aurora",
+      "eventDate": "1974",
+      "locality": null,
+      "waterBody": null,
+      "coordinateUncertaintyInMeters": null,
+      "coordinatesIncludedInTrackedReview": false,
+      "recordLicense": "CC-BY-4.0",
+      "gbifIssues": [
+        "GEODETIC_DATUM_ASSUMED_WGS84",
+        "COLLECTION_MATCH_NONE"
+      ]
+    },
+    {
+      "gbifId": 3046181505,
+      "occurrenceId": "800042",
+      "catalogNumber": "NMI 11672",
+      "recordedScientificName": "Mene maculata (Bloch & Schneider, 1801)",
+      "gbifBackboneAcceptedName": "Mene maculata (Bloch & Schneider, 1801)",
+      "gbifBackboneStatus": "ACCEPTED",
+      "basisOfRecord": "PRESERVED_SPECIMEN",
+      "sourceStateProvince": "Aurora",
+      "eventDate": "1974",
+      "locality": null,
+      "waterBody": null,
+      "coordinateUncertaintyInMeters": null,
+      "coordinatesIncludedInTrackedReview": false,
+      "recordLicense": "CC-BY-4.0",
+      "gbifIssues": [
+        "GEODETIC_DATUM_ASSUMED_WGS84",
+        "COLLECTION_MATCH_NONE"
+      ]
+    }
+  ],
+  "findings": {
+    "auroraStateProvinceRecords": 2,
+    "preservedSpecimens": 2,
+    "sourceRecordYear": 1974,
+    "bothRecordsShareTheSameIndexedCoordinate": true,
+    "recordsWithNamedLocality": 0,
+    "recordsWithNamedWaterBody": 0,
+    "recordsWithCoordinateUncertainty": 0,
+    "recordsWithRecordLevelCCBY4License": 2,
+    "waterbodyCrosswalk": "No record supplies locality, waterBody, municipality/county, or coordinate uncertainty. Both rows share one indexed coordinate, but the dataset description includes landing sites, markets, commercial ports, and nearby seas. The coordinate therefore does not independently establish where either specimen was caught or identify an Aurora river, lake, estuary, or marine capture site."
+  },
+  "interpretation": "These two records are source-reported administrative candidates only. The dataset's collection scope does not establish wild capture in Aurora waters, and the common point is not a named-waterbody crosswalk. GBIF's accepted-name mapping is recorded as a database interpretation, not an independent specimen re-identification.",
+  "rights": {
+    "dataset": "The IPT resource metadata and both GBIF occurrence records state CC BY 4.0. Attribute the dataset if reusing its records.",
+    "trackedReview": "This review retains names and collection identifiers for research triage, omits coordinates, and does not redistribute the Darwin Core archive.",
+    "publicationApproval": false
+  },
+  "disposition": {
+    "candidateSpeciesLabelsAddedToRegionalChecklist": 0,
+    "occurrenceRowsAdded": 0,
+    "waterbodyAssignmentsAdded": 0,
+    "geometryAdded": false,
+    "photosCopiedOrApproved": 0,
+    "publicAppRowsAdded": 0,
+    "publicationApproval": false,
+    "centralLuzonCoverageComplete": false
+  },
+  "nextAction": "Keep both records as research-only until a rights-cleared primary catalog or collection record resolves capture locality, the shared coordinate's meaning and uncertainty, and the source's landing/market versus capture-site distinction. Continue seeking independently localized freshwater, brackish, and marine fish evidence for Aurora.",
+  "sources": [
+    {
+      "sourceId": "asean-cb-national-museum-fish-collection-gbif",
+      "url": "https://ipt.aseanbiodiversity.org/resource?r=ph_fish_collection_museum_b1&request_locale=en&v=1.38",
+      "supports": "Dataset version, 8,225 core-record count, CC BY 4.0 terms, and the collection description that includes commercial-port landing sites, markets, and nearby seas."
+    },
+    {
+      "sourceId": "asean-cb-national-museum-fish-collection-gbif",
+      "url": "https://api.gbif.org/v1/occurrence/search?datasetKey=18896efa-22df-4fbd-9782-42f47257e753&country=PH&stateProvince=Aurora&limit=100",
+      "supports": "Two Aurora stateProvince records, preserved-specimen basis, source names, catalog numbers, event year, missing locality/waterBody/uncertainty fields, shared coordinate, record-level licenses, and GBIF backbone interpretation."
+    },
+    {
+      "sourceId": "asean-cb-national-museum-fish-collection-gbif",
+      "url": "https://www.gbif.org/dataset/18896efa-22df-4fbd-9782-42f47257e753",
+      "supports": "Dataset identity and GBIF registration."
+    }
+  ]
+}

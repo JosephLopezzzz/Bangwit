@@ -1286,7 +1286,7 @@
     },
     {
       "path": "data/research/philippines/luzon-completion-manifest.json",
-      "sha256": "7bc2f3f5b092c9b4e291008b30d6f82ab5b9a11238a4a2d5d8a73b31d5f0d0e4"
+      "sha256": "2e7147963c65e4f11fa98a5aaa7257f319e162a439d753f30bb862989ebb6a2d"
     },
     {
       "path": "data/research/philippines/makiling-gbif-source-review.json",
@@ -2907,6 +2907,10 @@
     {
       "path": "data/research/philippines/national/reviews/central-luzon-aurora-maria-aurora-supplement-site-method-crosscheck-20261127.json",
       "sha256": "68b102515f5c9da82e28971db5167df5b4c7723429d36a669fb026f61bc22c4e"
+    },
+    {
+      "path": "data/research/philippines/national/reviews/central-luzon-aurora-nmp-gbif-specimen-screen-20261203.json",
+      "sha256": "f1854b7234ec29892b3580c063224a6bf00acbbb84a5355d0208083ea2c1ad44"
     },
     {
       "path": "data/research/philippines/national/reviews/central-luzon-aurora-psa-2021-inland-municipal-production-review-20261203.json",
@@ -4638,7 +4642,7 @@
     },
     {
       "path": "src/data/palico-river-survey-evidence.json",
-      "sha256": "9b6bedfe5be10e9d56a15c026434ecc38fb7694cca9af03232eefc595eb09f58"
+      "sha256": "006377a1d0b78f234425142fbba42aac9c891029ff2a68d9d3d4b15b5f7274b4"
     },
     {
       "path": "src/data/pansipit-river-gbif-evidence.json",
@@ -4658,24 +4662,24 @@
     }
   ],
   "summary": {
-    "reviewArtifactsScanned": 522,
+    "reviewArtifactsScanned": 523,
     "regionCount": 8,
     "sourceRegistryUniqueIds": 1397,
     "sourceIdentityCrosswalkGroups": 10,
     "reviewClassifications": {
-      "directly-linked": 453,
+      "directly-linked": 454,
       "indirectly-linked": 30,
       "national-context-only": 2,
       "shared-across-regions": 37
     },
     "brokenOrUnresolvedJsonReferences": 0,
     "missingSourceIdLinks": 0,
-    "localRawReferenceCount": 986,
-    "localRawReferencesAvailable": 30,
+    "localRawReferenceCount": 987,
+    "localRawReferencesAvailable": 31,
     "localRawReferencesUnresolved": 956,
     "localRawHashMismatchReferences": 1,
     "localRawNonmatchingBasenameCandidates": 1,
-    "uniqueLocalRawInputsMatched": 30,
+    "uniqueLocalRawInputsMatched": 31,
     "manuallyReviewedRegionalAssociations": 32,
     "nationalContextArtifacts": 3,
     "unlinkedManualAssociations": 0,
@@ -4711,10 +4715,10 @@
       "rolloutKey": "L3",
       "regionId": "0300000000",
       "name": "Region III (Central Luzon)",
-      "manifestReferenceCount": 208,
-      "directlyLinkedReviewCount": 196,
+      "manifestReferenceCount": 209,
+      "directlyLinkedReviewCount": 197,
       "indirectlyLinkedReviewCount": 17,
-      "declaredOrLinkedReviewCount": 214,
+      "declaredOrLinkedReviewCount": 215,
       "unaccountedExplicitReviewCount": 0,
       "baselineReviewed": false,
       "scopeFrozen": false
@@ -7849,6 +7853,32 @@
       "publicationApproval": null,
       "sourceIds": [
         "dimaquibo-2025-north-luzon-teleost-dna-barcode-dataset"
+      ],
+      "missingSourceIds": [],
+      "explicitSuccessorReferences": []
+    },
+    {
+      "path": "data/research/philippines/national/reviews/central-luzon-aurora-nmp-gbif-specimen-screen-20261203.json",
+      "sha256": "f1854b7234ec29892b3580c063224a6bf00acbbb84a5355d0208083ea2c1ad44",
+      "reviewId": "central-luzon-aurora-nmp-gbif-specimen-screen-20261203",
+      "reviewedOn": "2026-12-03",
+      "phaseId": "L3",
+      "declaredRegionIds": [
+        "0300000000"
+      ],
+      "manualAssociation": null,
+      "nationalContextDisposition": null,
+      "directRegionIds": [
+        "0300000000"
+      ],
+      "indirectRegionIds": [],
+      "relatedRegionIds": [
+        "0300000000"
+      ],
+      "classification": "directly-linked",
+      "publicationApproval": null,
+      "sourceIds": [
+        "asean-cb-national-museum-fish-collection-gbif"
       ],
       "missingSourceIds": [],
       "explicitSuccessorReferences": []
@@ -19672,7 +19702,7 @@
     },
     {
       "path": "src/data/palico-river-survey-evidence.json",
-      "sha256": "9b6bedfe5be10e9d56a15c026434ecc38fb7694cca9af03232eefc595eb09f58",
+      "sha256": "006377a1d0b78f234425142fbba42aac9c891029ff2a68d9d3d4b15b5f7274b4",
       "renderedBy": "src/components/palico-river-survey-evidence.tsx",
       "evidenceKind": "species-evidence-projection",
       "recordCounts": {
@@ -22213,6 +22243,19 @@
         "referencedPath": "data/research/philippines/raw/national/maria-aurora-generic-site-osm-crosswalk-20261127/overpass-response.json",
         "availability": "not-found-locally",
         "matchedFiles": [],
+        "nonmatchingCandidates": []
+      },
+      {
+        "from": "data/research/philippines/national/reviews/central-luzon-aurora-nmp-gbif-specimen-screen-20261203.json",
+        "field": "$.query.rawResponse.path",
+        "referencedPath": "data/research/philippines/raw/central-luzon-aurora-nmp-gbif-screen-20261203/stateProvince-Aurora.json",
+        "availability": "available-and-hash-verified",
+        "matchedFiles": [
+          {
+            "path": "data/research/philippines/raw/central-luzon-aurora-nmp-gbif-screen-20261203/stateProvince-Aurora.json",
+            "sha256": "752146a4102f6a25b78bc70eaa4bf2bf7926efd8738c012c381d03a1f4771372"
+          }
+        ],
         "nonmatchingCandidates": []
       },
       {
@@ -28014,6 +28057,11 @@
       }
     ],
     "localRawInputs": [
+      {
+        "path": "data/research/philippines/raw/central-luzon-aurora-nmp-gbif-screen-20261203/stateProvince-Aurora.json",
+        "sha256": "752146a4102f6a25b78bc70eaa4bf2bf7926efd8738c012c381d03a1f4771372",
+        "referenceCount": 1
+      },
       {
         "path": "data/research/philippines/raw/kaum-catalog-crosswalk-20261121/batch-1.json",
         "sha256": "ef374cf3173120fe02097c72f09b79050539fee0f2ea91e1a4fcdd169ae5178e",
