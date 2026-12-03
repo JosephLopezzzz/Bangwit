@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "central-luzon-aurora-dipaculao-supplement-site-sample-review-20261203",
+  "reviewedOn": "2026-12-03",
+  "phaseId": "L3",
+  "regionId": "0300000000",
+  "regionName": "Region III (Central Luzon)",
+  "province": "Aurora",
+  "municipalityAsReported": "Dipaculao",
+  "waterbodyNamesAsReported": [],
+  "status": "same-study-supplement-crosswalk;two-generic-river-site-sample-sets;site1-no-matching-rows;reuse-unresolved;research-only",
+  "question": "Does the 2025 North Luzon barcode supplement link specimen rows to the paper's three generic Dipaculao river sites, and can these rows be used as public species records?",
+  "sourceIds": [
+    "dimaquibo-2025-north-luzon-teleost-dna-barcode-dataset"
+  ],
+  "relatedReviews": [
+    "national-luzon-north-luzon-teleost-dna-barcode-dataset-source-review-20261106",
+    "central-luzon-north-luzon-genbank-project-metadata-screen-20261124",
+    "central-luzon-aurora-maria-aurora-supplement-site-method-crosscheck-20261127",
+    "central-luzon-aurora-ditumabo-river-barcode-supplement-crosswalk-20261202"
+  ],
+  "method": {
+    "articleCrosswalk": "Compared the three Dipaculao site labels and their river remarks in the article's Table 1 with exact Sampling area labels in worksheet STS1B. Aurora of the publisher's supplementary workbook. This is a within-publication-package crosswalk, not independent confirmation of a named river or channel.",
+    "supplementAudit": "Downloaded the publisher-linked workbook and parsed only the relevant site, date, field-collection, and source-name cells in memory with Python standard-library ZIP/XML readers. The local ignored file matches the existing receipt hash. No taxon roster, voucher row, accession list, coordinate, image, or sequence was copied into this review.",
+    "rawReceipt": {
+      "path": "data/research/philippines/raw/41597_2025_5758_MOESM2_ESM.xlsx",
+      "ignoredByGit": true,
+      "committed": false,
+      "bytes": 85445,
+      "sha256": "7004383bf7069bab34d5f82fe78778cb0a9f630755a150d42b517eb2370f06ca"
+    },
+    "limits": "The site names are generic labels, the paper calls the sites rivers without giving named watercourses, and this supplement belongs to the same publication as the article. Article-level CC BY-NC-ND terms and the unverified separate supplement reuse terms do not authorize a Bangwit adaptation or roster redistribution."
+  },
+  "findings": {
+    "articleSitesAsReported": [
+      "Dipaculao site1",
+      "Dipaculao site2",
+      "Dipaculao site3"
+    ],
+    "siteSummary": [
+      {
+        "siteLabel": "Dipaculao site1",
+        "articleRemark": "river",
+        "matchingSupplementRows": 0,
+        "interpretation": "No exact site1 sampling-area row was found in this workbook worksheet. This is a workbook-level result only and is not evidence of no fish or no fieldwork at the site."
+      },
+      {
+        "siteLabel": "Dipaculao site2",
+        "articleRemark": "river",
+        "matchingSupplementRows": 5,
+        "distinctSourceTaxonLabels": 3,
+        "collectionMethod": "All matching rows are marked Collected in field.",
+        "collectionDateAsReported": "2023-06-20"
+      },
+      {
+        "siteLabel": "Dipaculao site3",
+        "articleRemark": "river",
+        "matchingSupplementRows": 25,
+        "distinctSourceTaxonLabels": 12,
+        "collectionMethod": "All matching rows are marked Collected in field.",
+        "collectionDateAsReported": "2023-06-21"
+      }
+    ],
+    "combined": {
+      "matchingSupplementRows": 30,
+      "distinctSourceTaxonLabels": 15,
+      "marketPurchaseRows": 0,
+      "namedWatercourseAssignments": 0,
+      "abundanceEstimate": false
+    },
+    "interpretation": "The article and supplement link 30 historical field-collected specimen rows and 15 distinct source-reported taxon labels to two generic Dipaculao river-site labels. The site labels do not identify a specific river, and the row totals are not current presence, population abundance, or a complete fish checklist for Dipaculao."
+  },
+  "rights": {
+    "article": "The article states CC BY-NC-ND 4.0; adaptation and redistribution of article material are not approved here.",
+    "supplement": "No separate license or reuse terms for the supplementary workbook or specimen-level metadata were verified.",
+    "publicationApproval": false,
+    "disposition": "Do not copy the roster, voucher rows, accessions, coordinates, or images into Bangwit. This review retains only concise counts and source links for internal research triage."
+  },
+  "decision": {
+    "historicalSiteSampleLinkSupported": true,
+    "namedRiverCrosswalksAccepted": 0,
+    "sourceTaxonLabelsPromoted": 0,
+    "speciesAssertionsAdded": 0,
+    "occurrenceRowsAdded": 0,
+    "coordinatesCopied": 0,
+    "geometryAdded": false,
+    "photosCopiedOrApproved": 0,
+    "publicAppRowsAdded": 0,
+    "publicationApproval": false,
+    "auroraCoverageComplete": false
+  },
+  "nonClaims": [
+    "The article and supplement are one study source, not independent confirmation.",
+    "A source-reported river-site label and a coordinate in the article do not identify a named channel or prove the exact specimen capture point.",
+    "A zero row match for site1 does not establish fish absence or that sampling did not occur.",
+    "The records do not establish current presence, abundance, catchability, diet, bait suitability, fishing access, legal status, or safety."
+  ],
+  "nextAction": "Keep the Dipaculao specimen labels research-only. Seek a rights-cleared site map, author-provided field record, or authoritative hydrographic dataset before assigning either generic site to a named river; use public checklist claims only after the source's reuse basis is clear. Continue independent Aurora and Central Luzon freshwater discovery.",
+  "sources": [
+    {
+      "sourceId": "dimaquibo-2025-north-luzon-teleost-dna-barcode-dataset",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12475234/",
+      "supplementUrl": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41597-025-05758-3/MediaObjects/41597_2025_5758_MOESM2_ESM.xlsx",
+      "supports": "Table 1's three Dipaculao site labels and river remarks, article-level license statement, and the publisher-supplied STS1B Aurora sample metadata used for aggregate row counts."
+    }
+  ]
+}
