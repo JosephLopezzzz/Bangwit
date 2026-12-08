@@ -98,10 +98,13 @@ export function WarningToolbar({
           </>
         ) : (
           <>
+            <details className="warning-preview">
+              <summary>{lang === "fil" ? "Demo ng babala" : "Warning demo"}</summary>
             <button type="button" className="ui-button ui-button--secondary" onClick={() => onDemoChange("warnings")}>
               <FlaskConical aria-hidden="true" size={15} />
               {copy.preview}
             </button>
+            </details>
             <button
               type="button"
               className="ui-button ui-button--secondary map-warning-refresh"

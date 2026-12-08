@@ -56,11 +56,16 @@ export const filDictionary: Dictionary = {
     selectLanguage: "Pumili ng wika / Select language",
   },
   onboarding: {
+    openWelcome: "Buksan ang pambungad",
+    endTour: "Tapusin ang gabay",
+    intro: "Tingnan ang mga katubigan sa Pilipinas at itala ang mga huli mo.",
+    preferences: "Mga kagustuhan sa pangingisda (opsyonal)",
+    tourBtn: "Tingnan ang gabay",
     tagFirst: "Mabilis na setup · puwedeng i-skip",
     tagEdit: "Preferences",
-    title: "Kumusta, mangingisda!",
-    desc: "Iangkop ang Bangwit sa paraan mo ng pangingisda. Mananatili sa device ang preferences sa prototype.",
-    fisherTypeLabel: "Ano ang pinakamalapit sa iyo?",
+    title: "Maligayang pagdating sa Bangwit",
+    desc: "Sa browser na ito naka-save ang mga pinili mo.",
+    fisherTypeLabel: "Paano ka nangingisda?",
     preferredWaterLabel: "Saan ka madalas mangisda?",
     skipBtn: "Skip muna",
     closeBtn: "Isara",
@@ -85,27 +90,27 @@ export const filDictionary: Dictionary = {
     steps: [
       {
         title: "Pumili ng lugar na titingnan",
-        text: "Pumili ng Cavite area para mag-browse. Hindi nito kinukumpirma ang pahintulot mangisda o legal na hangganan ng katubigan. Maaaring wala pang beripikadong lokal na species o tuntunin.",
+        text: "Pumili ng probinsya sa mapa. Sa Cavite, puwede ring pumili ng look. Hindi nito kinukumpirma ang pahintulot mangisda o legal na hangganan ng katubigan.",
       },
       {
-        title: "Basahin ang status at coverage",
-        text: "Paghiwalayin ang naitalang species, legal na rules, at personal mong huli. Kapag kulang ang datos, malinaw itong sasabihin.",
+        title: "Maghanap ng tala ng isda",
+        text: "Gamitin ang siyentipikong pangalan para maghanap sa mga tala ng Cavite. Makikita sa bawat pag-aaral ang pinagmulan ng datos.",
       },
       {
-        title: "I-log ang huli mo",
-        text: "Kapag bukas na ang journal, mase-save ang tala sa device kahit offline. Wala pang cloud sync at hindi kinukuha ang GPS.",
+        title: "Itala ang huli mo",
+        text: "Ilagay ang isda at petsa. Puwede ring magdagdag ng larawan. Sa browser na ito mase-save ang tala.",
       },
       {
-        title: "Buuin ang My Species",
-        text: "Ang identified species sa personal mong catch log ang magbubukas ng collection card.",
+        title: "Tingnan ang mga isdang nahuli mo",
+        text: "Kapag natukoy mo ang isda sa talaan ng huli, lalabas ito sa My Species.",
       },
     ],
   },
   home: {
     tag: "Pilipinas · Cavite pilot",
     pilotBadge: "Hindi pa verified ang local records",
-    title: "Saan tayo mangingisda?",
-    subtitle: "Tingnan ang mga outline ng lalawigan sa Pilipinas; Cavite ang kasalukuyang pilot area.",
+    title: "Mga katubigan ng Pilipinas",
+    subtitle: "Pumili ng probinsya. Sa Cavite pa lang may listahan ng mga pangisdaan.",
     safetyTag: "Bago bumiyahe",
     safetyTitle: "Safety at advisories",
     safetyStatus: "Hindi live",
@@ -121,7 +126,7 @@ export const filDictionary: Dictionary = {
     footerRight: "2020 data ang gamit sa mga outline; hindi verified ang species, access, rules, at live alerts.",
   },
   areaExplorer: {
-    heading: "Galugarin ang mga lalawigan sa Pilipinas",
+    heading: "Mapa ng mga probinsya",
     provinceSelectLabel: "Pumili ng lalawigan",
     provinceSearchLabel: "Maghanap ng lalawigan",
     provinceNoResults: "Walang lalawigang tumutugma sa paghahanap.",
@@ -243,8 +248,8 @@ export const filDictionary: Dictionary = {
     journalHeading: "Ang iyong journal",
     catchesCount: "huli",
     loadingJournal: "Binubuksan ang journal…",
-    emptyTitle: "Dito magsisimula ang kuwento mo",
-    emptyDesc: "Wala ka pang naitatala. I-log ang unang huli mo sa form.",
+    emptyTitle: "Wala pang naitalang huli",
+    emptyDesc: "Itala ang unang huli mo. Puwede kang magdagdag ng larawan.",
     emptyPrivacyNote: "Ikaw lang ang may access sa mga tala sa browser na ito.",
     viewMySpecies: "Tingnan ang My Species",
     deleteCatchAria: "Burahin ang catch na",
@@ -534,10 +539,10 @@ export const filDictionary: Dictionary = {
     opensTab: "(magbubukas sa bagong tab)",
   },
   angatGbifEvidence: {
-    title: "Angat Dam at Ilog Angat Â· makasaysayang specimen",
+    title: "Angat Dam at Ilog Angat · makasaysayang specimen",
     description:
       "Isang CAS Ichthyology collection record ang nag-ulat ng dalawang Arius dispar na nakolekta noong 1929.",
-    scope: "Bulacan Â· Central Luzon. Eksakto ang source locality text; walang map pin.",
+    scope: "Bulacan · Central Luzon. Eksakto ang source locality text; walang map pin.",
     localityLabel: "Locality sa source",
     collectionDateLabel: "Petsa ng pagkolekta",
     recordCountLabel: "GBIF occurrence record",
@@ -617,9 +622,9 @@ export const filDictionary: Dictionary = {
   species: {
     tag: "Kasaysayan ng Cavite · checklist ng Taal · survey sa Palico-Lian",
     badge: "Coverage pending",
-    title: "Species explorer",
-    subtitle: "Suriin ang historical records sa Cavite, checklist ng Lawa ng Taal at survey ng Ilog Palico-Lian.",
-    searchPlaceholder: "Hanapin ang recorded o accepted scientific name",
+    title: "Mga tala ng isda",
+    subtitle: "Maghanap sa mga tala ng Cavite o pumili ng pag-aaral sa ibaba.",
+    searchPlaceholder: "Hanapin ang siyentipikong pangalan",
     waterFilterLabel: "Uri ng tubig",
     statusFilterLabel: "Status ng species",
     allWaters: "Lahat ng uri",
@@ -678,12 +683,12 @@ export const filDictionary: Dictionary = {
   fishActivity: {
     tag: "Para sa anglers · gabay sa pagpaplano",
     title: "Aktibidad ng isda",
-    description: "Magplano gamit ang oras at kondisyon ng tubig, pagkatapos itala ang nangyari sa iyong fishing trip.",
+    description: "Tingnan ang lagay ng dagat o itala ang paglalakbay mo.",
     waterTypeLabel: "Uri ng tubig",
     waterTypes: { sea: "Dagat", lake: "Lawa", river: "Ilog" },
     coverageTitle: "Saklaw ng forecast",
     seaCoverage:
-      "May live model conditions para sa isang coastal pilot malapit sa Puerto Azul, Ternate, Cavite. Maaaring ilang kilometro ang layo ng model grid sa pinangalanang punto.",
+      "Tantiya ng modelo para sa 14.7833° N, 120.6833° E. Maaaring iba ang lokasyon ng marine grid cell.",
     freshwaterCoverage:
       "Wala pang live activity forecast para sa lawa at ilog. Maaari ka pa ring magtala rito ng fishing trip para makabuo ng lokal na datos sa Bangwit.",
     loading: "Kinukuha ang lokal na kondisyon sa dagat…",
@@ -770,14 +775,12 @@ export const filDictionary: Dictionary = {
     tag: "Personal collection · device only",
     badge: "species discovered",
     title: "My Species",
-    subtitle:
-      "Bawat identified species sa personal catch log mo ay may card rito. Hindi ito public sighting o verified regional record.",
+    subtitle: "Mga isdang natukoy mo sa talaan ng huli.",
     loading: "Binubuksan ang collection…",
     emptyTag: "Your collection",
-    emptyTitle: "Simulan ang species collection mo",
-    emptyDesc:
-      "Kapag nag-log ka ng identified species, mabubuksan dito ang collection card nito. Ang hindi pa natukoy ay mananatili sa My Catches.",
-    logCatchBtn: "Mag-log ng catch",
+    emptyTitle: "Wala pang natukoy na isda",
+    emptyDesc: "Pumili ng uri ng isda kapag nagtala ka ng huli. Lalabas ito rito.",
+    logCatchBtn: "Buksan ang mga huli ko",
     unidentifiedBanner: "hindi pa natukoy na catch ang nasa journal at hindi pa idinadagdag sa collection.",
     cardTag: "Personal collection",
     personalCatchesLabel: "personal catch",
@@ -829,8 +832,8 @@ export const filDictionary: Dictionary = {
   },
   offline: {
     tag: "Bangwit · Offline",
-    title: "Mahina o walang signal",
-    desc: "Hindi ma-load ang pahinang ito ngayon. Ang mga tala ng huli mo ay nasa device mo.",
+    title: "Walang koneksyon",
+    desc: "Kung nabuksan mo na ang talaan ng huli sa device na ito, magagamit mo ito kahit offline.",
     catchesBtn: "Puntahan ang My Catches",
   },
   termsPage: {
@@ -905,7 +908,7 @@ export const filDictionary: Dictionary = {
       {
         heading: "Forecast at source links",
         content:
-          "Humihiling ang map ng public advisories mula sa website na ito at maaaring mag-cache ng validated public snapshot sa browser storage. Humihingi rin ang fish-activity page sa Open-Meteo ng public timing at marine forecast para sa nakapirming Puerto Azul, Ternate pilot point; walang trip entry, profile field o GPS ng device ang ipinapadala. Maaaring magproseso ang forecast provider ng request metadata gaya ng IP address ayon sa sarili nitong notice. Hindi kasama sa backup ang forecast cache at nabubura ito sa Settings erasure. Tantiya lang ang kondisyon sa forecast at hindi nito pinatutunayan ang activity ng isda o kaligtasan. Kapag binuksan ang external source link, pupunta ka sa website ng provider at ang sariling privacy practices nito ang iiral doon.",
+          "Humihiling ang map ng public advisories mula sa website na ito at maaaring mag-cache ng validated public snapshot sa browser storage. Humihingi rin ang fish-activity page sa Open-Meteo ng public timing at marine forecast para sa nakapirming puntong 14.7833° N, 120.6833° E; walang trip entry, profile field o GPS ng device ang ipinapadala. Maaaring magproseso ang forecast provider ng request metadata gaya ng IP address ayon sa sarili nitong notice. Hindi kasama sa backup ang forecast cache at nabubura ito sa Settings erasure. Tantiya lang ang kondisyon sa forecast at hindi nito pinatutunayan ang activity ng isda o kaligtasan. Kapag binuksan ang external source link, pupunta ka sa website ng provider at ang sariling privacy practices nito ang iiral doon.",
       },
       {
         heading: "Pagbabahagi at access",

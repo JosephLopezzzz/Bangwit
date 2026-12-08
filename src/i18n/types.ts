@@ -54,6 +54,11 @@ export type Dictionary = {
     selectLanguage: string;
   };
   onboarding: {
+    openWelcome: string;
+    endTour: string;
+    intro: string;
+    preferences: string;
+    tourBtn: string;
     tagFirst: string;
     tagEdit: string;
     title: string;

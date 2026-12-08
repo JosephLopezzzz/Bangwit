@@ -1,6 +1,7 @@
 "use client";
 
 import { BriefcaseBusiness, Compass, Droplets, Fish, Users, Waves } from "lucide-react";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -23,12 +24,11 @@ const THEME_KEY = "bangwit.theme";
 const LANG_KEY = "bangwit.lang";
 const TOUR_PATH_TARGETS = [
   { path: "/", target: "#areaPicker" },
-  { path: "/species", target: "#speciesNotice" },
+  { path: "/species", target: "#cavite-search-heading" },
   { path: "/catches", target: "#catchForm" },
-  { path: "/my-species", target: "#collectionNotice" },
+  { path: "/my-species", target: ".my-species-heading-row" },
 ];
 
-type ProfileMode = "first" | "edit";
 type ColorTheme = "light" | "dark";
 type NativeViewTransition = { finished: Promise<void> };
 
@@ -43,7 +43,8 @@ type BangwitContextValue = {
   setLang: (lang: Language) => void;
   dict: Dictionary;
   profile: FisherProfile | null;
-  openProfile: (mode: ProfileMode) => void;
+  openProfile: () => void;
+  openWelcome: () => void;
   showMessage: (message: string) => void;
   startTour: () => void;
 };
@@ -90,8 +91,8 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
   const [policyChecked, setPolicyChecked] = useState(false);
   const [policyRead, setPolicyRead] = useState(false);
   const [profile, setProfile] = useState<FisherProfile | null>(null);
-  const [profileOpen, setProfileOpen] = useState(false);
-  const [profileMode, setProfileMode] = useState<ProfileMode>("first");
+  const [profileOpen, setProfileOpen] = useState<"welcome" | "edit" | null>(null);
+  const [preferencesChanged, setPreferencesChanged] = useState(false);
   const [fisherType, setFisherType] = useState<FisherProfile["type"]>("exploring");
   const [preferredWater, setPreferredWater] = useState<FisherProfile["water"]>("any");
   const [selectedArea, setSelectedAreaState] = useState(CAVITE_AREAS[0]);
@@ -127,7 +128,13 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
     let didAccept = false;
     try {
       didAccept = hasCurrentPolicyAcceptance();
-      setProfile(readProfile());
+      const savedProfile = readProfile();
+      setProfile(savedProfile);
+      if (didAccept && localStorage.getItem(ONBOARDING_KEY) === "pending") {
+        setFisherType(savedProfile?.type ?? "exploring");
+        setPreferredWater(savedProfile?.water ?? "any");
+        setProfileOpen("welcome");
+      }
     } catch {
       setMessage(
         savedLang === "fil"
@@ -137,14 +144,6 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
     }
     setAccepted(didAccept);
     setReady(true);
-    if (didAccept) {
-      try {
-        if (!localStorage.getItem(ONBOARDING_KEY)) setProfileOpen(true);
-        else if (!localStorage.getItem(TOUR_KEY)) setTourStep(0);
-      } catch {
-        /* The user can still open the guide manually. */
-      }
-    }
   }, []);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: A language change replaces the policy text and must reset reading and checkbox progress.
@@ -187,7 +186,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
     const focusable = () =>
       Array.from(
         dialog.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          'summary, a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         ),
       ).filter((element) => element.offsetParent !== null);
     dialog.querySelector<HTMLElement>("[data-initial-focus]")?.focus();
@@ -251,15 +250,18 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const openProfile = useCallback(
-    (mode: ProfileMode) => {
-      setProfileMode(mode);
+  const openSetup = useCallback(
+    (mode: "welcome" | "edit") => {
+      setPreferencesChanged(false);
       setFisherType(profile?.type ?? "exploring");
       setPreferredWater(profile?.water ?? "any");
-      setProfileOpen(true);
+      setProfileOpen(mode);
     },
     [profile],
   );
+
+  const openProfile = useCallback(() => openSetup("edit"), [openSetup]);
+  const openWelcome = useCallback(() => openSetup("welcome"), [openSetup]);
 
   const startTour = useCallback(() => setTourStep(0), []);
 
@@ -329,6 +331,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
       dict,
       profile,
       openProfile,
+      openWelcome,
       showMessage: setMessage,
       startTour,
     }),
@@ -344,6 +347,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
       dict,
       profile,
       openProfile,
+      openWelcome,
       startTour,
     ],
   );
@@ -356,7 +360,8 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
         JSON.stringify({ acceptedAt: new Date().toISOString(), version: POLICY_VERSION }),
       );
       setAccepted(true);
-      setProfileOpen(true);
+      openWelcome();
+      localStorage.setItem(ONBOARDING_KEY, "pending");
     } catch {
       setMessage(
         lang === "fil"
@@ -380,13 +385,14 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
         );
       }
     }
-    try {
-      if (profileMode === "first") localStorage.setItem(ONBOARDING_KEY, "yes");
-      setProfileOpen(false);
-      if (profileMode === "first" && !localStorage.getItem(TOUR_KEY)) setTourStep(0);
-    } catch {
-      setProfileOpen(false);
+    if (profileOpen === "welcome") {
+      try {
+        localStorage.setItem(ONBOARDING_KEY, "yes");
+      } catch {
+        // The welcome can still close when the browser cannot save its state.
+      }
     }
+    setProfileOpen(null);
   }
 
   function closeTour(markDone: boolean) {
@@ -408,6 +414,44 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
     else setTourStep(next);
   }
 
+  const preferenceFields = profileOpen && (
+    <>
+      <label className="ui-field-label mt-4 block" htmlFor="fisherType">
+        {dict.onboarding.fisherTypeLabel}
+      </label>
+      <DropdownSelect
+        initialFocus={profileOpen === "edit"}
+        id="fisherType"
+        label={dict.onboarding.fisherTypeLabel}
+        value={fisherType}
+        onValueChange={(value) => { setFisherType(value as FisherProfile["type"]); setPreferencesChanged(true); }}
+        className="mt-2"
+        options={[
+          { value: "exploring", label: dict.onboarding.types.exploring, icon: Compass },
+          { value: "angler", label: dict.onboarding.types.angler, icon: Fish },
+          { value: "livelihood", label: dict.onboarding.types.livelihood, icon: BriefcaseBusiness },
+          { value: "both", label: dict.onboarding.types.both, icon: Users },
+        ]}
+      />
+      <label className="ui-field-label mt-3 block" htmlFor="preferredWater">
+        {dict.onboarding.preferredWaterLabel}
+      </label>
+      <DropdownSelect
+        id="preferredWater"
+        label={dict.onboarding.preferredWaterLabel}
+        value={preferredWater}
+        onValueChange={(value) => { setPreferredWater(value as FisherProfile["water"]); setPreferencesChanged(true); }}
+        className="mt-2"
+        options={[
+          { value: "any", label: dict.onboarding.waters.any, icon: Waves },
+          { value: "saltwater", label: dict.onboarding.waters.saltwater, icon: Waves },
+          { value: "freshwater", label: dict.onboarding.waters.freshwater, icon: Droplets },
+          { value: "brackish", label: dict.onboarding.waters.brackish, icon: Waves },
+        ]}
+      />
+    </>
+  );
+
   return (
     <BangwitContext.Provider value={contextValue}>
       {children}
@@ -420,8 +464,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
             aria-labelledby="policyTitle"
             className="ui-dialog my-auto max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto"
           >
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-teal">{dict.policy.tag}</p>
+            <div className="flex items-center justify-end gap-3">
               {/* Language switcher inside the policy dialog */}
               <fieldset
                 className="flex rounded-lg border border-line bg-paper p-0.5 text-xs font-bold m-0"
@@ -431,7 +474,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={() => setLang("fil")}
                   aria-pressed={lang === "fil"}
-                  className={`rounded-md px-2.5 py-1 transition-colors ${lang === "fil" ? "bg-teal-soft text-teal-dark font-extrabold" : "text-muted hover:text-ink"}`}
+                  className={`rounded-md px-2.5 py-1 transition-colors ${lang === "fil" ? "bg-selected text-selected-ink font-extrabold" : "text-muted hover:text-ink"}`}
                 >
                   Filipino
                 </button>
@@ -439,7 +482,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={() => setLang("en")}
                   aria-pressed={lang === "en"}
-                  className={`rounded-md px-2.5 py-1 transition-colors ${lang === "en" ? "bg-teal-soft text-teal-dark font-extrabold" : "text-muted hover:text-ink"}`}
+                  className={`rounded-md px-2.5 py-1 transition-colors ${lang === "en" ? "bg-selected text-selected-ink font-extrabold" : "text-muted hover:text-ink"}`}
                 >
                   English
                 </button>
@@ -509,59 +552,41 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
               event.stopPropagation();
               finishProfile(false);
             }}
-            className="ui-dialog my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto"
+            className={`ui-dialog my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto ${profileOpen === "welcome" ? "welcome-sheet" : ""}`}
           >
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-teal">
-              {profileMode === "first" ? dict.onboarding.tagFirst : dict.onboarding.tagEdit}
-            </p>
-            <h2 id="welcomeTitle" className="ui-section-title mt-2">
-              {dict.onboarding.title}
+            {profileOpen === "welcome" && (
+              <Image src="/assets/bilog.png" width={88} height={88} unoptimized alt="" className="welcome-bilog" />
+            )}
+            <h2 id="welcomeTitle" tabIndex={-1} data-initial-focus={profileOpen === "welcome" ? true : undefined}
+              className="welcome-heading">
+              {profileOpen === "welcome" ? dict.onboarding.title : dict.settings.profileTag}
             </h2>
-            <p className="mt-3 text-sm leading-6 text-muted">{dict.onboarding.desc}</p>
-            <label className="ui-field-label mt-4 block" htmlFor="fisherType">
-              {dict.onboarding.fisherTypeLabel}
-            </label>
-            <DropdownSelect
-              initialFocus
-              id="fisherType"
-              label={dict.onboarding.fisherTypeLabel}
-              value={fisherType}
-              onValueChange={(value) => setFisherType(value as FisherProfile["type"])}
-              className="mt-2"
-              options={[
-                { value: "exploring", label: dict.onboarding.types.exploring, icon: Compass },
-                { value: "angler", label: dict.onboarding.types.angler, icon: Fish },
-                { value: "livelihood", label: dict.onboarding.types.livelihood, icon: BriefcaseBusiness },
-                { value: "both", label: dict.onboarding.types.both, icon: Users },
-              ]}
-            />
-            <label className="ui-field-label mt-3 block" htmlFor="preferredWater">
-              {dict.onboarding.preferredWaterLabel}
-            </label>
-            <DropdownSelect
-              id="preferredWater"
-              label={dict.onboarding.preferredWaterLabel}
-              value={preferredWater}
-              onValueChange={(value) => setPreferredWater(value as FisherProfile["water"])}
-              className="mt-2"
-              options={[
-                { value: "any", label: dict.onboarding.waters.any, icon: Waves },
-                { value: "saltwater", label: dict.onboarding.waters.saltwater, icon: Waves },
-                { value: "freshwater", label: dict.onboarding.waters.freshwater, icon: Droplets },
-                { value: "brackish", label: dict.onboarding.waters.brackish, icon: Waves },
-              ]}
-            />
-            <div className="mt-5 flex gap-3">
-              <button
-                type="button"
-                onClick={() => finishProfile(false)}
-                className="ui-button ui-button--secondary flex-1"
-              >
-                {profileMode === "first" ? dict.onboarding.skipBtn : dict.onboarding.closeBtn}
-              </button>
-              <button type="button" onClick={() => finishProfile(true)} className="ui-button flex-1">
-                {profileMode === "first" ? dict.onboarding.continueBtn : dict.onboarding.saveBtn}
-              </button>
+            <p className="mt-2 text-sm leading-6 text-muted">
+              {profileOpen === "welcome" ? dict.onboarding.intro : dict.onboarding.desc}
+            </p>
+            {profileOpen === "welcome" ? (
+              <details className="welcome-preferences">
+                <summary>{dict.onboarding.preferences}</summary>
+                {preferenceFields}
+              </details>
+            ) : preferenceFields}
+            <div className="welcome-actions">
+              {profileOpen === "welcome" ? (
+                <>
+                  <button type="button" className="ui-button" onClick={() => finishProfile(preferencesChanged)}>
+                    {dict.onboarding.continueBtn}
+                  </button>
+                  <button type="button" className="ui-button ui-button--secondary" onClick={() => {
+                    finishProfile(preferencesChanged);
+                    startTour();
+                  }}>{dict.onboarding.tourBtn}</button>
+                </>
+              ) : (
+                <>
+                  <button type="button" className="ui-button" onClick={() => finishProfile(true)}>{dict.onboarding.saveBtn}</button>
+                  <button type="button" className="ui-button ui-button--secondary" onClick={() => finishProfile(false)}>{dict.onboarding.closeBtn}</button>
+                </>
+              )}
             </div>
           </section>
         </div>
@@ -575,7 +600,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
           aria-describedby="tourText"
           className="ui-dialog fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl sm:bottom-6"
         >
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em] text-teal">
+          <div className="flex items-center justify-between text-sm font-semibold text-teal">
             <span>{dict.tour.header}</span>
             <span>
               {tourStep + 1} / {TOUR_PATH_TARGETS.length}
@@ -597,7 +622,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
               {dict.common.back}
             </button>
             <button type="button" onClick={() => closeTour(true)} className="ui-button ui-button--secondary">
-              {dict.common.skip}
+              {dict.onboarding.endTour}
             </button>
             <button type="button" onClick={() => advanceTour(1)} className="ui-button">
               {tourStep === TOUR_PATH_TARGETS.length - 1 ? dict.common.done : dict.common.next}

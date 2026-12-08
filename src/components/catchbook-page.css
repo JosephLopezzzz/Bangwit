@@ -190,7 +190,8 @@
 }
 .catch-form-tabs button[aria-selected="true"] {
   border-color: var(--teal);
-  color: var(--teal-dark);
+  background: var(--selected);
+  color: var(--selected-ink);
 }
 .catch-form-tabs :where(button) span,
 .catch-form-tabs :where(button) span {
@@ -470,8 +471,10 @@ textarea.catch-control {
   cursor: pointer;
 }
 .catch-habitat-option:has(input:checked) {
+  --muted: var(--selected-ink);
   border-color: var(--teal);
-  background: var(--teal-soft);
+  background: var(--selected);
+  color: var(--selected-ink);
 }
 .catch-habitat-option input {
   accent-color: var(--teal-action);

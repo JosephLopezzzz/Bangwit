@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Layers, Search } from "lucide-react";
+import { Layers, Search } from "lucide-react";
 import { useState } from "react";
 import { AngatGbifEvidence } from "@/components/angat-gbif-evidence";
 import { useBangwit } from "@/components/bangwit-provider";
@@ -21,7 +21,7 @@ import evidence from "@/data/cavite-historical-evidence.json";
 import { filterHistoricalEvidence } from "@/lib/species-research";
 
 export default function SpeciesPage() {
-  const { selectedArea, dict } = useBangwit();
+  const { selectedArea, dict, lang } = useBangwit();
   const [query, setQuery] = useState("");
   const [locality, setLocality] = useState<"all" | "limbones-cove" | "cavite-manila-bay">("all");
   const [date, setDate] = useState<"all" | "dated" | "undated">("all");
@@ -38,18 +38,16 @@ export default function SpeciesPage() {
   }
 
   return (
-    <main className="ui-page">
+    <main className="ui-page species-page">
       <header className="ui-page-header">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="ui-page-title">{copy.title}</h1>
-          <span className="ui-caption rounded-full bg-amber-50 px-3 py-1 font-semibold text-amber-900">
-            {copy.badge}
-          </span>
         </div>
         <p className="max-w-[75ch] text-muted">{copy.subtitle}</p>
       </header>
 
-      <section className="ui-card" aria-label={copy.title}>
+      <section className="ui-card" aria-labelledby="cavite-search-heading">
+        <h2 id="cavite-search-heading" className="ui-section-title mb-3">{lang === "fil" ? "Mga tala sa Cavite" : "Cavite records"}</h2>
         <div className="grid items-end gap-3 lg:grid-cols-[minmax(200px,1fr)_minmax(160px,0.72fr)_minmax(160px,0.72fr)]">
           <label className="relative block min-w-0">
             <span className="sr-only">{copy.searchPlaceholder}</span>
@@ -97,59 +95,34 @@ export default function SpeciesPage() {
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
-          <details className="group min-w-0">
-            <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-teal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-teal [&::-webkit-details-marker]:hidden">
-              {copy.moreFilters}
-              <ChevronDown aria-hidden="true" size={16} className="group-open:rotate-180" />
-            </summary>
-            <div className="grid gap-3 py-3 sm:grid-cols-2">
-              <div className="min-w-0 text-xs font-semibold text-muted">
-                <span className="block">{copy.waterFilterLabel}</span>
-                <DropdownSelect
-                  id="species-water-filter"
-                  label={copy.waterFilterLabel}
-                  value="all"
-                  disabled
-                  className="mt-1"
-                  options={[{ value: "all", label: copy.allWaters, icon: Layers }]}
-                />
-              </div>
-              <div className="min-w-0 text-xs font-semibold text-muted">
-                <span className="block">{copy.statusFilterLabel}</span>
-                <DropdownSelect
-                  id="species-status-filter"
-                  label={copy.statusFilterLabel}
-                  value="all"
-                  disabled
-                  className="mt-1"
-                  options={[{ value: "all", label: copy.allStatuses, icon: Layers }]}
-                />
-              </div>
-              <p className="text-xs leading-5 text-muted sm:col-span-2">{copy.unavailableFilterNote}</p>
-            </div>
-          </details>
           {activeFilters && (
             <button type="button" onClick={clearEvidenceFilters} className="ui-button ui-button--secondary">
               {copy.clearAllFilters}
             </button>
           )}
-        </div>
       </section>
 
       <HistoricalSpeciesEvidence records={filteredRecords} />
-      <TaalChecklistEvidence />
-      <TaalCasGbifEvidence />
-      <PalicoRiverSurveyEvidence />
-      <MakilingGbifEvidence />
-      <LagunaDeBaySpecimenEvidence />
-      <PansipitRiverGbifEvidence />
-      <AngatGbifEvidence />
-      <BulacanManilaBayGbifEvidence />
-      <PasigRiverSpeciesEvidence />
-      <ManilaBaySharedGbifEvidence />
-      <PalawanStiphodonEvidence />
-      <FeedingGuides />
+      <h2 className="guide-index-title">{lang === "fil" ? "Iba pang sanggunian" : "More field records"}</h2>
+      {[
+        { title: dict.taalChecklist.title, Content: TaalChecklistEvidence },
+        { title: dict.taalCasGbifEvidence.title, Content: TaalCasGbifEvidence },
+        { title: dict.palicoRiverEvidence.title, Content: PalicoRiverSurveyEvidence },
+        { title: dict.makilingGbifEvidence.title, Content: MakilingGbifEvidence },
+        { title: dict.lagunaDeBaySpecimenEvidence.title, Content: LagunaDeBaySpecimenEvidence },
+        { title: dict.pansipitRiverGbifEvidence.title, Content: PansipitRiverGbifEvidence },
+        { title: dict.angatGbifEvidence.title, Content: AngatGbifEvidence },
+        { title: dict.bulacanManilaBayGbifEvidence.title, Content: BulacanManilaBayGbifEvidence },
+        { title: dict.pasigRiverSpeciesEvidence.title, Content: PasigRiverSpeciesEvidence },
+        { title: dict.manilaBaySharedGbifEvidence.title, Content: ManilaBaySharedGbifEvidence },
+        { title: dict.palawanStiphodonEvidence.title, Content: PalawanStiphodonEvidence },
+        { title: dict.feedingGuides.title, Content: FeedingGuides },
+      ].map(({ title, Content }) => (
+        <details key={title} className="guide-fold">
+          <summary>{title}</summary>
+          <Content />
+        </details>
+      ))}
 
       <section id="speciesNotice" className="ui-card mt-5" aria-labelledby="species-status-heading">
         <h2 id="species-status-heading" className="ui-section-title">

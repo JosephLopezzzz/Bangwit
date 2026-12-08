@@ -2,39 +2,39 @@
 name: Bangwit
 description: A calm field guide to Philippine province discovery, Cavite waters, and personal catch stories.
 colors:
-  deep-water-teal: "#087f78"
-  deep-current-teal: "#05615d"
-  sea-glass: "#e1f3f0"
-  ink: "#102b35"
-  muted-ink: "#667c84"
-  tidal-line: "#dbe6e6"
-  bay-mist: "#f5f8f7"
-  surface-white: "#ffffff"
-  focus-aqua: "#56b9b0"
+  deep-water-teal: "#07677b"
+  deep-current-teal: "#07596a"
+  sea-glass: "#d9f3f5"
+  ink: "#102749"
+  muted-ink: "#455b6b"
+  tidal-line: "#b7cdd5"
+  Cloud: "#f7fbfc"
+  surface-white: "#f7fbfc"
+  focus-aqua: "#07677b"
   review-surface: "#fffbeb"
   review-copy: "#78350f"
   review-ink: "#451a03"
   error-surface: "#fff1f2"
   error-line: "#fecdd3"
   error-ink: "#881337"
-  province-map-water: "#d9f1f3"
-  province-map-water-night: "#123d49"
-  province-land: "#8eaaa1"
-  province-land-outline: "#e8f7f4"
-  province-land-hover: "#b9dfd6"
-  province-land-hover-outline: "#087f7d"
-  province-land-selected: "#c4d3a9"
-  province-land-selected-hover: "#cedbb8"
-  province-land-selected-outline: "#69804e"
-  province-land-focus: "#102b35"
-  province-land-night: "#698d83"
-  province-land-outline-night: "#b9d1ca"
-  province-land-hover-night: "#8dc3b6"
-  province-land-hover-outline-night: "#d6f7ed"
-  province-land-selected-night: "#98ab7d"
-  province-land-selected-hover-night: "#b1c192"
-  province-land-selected-outline-night: "#dce6b5"
-  province-land-focus-night: "#e7fbf4"
+  province-map-water: "#e3f1f5"
+  province-map-water-night: "#123347"
+  province-land: "#8aa5ad"
+  province-land-outline: "#eff8fa"
+  province-land-hover: "#b5d6de"
+  province-land-hover-outline: "#07677b"
+  province-land-selected: "#40d0e0"
+  province-land-selected-hover: "#64dae7"
+  province-land-selected-outline: "#07596a"
+  province-land-focus: "#102749"
+  province-land-night: "#557984"
+  province-land-outline-night: "#b3cdd4"
+  province-land-hover-night: "#8bbbc4"
+  province-land-hover-outline-night: "#d9f3f5"
+  province-land-selected-night: "#40d0e0"
+  province-land-selected-hover-night: "#64dae7"
+  province-land-selected-outline-night: "#d9f3f5"
+  province-land-focus-night: "#edf6f8"
   hazard-emergency: "#b42332"
   hazard-emergency-night: "#df5660"
   hazard-warning: "#c5650c"
@@ -45,68 +45,68 @@ colors:
   hazard-unknown-night: "#687d84"
 typography:
   display:
-    fontFamily: "Arial, Helvetica, sans-serif"
-    fontSize: "28px"
-    fontWeight: 700
+    fontFamily: "Spectral, Georgia, serif"
+    fontSize: "clamp(34px, 4vw, 58px)"
+    fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Arial, Helvetica, sans-serif"
+    fontFamily: "Spectral, Georgia, serif"
     fontSize: "26px"
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "-0.025em"
   title:
-    fontFamily: "Arial, Helvetica, sans-serif"
+    fontFamily: "Spectral, Georgia, serif"
     fontSize: "18px"
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1.35
   body:
-    fontFamily: "Arial, Helvetica, sans-serif"
-    fontSize: "14px"
+    fontFamily: "Source Sans 3, Arial, sans-serif"
+    fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Arial, Helvetica, sans-serif"
+    fontFamily: "Source Sans 3, Arial, sans-serif"
     fontSize: "12px"
     fontWeight: 700
     lineHeight: 1.333
     letterSpacing: "0.15em"
   explore-display:
-    fontFamily: "Arial, Helvetica, sans-serif"
-    fontSize: "28px"
-    fontWeight: 700
+    fontFamily: "Spectral, Georgia, serif"
+    fontSize: "clamp(34px, 4vw, 58px)"
+    fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "-0.03em"
   explore-map-title:
-    fontFamily: "Arial, Helvetica, sans-serif"
+    fontFamily: "Spectral, Georgia, serif"
     fontSize: "18px"
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1.25
     letterSpacing: "-0.025em"
   explore-selector-title:
-    fontFamily: "Arial, Helvetica, sans-serif"
+    fontFamily: "Spectral, Georgia, serif"
     fontSize: "18px"
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1.25
     letterSpacing: "-0.025em"
   explore-caption:
-    fontFamily: "Arial, Helvetica, sans-serif"
+    fontFamily: "Source Sans 3, Arial, sans-serif"
     fontSize: "12px"
     fontWeight: 400
     lineHeight: 1.636364
   sidebar-label:
-    fontFamily: "Arial, Helvetica, sans-serif"
-    fontSize: "13px"
+    fontFamily: "Source Sans 3, Arial, sans-serif"
+    fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.25
   sidebar-label-active:
-    fontFamily: "Arial, Helvetica, sans-serif"
-    fontSize: "13px"
+    fontFamily: "Source Sans 3, Arial, sans-serif"
+    fontSize: "15px"
     fontWeight: 600
     lineHeight: 1.25
   location-title:
-    fontFamily: "Arial, Helvetica, sans-serif"
+    fontFamily: "Source Sans 3, Arial, sans-serif"
     fontSize: "14px"
     fontWeight: 700
     lineHeight: 1.2
@@ -221,7 +221,7 @@ components:
 
 **Creative North Star: "Philippine Waters Field Guide"**
 
-The interface should feel like a clear, well-kept field guide: steady, local, and easy to scan. A pale bay-mist canvas, dark ink typography, and deep teal accents make the page feel calm without losing the confidence needed for clear actions and selected states.
+The interface should feel like a clear, well-kept field guide: steady, local, and easy to scan. A pale Cloud canvas, dark ink typography, and deep teal accents make the page feel calm without losing the confidence needed for clear actions and selected states.
 
 Keep the interactive province map and area selector visually legible and purposeful. Use compact, letter-spaced overlines to orient the reader, then let moderately weighted headings and quiet supporting copy establish hierarchy. Bilog appears as a small, warm illustration in the current prototype; keep that artwork supportive rather than making it the interface's main visual language.
 
@@ -232,17 +232,17 @@ Keep the interactive province map and area selector visually legible and purpose
 
 ## Colors
 
-The palette pairs deep-water teal with bay-mist surfaces and cool, dark ink. Teal carries links, actions, and active navigation; lighter sea-glass tints support hover, focus, and quiet emphasis. Selected map regions use a soft sage fill unless an active hazard requires its warning color. Amber is reserved for review or warning states, while rose is reserved for errors.
+Cloud (#F7FBFC) is the light canvas and dialog surface. Deep Navy (#102749) carries text. Dark mode uses navy surfaces with pale text. Warning colors continue to indicate severity in both themes.
 
 ### Primary
-- **Deep-water teal:** The main action and selection color; use it for primary buttons, links, selected locations, and small section labels.
-- **Deep-current teal:** The darker companion for pressed or hover states and high-contrast active navigation.
-- **Sea-glass:** A pale teal wash for selected navigation, selected rows, and low-emphasis icon surfaces.
+- **Reef Teal (#07677B)** carries primary actions and links.
+- **Fin Aqua (#40D0E0)** highlights the current page, selected options and selected regions. Pair it with navy lettering. Hover uses a quieter tint.
+- **Fin Gold (#F5C65E)** appears in Bilog’s illustration. Keep the warning legend independent.
 
 ### Neutral
 - **Ink:** The main heading and body-text color; it gives the light interface a clear anchor.
 - **Muted ink:** Supporting descriptions, secondary labels, and quiet metadata.
-- **Bay mist:** The page canvas, which separates white cards without adding a heavy frame.
+- **Cloud:** The page canvas, which separates white cards without adding a heavy frame.
 - **Surface white:** Cards, fields, and raised content surfaces.
 - **Tidal line:** The thin border and divider color used to define card and control edges.
 - **Focus aqua:** The visible keyboard-focus outline color.
@@ -251,28 +251,19 @@ The palette pairs deep-water teal with bay-mist surfaces and cool, dark ink. Tea
 - **Province map water / province map water night:** The quiet sea-glass canvas behind the province outlines.
 - **Province land:** The unselected region fill, with a pale shoreline stroke.
 - **Province land hover:** The lighter teal hover and keyboard-focus fill.
-- **Province land selected:** A soft sage fill with a thin polygon outline; use the dedicated sage tokens for light and dark themes.
-- Map selection never encodes catch counts, abundance or legality. Active warnings retain their severity fills during hover, selection and keyboard focus. Unknown or clear regions may use sage for interaction; that highlight does not indicate verified coverage or safety.
+- **Province land selected:** A Fin Aqua fill with a thin polygon outline; use the dedicated Fin Aqua tokens for light and dark themes.
+- Map selection never encodes catch counts, abundance or legality. Active warnings retain their severity fills during hover, selection and keyboard focus. Unknown or clear regions may use Fin Aqua for interaction; that highlight does not indicate verified coverage or safety.
 - Province names appear as unboxed text anchored beside their map shape, with a subtle water-colored text halo for readability. Keep hazard descriptions in the warning callout and province details.
 
 **The Review-Color Rule.** Keep amber for review or warning information and rose for errors; neither becomes a general brand accent.
 
 ## Typography
 
-**Display Font:** Arial (with Helvetica and sans-serif fallbacks)  
-**Body Font:** Arial (with Helvetica and sans-serif fallbacks)  
-**Label/Mono Font:** No separate label or monospace family is used.
+Use Spectral Medium (500) for the Bangwit wordmark, page titles, and section headings. Page titles start at 34px on phones and scale up to 58px. Set scientific names in Spectral Italic (400) at 16px.
 
-**Character:** A sturdy system sans keeps the interface familiar and readable. Compact, moderately weighted headings establish hierarchy; body copy stays plain and open.
+Use Source Sans 3 for body copy, map labels, forms, and navigation. Body text starts at 16px. Shared buttons and selected navigation use 15px semibold (600). Captions retain their compact scale.
 
-### Hierarchy
-- **Display** (bold, 28px, 1.2 line-height): The shared page heading; mobile pages use 26px.
-- **Headline** (bold, 26–28px, 1.2 line-height): Responsive Explore and journal page headings.
-- **Title** (bold, 18px, 1.35 line-height): Section headings and prominent card titles.
-- **Body** (regular, 14px, 1.5 line-height): Explanatory text and standard reading copy.
-- **Label** (bold, 12px, 0.15em letter-spacing, often uppercase): Short section overlines, category labels, and status context.
-
-Explore has scoped display, map-title, selector-title and caption roles in the frontmatter. The page title is 28px on desktop and 26px on mobile; map and selector headings are 18px on desktop and 17px on mobile. Sidebar labels, province names and map labels have dedicated compact roles. The 14px body baseline is supported by explicit 12px caption and 13px control tokens.
+The three Latin WOFF2 files and their licenses live in `public/fonts`. Both Filipino and English use these same fonts online and offline.
 
 ## Layout
 
@@ -290,7 +281,7 @@ Province outlines use SVG paths as pointer and keyboard targets; one path is in 
 
 `src/data/phl-province-paths.ts` is generated from the pinned geoBoundaries PHL ADM2 simplified layer. The layer represents 2020 geography, credits NAMRIA, PSA, and OCHA Philippines, and is licensed CC BY 3.0 IGO; its provenance and exclusions are recorded in `data/research/alternatives/cavite/philippine-province-map-provenance.json`. It yields 81 source-era province outlines after excluding NCR district and independent-city features. The source retains one combined Maguindanao outline and uses the former name Compostela Valley for Davao de Oro. Keep the source year and non-navigation limitation visible. Hover updates the highlight and anchored name label without moving the camera. Clicking a region changes selection and preserves the camera; choosing a search result focuses that province. Focus selected frames any province, while Fit Philippines returns to the national view without changing selection. Mouse and horizontal touch drags pan within bounded map extents; vertical touch gestures continue to scroll the page. Cavite remains the only pilot with water-area choices; other provinces display unavailable coverage beside the selected province.
 
-Use the existing Arial family, teal/ink palette, white surfaces and Lucide icons. Respect dark theme and reduced motion. Keep advisories and journal actions below the primary map workspace.
+Use the shared Spectral and Source Sans 3 families, teal/ink palette, white surfaces and Lucide icons. Respect dark theme and reduced motion. Keep advisories and journal actions below the primary map workspace.
 
 ## Elevation & Depth
 
@@ -324,11 +315,11 @@ Keyboard focus uses a 3px aqua outline with a 3px offset. Honor reduced-motion p
 
 ### Chips
 - **Style:** Compact capsule with a pale amber surface and dark amber text for pending or review status.
-- **State:** Use sea-glass with dark teal for selected location or navigation states.
+- **State:** Use Fin Aqua with Deep Navy for selected location or navigation states.
 
 ### Cards / Containers
 - **Corner Style:** Cards use 12px corners; nested surfaces follow the 8px control radius.
-- **Background:** White on the bay-mist page canvas.
+- **Background:** White on the Cloud page canvas.
 - **Shadow Strategy:** A fine border leads; cards stay flat at rest.
 - **Border:** One-pixel tidal-line outline.
 - **Internal Padding:** 16px, with tighter 12px padding for small-screen catch-gallery surfaces.
@@ -346,19 +337,19 @@ Keyboard focus uses a 3px aqua outline with a 3px offset. Honor reduced-motion p
 
 ### Species Photography
 - Route every canonical species image through `SpeciesImage` and `src/lib/species-images.ts`; registry entries require a local asset path, media source, explicit cleared rights, and an independent identification source.
-- Use a quiet 4:3 bay-mist frame, 1px line, 8px corners, and `object-fit: contain` so the whole animal remains visible. Keep the image itself unmodified unless the recorded rights allow a derivative. Do not add decorative shadows, species clip art, or AI-generated images as biological references.
+- Use a quiet 4:3 Cloud frame, 1px line, 8px corners, and `object-fit: contain` so the whole animal remains visible. Keep the image itself unmodified unless the recorded rights allow a derivative. Do not add decorative shadows, species clip art, or AI-generated images as biological references.
 - Show photo source/creator, license or permission label, and identification reference below the image. Describe visible traits in alt text. If there is no cleared, identified photo or a registered local asset fails to load, show the explicit localized fallback and hide its credits; never use another species or the Bilog mascot as a substitute.
 - Personal catch photos stay in the private catch journal and `My Species` collection; they are not canonical reference images. Keep species assets out of the install precache; the bounded runtime image cache may retain recently viewed images only. See [Species Image Standard](docs/SPECIES_IMAGE_STANDARD.md).
 
 ### Navigation
 - **Style:** A labeled sidebar contains Explore, Species, My Catches, My Species and Settings. Language, theme and guide controls sit at the bottom, below a fine divider. Smaller widths expose the same navigation through a visible Menu button and a native drawer.
-- **States:** Desktop navigation expands to 212px or collapses to a 64px icon rail; the first desktop visit starts expanded, and the choice persists. Navigation rows are 40px, with 18px Lucide icons and 13px labels. The active link uses a mixed sea-glass/white fill, deep-current text and a 600 weight. Inactive links use muted ink; hover introduces a lighter sea-glass mix. Tablet defaults to the icon rail; below 768px the same routes live in a floating native dialog drawer.
+- **States:** Desktop navigation expands to 212px or collapses to a 64px icon rail; the first desktop visit starts expanded, and the choice persists. Navigation rows are 40px, with 18px Lucide icons and 13px labels. The active link uses a Fin Aqua fill, Deep Navy text and a 600 weight. Inactive links use muted ink; hover introduces a lighter sea-glass mix. Tablet defaults to the icon rail; below 768px the same routes live in a floating native dialog drawer.
 - **Treatment:** Keep language accessible through its native select, and retain accessible labels on icon-only theme, guide and close controls. Preserve the existing route and state behavior when changing layout.
 
 ### Province Selection
 - **Shape:** Use the source province polygons with thin pale strokes. Do not add numbered dots or pulse animation.
-- **Hover / focus:** Highlight unknown or clear regions in soft sage with a thin polygon outline. Active warnings keep their hazard fill. Keyboard focus uses a visible 3px polygon stroke without a rectangular browser focus box.
-- **Selected:** Synchronize the searchable dropdown and detail panel. Use the sage selected tokens and thin outline for regions without active hazards; preserve every active warning fill. Show only the province name as unboxed anchored text.
+- **Hover / focus:** Highlight unknown or clear regions in Fin Aqua with a thin polygon outline. Active warnings keep their hazard fill. Keyboard focus uses a visible 3px polygon stroke without a rectangular browser focus box.
+- **Selected:** Synchronize the searchable dropdown and detail panel. Use the Fin Aqua selected tokens and thin outline for regions without active hazards; preserve every active warning fill. Show only the province name as unboxed anchored text.
 - **Dismiss / restore:** The panel X, heading toolbar toggle, or Escape within the map workspace hides the whole region sidebar and urgent callout. Expand the map to the available width and return focus to the heading toggle. That toggle reopens details; selecting a province by map, dropdown or callout also reopens them. Preserve selected province and camera state when dismissing.
 - **Keyboard / touch:** Keep one outline in the Tab order; arrow keys move focus, Enter or Space selects, and touch selects by tapping. Keep the searchable dropdown as an alternative for small or hard-to-target shapes.
 
@@ -366,7 +357,7 @@ Keyboard focus uses a 3px aqua outline with a 3px offset. Honor reduced-motion p
 - Default to unavailable coverage until a reviewed live publisher is connected. Demonstration mode is opt-in and carries a persistent fictional-data label on the toolbar, map and province details.
 - Use dedicated emergency, warning, advisory and unavailable tokens, with readable hazard labels and a static urgent-province callout. The display levels are separate from the retained official warning category. Do not pulse markers.
 - Show the highest ranked matching warning as the province fill. Keep selection and keyboard focus as province-shaped outlines. Partial-area and coastal warnings retain their listed affected locations; a province-level highlight does not mean every locality is affected.
-- Preserve last-known colors with a diagonal SVG hatch when updates are unavailable or stale. A neutral state requires complete, fresh coverage; unavailable coverage stays gray except for the temporary sage interaction highlight. Hazard filters explain that they affect the map while details retain all hazards.
+- Preserve last-known colors with a diagonal SVG hatch when updates are unavailable or stale. A neutral state requires complete, fresh coverage; unavailable coverage stays gray except for the temporary Fin Aqua interaction highlight. Hazard filters explain that they affect the map while details retain all hazards.
 - While the region sidebar is open, keep warning details above the collapsible species/water-area content on mobile. The sidebar can be dismissed entirely. Use the shared dropdowns and buttons, existing type scale, and light/dark semantic tokens.
 - Use the shared ui-button--notice variant for the urgent map callout. Small legend swatches and the DEMO badge use 3px corners; the fixed demo watermark uses 4px corners to distinguish these compact annotations from cards and controls.
 - Give the urgent callout separate select and dismiss buttons. Dismissing it leaves warning fills, the legend and warning count visible; a restore action appears below the map. A changed alert identity, validity, severity, demo scenario or stale state resurfaces the callout.
@@ -375,10 +366,10 @@ Keyboard focus uses a 3px aqua outline with a 3px offset. Honor reduced-motion p
 - **Character:** The national SVG map is the dominant discovery surface, framed by a white rounded panel and a quiet heading row.
 - **Controls:** One searchable dropdown, province paths, and the detail panel share one selected-province state. Focus selected frames the chosen province; Fit Philippines restores the national overview without changing selection. Zoom and pan affect only the camera and never imply navigation or GPS.
 - **Caption:** Show the 2020 outline year, source/license attribution, and non-navigation limitation. Keep the coverage notice beside the selected province and Cavite water area choices.
-- **Dark theme:** Use the dedicated night canvas, sage selection and hazard tokens with clear pale borders. Preserve active warning fills and indicate their selection with a thin polygon outline.
+- **Dark theme:** Use the dedicated night canvas, Fin Aqua selection and hazard tokens with clear pale borders. Preserve active warning fills and indicate their selection with a thin polygon outline.
 
 ### Province Selector and Cavite Water Areas
-- **Rows:** Native radio inputs sit beside a compact numbered badge, bold location name and muted subtitle. Rows are 60px high; selection uses a teal border and sea-glass/white mix.
+- **Rows:** Native radio inputs sit beside a compact numbered badge, bold location name and muted subtitle. Rows are 60px high; selection uses a teal border and Fin Aqua fill.
 - **Focus:** Place the visible focus outline around the full row. Preserve native radio semantics and keep the selected Cavite water area separate from the selected province.
 - **Province choices:** The searchable dropdown and map update the same selected province. Only Cavite exposes the three pilot water-area choices.
 

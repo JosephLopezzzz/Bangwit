@@ -39,15 +39,18 @@ export function HistoricalSpeciesEvidence({ records }: HistoricalSpeciesEvidence
       <h2 id="historical-evidence-heading" className="ui-section-title">
         {copy.title}
       </h2>
-      <p className="mt-2 max-w-[75ch] text-[14px] leading-relaxed text-muted">
-        {copy.description.replace("{count}", String(evidence.records.length))}
-      </p>
       <p id="historical-evidence-scope" className="mt-3 max-w-[75ch] text-sm font-semibold leading-6 text-ink">
         {copy.scope}
+      </p>
+      <details className="mt-2 text-muted">
+        <summary className={summaryClass}>{lang === "fil" ? "Tungkol sa mga talang ito" : "About these records"}</summary>
+      <p className="mt-2 max-w-[75ch] text-[14px] leading-relaxed text-muted">
+        {copy.description.replace("{count}", String(evidence.records.length))}
       </p>
       <p id="historical-evidence-limits" className="mt-1 max-w-[75ch] text-[14px] leading-relaxed text-muted">
         {copy.limits}
       </p>
+      </details>
       <p className="mt-3 text-sm font-semibold text-ink" aria-live="polite">
         {copy.resultsSummary.replace("{records}", String(records.length)).replace("{species}", String(filteredSpecies))}
       </p>

@@ -15,8 +15,8 @@ export function PolicyDocument({
 
   return (
     <div className={`space-y-5 text-[14px] leading-relaxed text-muted ${className}`}>
-      {documents.map((document) => (
-        <section key={document.title}>
+      {documents.map((document, index) => (
+        <section key={document.title} id={className.includes("policy-page-document") ? (index === 0 ? "privacy" : "terms") : undefined}>
           <h2 className="ui-section-title">{document.title}</h2>
           <p className="mt-1 text-xs text-muted">{document.lastUpdated}</p>
           <div className="mt-3 space-y-4">

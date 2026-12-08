@@ -107,11 +107,8 @@ function LocationOptions({ group }: { group: string }) {
   return (
     <fieldset className="location-options">
       <legend className="sr-only">{dict.areaExplorer.selectAreaLabel}</legend>
-      {CAVITE_AREAS.map((name, index) => (
+      {CAVITE_AREAS.map((name) => (
         <label key={name} className="location-row" data-selected={selectedArea === name}>
-          <span className="location-number" aria-hidden="true">
-            {index + 1}
-          </span>
           <span className="location-copy">
             <span className="location-name">{name}</span>
             <span className="location-subtitle">{dict.areaExplorer.areas[name]?.subtitle}</span>
@@ -466,6 +463,19 @@ export function AreaExplorer() {
           </div>
         </div>
 
+        {isCavite && (
+          <button type="button" className="ui-button ui-button--secondary area-jump"
+            onClick={() => {
+              setRegionDetailsOpen(true);
+              setDetailsExpanded(true);
+              requestAnimationFrame(() => {
+                document.querySelector<HTMLInputElement>('#areaPicker input[type="radio"]:checked')?.focus();
+              });
+            }}>
+            {lang === "fil" ? "Pumili ng katubigan" : "Choose a water area"}
+          </button>
+        )}
+
         <WarningToolbar
           demo={demoScenario}
           onDemoChange={(scenario) => {
@@ -646,6 +656,7 @@ export function AreaExplorer() {
           </div>
         </fieldset>
 
+        {warningSnapshot && (
         <WarningLegend
           filter={hazardFilter}
           onFilterChange={setHazardFilter}
@@ -656,6 +667,7 @@ export function AreaExplorer() {
           onRestoreCallout={() => setDismissedCalloutKey(null)}
           stale={[...warningsByProvince.values()].some((warning) => warning.stale && warning.alerts.length > 0)}
         />
+        )}
         <p className="explore-map-note">
           <span className="explore-map-zoom-hint">{dict.areaExplorer.mapZoomHint}</span>
           <span>{dict.areaExplorer.mapSourceNote}</span>
@@ -674,7 +686,6 @@ export function AreaExplorer() {
         <aside className="explore-location-panel ui-card" aria-labelledby="location-heading">
           <div className="explore-location-heading">
             <div>
-              <p className="explore-section-tag">{isCavite ? dict.areaExplorer.pilotTag : dict.areaExplorer.sideTag}</p>
               <h2 id="location-heading">{selectedProvinceData.name}</h2>
               <p className="explore-location-summary-status">
                 {isCavite ? dict.areaExplorer.pendingReviewTitle : dict.areaExplorer.unsupportedTitle}
@@ -712,20 +723,12 @@ export function AreaExplorer() {
             demo={Boolean(demoScenario)}
           />
           <div id="explore-location-details" className="explore-location-content" data-expanded={detailsExpanded}>
-            <p className="explore-location-description">{dict.areaExplorer.sideDesc}</p>
 
             {isHistoricalMaguindanao && (
               <p className="explore-historical-note">{dict.areaExplorer.historicalBoundaryNote}</p>
             )}
 
-            {isCavite && (
-              <>
-                <p className="explore-location-description explore-pilot-description">
-                  {dict.areaExplorer.pilotDescription}
-                </p>
-                <LocationOptions group="explore-location" />
-              </>
-            )}
+            {isCavite && <LocationOptions group="explore-location" />}
 
             <section className="explore-coverage" aria-live="polite">
               <h3>

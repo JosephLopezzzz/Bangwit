@@ -39,7 +39,11 @@ function nullableNumberArray(value: unknown): Array<number | null> {
 }
 
 async function fetchRecord(url: URL, signal?: AbortSignal): Promise<ApiRecord> {
-  const response = await fetch(url, { signal, headers: { Accept: "application/json" } });
+  const timeout = AbortSignal.timeout(12000);
+  const response = await fetch(url, {
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    headers: { Accept: "application/json" },
+  });
   if (!response.ok) throw new Error(`Forecast request failed (${response.status}).`);
   const data: unknown = await response.json();
   if (!isRecord(data) || data.error === true) throw new Error("Forecast data was unavailable.");

@@ -2,7 +2,6 @@
 
 import {
   Activity,
-  CalendarDays,
   CircleAlert,
   Clock3,
   Droplets,
@@ -26,7 +25,6 @@ import {
 } from "@/lib/fish-activity";
 import { listFishingTrips, removeFishingTrip, saveFishingTrip } from "@/lib/storage/catches";
 import type { FishingTrip, FishingTripOutcome, FishingWaterType } from "@/types/fishing-trip";
-import "./fish-activity.css";
 
 type ActivityWindow = { start: number; end: number; cues: ActivityEventKind[] };
 type ForecastStatus = "loading" | "ready" | "error";
@@ -291,13 +289,7 @@ export function FishActivityPage() {
   return (
     <main className="fish-activity-page">
       <header className="fish-activity-hero">
-        <p className="fish-activity-eyebrow">{copy.tag}</p>
-        <div className="fish-activity-title-row">
-          <span className="fish-activity-mark" aria-hidden="true">
-            <Activity size={22} />
-          </span>
-          <h1>{copy.title}</h1>
-        </div>
+        <h1>{copy.title}</h1>
         <p>{copy.description}</p>
       </header>
 
@@ -321,136 +313,8 @@ export function FishActivityPage() {
         </p>
       </section>
 
-      {waterType === "sea" && (
-        <section className="ui-card fish-activity-forecast" aria-labelledby="fish-activity-timing-heading">
-          <div className="fish-activity-section-heading">
-            <div>
-              <p className="fish-activity-section-tag">
-                <Sun size={14} aria-hidden="true" /> {copy.windowLabel}
-              </p>
-              <h2 id="fish-activity-timing-heading">{copy.timingTitle}</h2>
-            </div>
-            <button
-              type="button"
-              className="ui-button ui-button--secondary fish-activity-refresh"
-              onClick={refreshForecast}
-              disabled={refreshing}
-            >
-              <RefreshCw size={15} aria-hidden="true" className={refreshing ? "fish-activity-spin" : ""} />
-              {refreshing ? copy.refreshing : copy.refresh}
-            </button>
-          </div>
-          <p className="fish-activity-muted">{copy.timingDescription}</p>
-          {forecastStatus === "loading" && (
-            <p className="fish-activity-status" role="status">
-              {copy.loading}
-            </p>
-          )}
-          {forecastStatus === "error" && (
-            <div className="fish-activity-alert" role="status">
-              <CircleAlert size={18} aria-hidden="true" />
-              <span>{copy.loadError}</span>
-            </div>
-          )}
-          {forecastIsStale && (
-            <p className="fish-activity-stale" role="status">
-              {copy.stale}
-            </p>
-          )}
-          {forecast && (
-            <>
-              <div className="fish-activity-window-grid">
-                {activityWindows.length === 0 && <p className="fish-activity-empty">{copy.noWindows}</p>}
-                {activityWindows.map((window) => (
-                  <article className="fish-activity-window" key={window.start}>
-                    <span className="fish-activity-window-icon" aria-hidden="true">
-                      {window.cues.some((cue) => cue.startsWith("moon")) ? <Moon size={18} /> : <Sun size={18} />}
-                    </span>
-                    <div>
-                      <p className="fish-activity-window-label">
-                        {window.cues.map((cue) => copy.cues[cue]).join(" + ")}
-                      </p>
-                      <p className="fish-activity-window-time">
-                        {formatManilaTime(window.start, lang)}–{formatManilaTime(window.end, lang)}
-                      </p>
-                      <p className="fish-activity-window-date">
-                        {formatManilaTime(window.start, lang, {
-                          weekday: "short",
-                          month: "short",
-                          day: "numeric",
-                          hour: undefined,
-                          minute: undefined,
-                        })}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-              <div className="fish-activity-conditions">
-                <div className="fish-activity-section-heading fish-activity-conditions-heading">
-                  <div>
-                    <p className="fish-activity-section-tag">
-                      <Waves size={14} aria-hidden="true" /> {copy.coverageTitle}
-                    </p>
-                    <h3>{copy.conditionsTitle}</h3>
-                  </div>
-                  {forecastStatus === "ready" && (
-                    <span className="fish-activity-updated">
-                      {copy.updatedAt} {formatManilaTime(forecast.fetchedAt, lang)}
-                    </span>
-                  )}
-                </div>
-                <div className="fish-activity-metric-grid">
-                  <article className="fish-activity-metric">
-                    <span className="fish-activity-metric-label">{copy.seaLevelTrend}</span>
-                    <strong>{copy[seaLevelTrend]}</strong>
-                  </article>
-                  <article className="fish-activity-metric">
-                    <span className="fish-activity-metric-label">{copy.waveHeight}</span>
-                    <strong>
-                      {currentPoint?.waveHeight === null || currentPoint?.waveHeight === undefined
-                        ? "—"
-                        : `${currentPoint.waveHeight.toFixed(1)} m`}
-                    </strong>
-                  </article>
-                  <article className="fish-activity-metric">
-                    <span className="fish-activity-metric-label">{copy.currentSpeed}</span>
-                    <strong>
-                      {currentPoint?.currentSpeed === null || currentPoint?.currentSpeed === undefined
-                        ? "—"
-                        : `${currentPoint.currentSpeed.toFixed(1)} km/h`}
-                    </strong>
-                  </article>
-                </div>
-                <p className="fish-activity-muted fish-activity-model-cell">
-                  {copy.modelCell}: {forecast.modelLatitude.toFixed(3)}, {forecast.modelLongitude.toFixed(3)}
-                </p>
-              </div>
-            </>
-          )}
-          <p className="fish-activity-footnote">{copy.estimateNote}</p>
-          <p className="fish-activity-footnote fish-activity-safety-note">{copy.safetyNote}</p>
-          <p className="fish-activity-attribution">
-            <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noreferrer">
-              {copy.attribution}
-            </a>
-            {" · "}
-            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
-              {copy.dataLicense}
-            </a>
-          </p>
-        </section>
-      )}
-
-      <section className="ui-card fish-activity-log" aria-labelledby="fish-activity-log-heading">
-        <div className="fish-activity-section-heading">
-          <div>
-            <p className="fish-activity-section-tag">
-              <CalendarDays size={14} aria-hidden="true" /> {copy.waterTypes[waterType]}
-            </p>
-            <h2 id="fish-activity-log-heading">{copy.logTitle}</h2>
-          </div>
-        </div>
+      <details className="guide-fold fish-activity-log">
+        <summary>{copy.logTitle}</summary>
         <p className="fish-activity-muted">{copy.logDescription}</p>
         <form className="fish-activity-form" onSubmit={handleSaveTrip}>
           <label className="fish-activity-field fish-activity-field--wide">
@@ -562,7 +426,130 @@ export function FishActivityPage() {
             </button>
           </div>
         </form>
-      </section>
+      </details>
+
+      {waterType === "sea" && (
+        <section className="ui-card fish-activity-forecast" aria-labelledby="fish-activity-timing-heading">
+          <div className="fish-activity-section-heading">
+            <div>
+              <h2 id="fish-activity-timing-heading">{copy.timingTitle}</h2>
+            </div>
+            <button
+              type="button"
+              className="ui-button ui-button--secondary fish-activity-refresh"
+              onClick={refreshForecast}
+              disabled={refreshing}
+            >
+              <RefreshCw size={15} aria-hidden="true" className={refreshing ? "fish-activity-spin" : ""} />
+              {refreshing ? copy.refreshing : copy.refresh}
+            </button>
+          </div>
+          <p className="fish-activity-muted">{copy.timingDescription}</p>
+          {forecastStatus === "loading" && (
+            <p className="fish-activity-status" role="status">
+              {copy.loading}
+            </p>
+          )}
+          {forecastStatus === "error" && (
+            <div className="fish-activity-alert" role="status">
+              <CircleAlert size={18} aria-hidden="true" />
+              <span>{copy.loadError}</span>
+            </div>
+          )}
+          {forecastIsStale && (
+            <p className="fish-activity-stale" role="status">
+              {copy.stale}
+            </p>
+          )}
+          {forecast && (
+            <>
+              <div className="fish-activity-window-grid">
+                {activityWindows.length === 0 && <p className="fish-activity-empty">{copy.noWindows}</p>}
+                {activityWindows.map((window) => (
+                  <article className="fish-activity-window" key={window.start}>
+                    <span className="fish-activity-window-icon" aria-hidden="true">
+                      {window.cues.some((cue) => cue.startsWith("moon")) ? <Moon size={18} /> : <Sun size={18} />}
+                    </span>
+                    <div>
+                      <p className="fish-activity-window-label">
+                        {window.cues.map((cue) => copy.cues[cue]).join(" + ")}
+                      </p>
+                      <p className="fish-activity-window-time">
+                        {formatManilaTime(window.start, lang)}–{formatManilaTime(window.end, lang)}
+                      </p>
+                      <p className="fish-activity-window-date">
+                        {formatManilaTime(window.start, lang, {
+                          weekday: "short",
+                          month: "short",
+                          day: "numeric",
+                          hour: undefined,
+                          minute: undefined,
+                        })}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <div className="fish-activity-conditions">
+                <div className="fish-activity-section-heading fish-activity-conditions-heading">
+                  <div>
+                    <p className="fish-activity-section-tag">
+                      <Waves size={14} aria-hidden="true" /> {copy.coverageTitle}
+                    </p>
+                    <h3>{copy.conditionsTitle}</h3>
+                  </div>
+                  {forecastStatus === "ready" && (
+                    <span className="fish-activity-updated">
+                      {copy.updatedAt} {formatManilaTime(forecast.fetchedAt, lang)}
+                    </span>
+                  )}
+                </div>
+                <div className="fish-activity-metric-grid">
+                  <article className="fish-activity-metric">
+                    <span className="fish-activity-metric-label">{copy.seaLevelTrend}</span>
+                    <strong>{copy[seaLevelTrend]}</strong>
+                  </article>
+                  <article className="fish-activity-metric">
+                    <span className="fish-activity-metric-label">{copy.waveHeight}</span>
+                    <strong>
+                      {currentPoint?.waveHeight === null || currentPoint?.waveHeight === undefined
+                        ? "—"
+                        : `${currentPoint.waveHeight.toFixed(1)} m`}
+                    </strong>
+                  </article>
+                  <article className="fish-activity-metric">
+                    <span className="fish-activity-metric-label">{copy.currentSpeed}</span>
+                    <strong>
+                      {currentPoint?.currentSpeed === null || currentPoint?.currentSpeed === undefined
+                        ? "—"
+                        : `${currentPoint.currentSpeed.toFixed(1)} km/h`}
+                    </strong>
+                  </article>
+                </div>
+                <p className="fish-activity-muted fish-activity-model-cell">
+                  {copy.modelCell}: {forecast.modelLatitude.toFixed(3)}, {forecast.modelLongitude.toFixed(3)}
+                </p>
+              </div>
+            </>
+          )}
+          <p className="fish-activity-footnote fish-activity-safety-note">{copy.safetyNote}</p>
+          <details className="forecast-sources">
+            <summary>{lang === "fil" ? "Datos mula sa Open-Meteo" : "Data from Open-Meteo"}</summary>
+            <p className="fish-activity-footnote">{copy.estimateNote}</p>
+            <p className="fish-activity-attribution">
+            <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noreferrer">
+              {copy.attribution}
+            </a>
+            {" · "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+              {copy.dataLicense}
+            </a>
+          </p>
+          </details>
+        </section>
+      )}
+
+
 
       <section className="ui-card fish-activity-history" aria-labelledby="fish-activity-history-heading">
         <div className="fish-activity-section-heading">

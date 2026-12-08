@@ -2,7 +2,6 @@
 
 import {
   ArrowRight,
-  ArrowUpRight,
   BookOpen,
   Check,
   Database,
@@ -25,7 +24,7 @@ import { clearLocalFishingData, exportCatchBackup, restoreCatchBackup } from "@/
 import "./settings.css";
 
 export default function SettingsPage() {
-  const { profile, openProfile, startTour, showMessage, lang, setLang, dict } = useBangwit();
+  const { profile, openProfile, openWelcome, showMessage, lang, setLang, dict } = useBangwit();
   const [busy, setBusy] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [restoreFile, setRestoreFile] = useState<File | null>(null);
@@ -208,7 +207,6 @@ export default function SettingsPage() {
     <main className="ui-page settings-page">
       <header className="ui-page-header">
         <h1 className="ui-page-title">{dict.settings.title}</h1>
-        <p>{dict.settings.subtitle}</p>
       </header>
 
       {feedback && <p className="settings-feedback" role="status">{feedback}</p>}
@@ -219,7 +217,6 @@ export default function SettingsPage() {
             <span className="settings-card-icon"><Languages aria-hidden="true" size={18} /></span>
             <div>
               <h2>{dict.settings.languageTitle}</h2>
-              <p>{lang === "fil" ? "Palitan ang wika anumang oras." : "Change the app language anytime."}</p>
             </div>
           </div>
           <div className="settings-language-options">
@@ -249,7 +246,7 @@ export default function SettingsPage() {
           </div>
           <div className="settings-card-row">
             <span>{profile ? getPreferredWaterLabel(profile.water, lang) : getPreferredWaterLabel(undefined, lang)}</span>
-            <button type="button" className="ui-button ui-button--secondary" onClick={() => openProfile("edit")} disabled={busy || eraseComplete}>
+            <button type="button" className="ui-button ui-button--secondary" onClick={openProfile} disabled={busy || eraseComplete}>
               {dict.settings.editProfileBtn}
             </button>
           </div>
@@ -259,12 +256,11 @@ export default function SettingsPage() {
           <div className="settings-card-heading">
             <span className="settings-card-icon"><BookOpen aria-hidden="true" size={18} /></span>
             <div>
-              <h2>{dict.settings.helpTitle}</h2>
-              <p>{lang === "fil" ? "Ulitin ang gabay sa paggamit ng app." : "Replay the short in-app guide."}</p>
+              <h2>{dict.tour.header}</h2>
             </div>
           </div>
-          <button type="button" className="ui-button ui-button--secondary" onClick={startTour} disabled={busy || eraseComplete}>
-            {dict.settings.restartTourBtn}
+          <button type="button" className="ui-button ui-button--secondary" onClick={openWelcome} disabled={busy || eraseComplete}>
+            {dict.onboarding.openWelcome}
           </button>
         </section>
 
@@ -305,15 +301,7 @@ export default function SettingsPage() {
                 className="sr-only"
               />
             </label>
-            <a
-              href="http://127.0.0.1:4173/migration.html"
-              target="_blank"
-              rel="noreferrer"
-              className="settings-prototype-link"
-            >
-              {dict.settings.prototypeBackupLink}
-              <ArrowUpRight aria-hidden="true" size={14} />
-            </a>
+
           </div>
           <details className="settings-privacy-details">
             <summary>{copy.privacyMore}</summary>

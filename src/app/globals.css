@@ -1,34 +1,61 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/source-sans-3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Spectral";
+  src: url("/fonts/spectral-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Spectral";
+  src: url("/fonts/spectral-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* Tailwind `dark:` follows Bangwit's theme toggle, not the OS preference. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  --ink: #102b35;
-  --muted: #60757d;
-  --teal: #087f78;
-  --teal-dark: #05615d;
-  --teal-soft: #e1f3f0;
-  --line: #dbe6e6;
-  --paper: #f5f8f7;
-  --white: #ffffff;
+  --ink: #102749;
+  --muted: #455b6b;
+  --teal: #07677b;
+  --teal-dark: #07596a;
+  --teal-soft: #d9f3f5;
+  --line: #b7cdd5;
+  --paper: #f7fbfc;
+  --white: #f7fbfc;
+  --guide-rail: #eaf4f7;
+  --selected: #40d0e0;
+  --selected-ink: #102749;
   --slate-50: #f8fafc;
   --slate-300: #cbd5e1;
   --slate-400: #5f747c;
   --slate-500: #64748b;
   --slate-600: #475569;
   --slate-700: #334155;
-  --teal-action: #087f78;
-  --teal-action-hover: #05615d;
-  --province-map-water: #d9f1f3;
-  --province-land: #8eaaa1;
-  --province-land-outline: #e8f7f4;
-  --province-land-hover: #b9dfd6;
-  --province-land-hover-outline: #087f7d;
-  --province-land-selected: #c4d3a9;
-  --province-land-selected-hover: #cedbb8;
-  --province-land-selected-outline: #69804e;
-  --province-land-focus: #102b35;
+  --teal-action: #07677b;
+  --teal-action-hover: #07596a;
+  --province-map-water: #e3f1f5;
+  --province-land: #8aa5ad;
+  --province-land-outline: #eff8fa;
+  --province-land-hover: #b5d6de;
+  --province-land-hover-outline: #07677b;
+  --province-land-selected: var(--selected);
+  --province-land-selected-hover: #64dae7;
+  --province-land-selected-outline: #07596a;
+  --province-land-focus: #102749;
   --hazard-emergency: #b42332;
   --hazard-emergency-surface: #fff0f1;
   --hazard-emergency-ink: #921d2b;
@@ -46,14 +73,14 @@
   --error-surface: #fff1f2;
   --error-line: #fecdd3;
   --error-ink: #881337;
-  --focus: #087f78;
+  --focus: #07677b;
   --scrim: rgb(16 43 53 / 55%);
-  --toast-bg: #102b35;
+  --toast-bg: #102749;
   --toast-ink: #ffffff;
   --text-page: 28px;
   --text-section: 18px;
-  --text-body: 14px;
-  --text-control: 13px;
+  --text-body: 16px;
+  --text-control: 15px;
   --text-caption: 12px;
   --control-height: 36px;
   --control-radius: 8px;
@@ -69,31 +96,32 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #e5eff0;
-  --muted: #b1c2c6;
-  --teal: #65c9c0;
-  --teal-dark: #96e2db;
-  --teal-soft: #173b3c;
-  --line: #60777d;
-  --paper: #0c191d;
-  --white: #15292e;
+  --ink: #edf6f8;
+  --muted: #b7cdd5;
+  --teal: #68dce8;
+  --teal-dark: #a4e9ee;
+  --teal-soft: #173f50;
+  --line: #597a87;
+  --paper: #0c2033;
+  --white: #11283d;
+  --guide-rail: var(--white);
   --slate-50: #1d343a;
   --slate-300: #425b62;
   --slate-400: #9bb0b5;
   --slate-500: #afc2c6;
   --slate-600: #526970;
   --slate-700: #c8d7d9;
-  --teal-action: #087f78;
-  --teal-action-hover: #05615d;
-  --province-map-water: #123d49;
-  --province-land: #698d83;
-  --province-land-outline: #b9d1ca;
-  --province-land-hover: #8dc3b6;
-  --province-land-hover-outline: #d6f7ed;
-  --province-land-selected: #98ab7d;
-  --province-land-selected-hover: #b1c192;
-  --province-land-selected-outline: #dce6b5;
-  --province-land-focus: #e7fbf4;
+  --teal-action: #07677b;
+  --teal-action-hover: #07596a;
+  --province-map-water: #123347;
+  --province-land: #557984;
+  --province-land-outline: #b3cdd4;
+  --province-land-hover: #8bbbc4;
+  --province-land-hover-outline: #d9f3f5;
+  --province-land-selected: var(--selected);
+  --province-land-selected-hover: #64dae7;
+  --province-land-selected-outline: #d9f3f5;
+  --province-land-focus: #edf6f8;
   --hazard-emergency: #df5660;
   --hazard-emergency-surface: #382329;
   --hazard-emergency-ink: #ffc0c5;
@@ -111,13 +139,15 @@
   --error-surface: #38202a;
   --error-line: #6e3948;
   --error-ink: #ffb8c4;
-  --focus: #70d2c8;
+  --focus: #68dce8;
   --scrim: rgb(0 9 12 / 72%);
   --toast-bg: #dbe9e9;
   --toast-ink: #123039;
 }
 
 @theme inline {
+  --color-selected: var(--selected);
+  --color-selected-ink: var(--selected-ink);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-teal: var(--teal);
@@ -139,7 +169,7 @@
   --color-rose-50: var(--error-surface);
   --color-rose-200: var(--error-line);
   --color-rose-700: var(--error-ink);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: var(--guide-body);
 
   /* shadcn / Lightswind aliases mapped to Bangwit tokens. `muted` keeps Bangwit's text meaning. */
   --color-foreground: var(--ink);
@@ -168,7 +198,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--guide-body);
   font-size: var(--text-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -193,8 +223,8 @@ a {
 }
 
 ::selection {
-  background: var(--teal-soft);
-  color: var(--ink);
+  background: var(--selected);
+  color: var(--selected-ink);
 }
 
 * {
@@ -589,7 +619,7 @@ summary:focus-visible {
 }
 
 :root[data-theme="dark"] .catch-empty-art {
-  background: linear-gradient(to bottom, #1a393a, #15292e);
+  background: linear-gradient(to bottom, #1a393a, #11283d);
 }
 
 /* Shared compact primitives. Page components own composition; these own scale and states. */
@@ -754,8 +784,8 @@ summary:focus-visible {
 
 .ui-button--secondary[aria-pressed="true"] {
   border-color: var(--teal);
-  background: var(--teal-soft);
-  color: var(--teal-dark);
+  background: var(--selected);
+  color: var(--selected-ink);
 }
 
 .ui-button--notice {
@@ -861,7 +891,8 @@ summary:focus-visible {
 }
 
 .dropdown-select-option[aria-selected="true"] {
-  color: var(--teal-dark);
+  background: var(--selected);
+  color: var(--selected-ink);
   font-weight: 600;
 }
 
@@ -1101,4 +1132,120 @@ summary:focus-visible {
     animation-iteration-count: 1;
     transition-duration: 0.01ms;
   }
+}
+
+
+:root {
+  --guide-heading: "Spectral", Georgia, serif;
+  --guide-body: "Source Sans 3", Arial, sans-serif;
+  --guide-gutter: clamp(20px, 3.1vw, 52px);
+}
+body .app-brand-name { font: 500 27px/1.12 var(--guide-heading); }
+body .app-shell-content > main {
+  padding-inline: var(--guide-gutter);
+  padding-top: clamp(24px, 3.2vw, 50px);
+}
+body .app-shell-content > main:not(.ui-page--narrow,.ui-page--wide) { max-width: 1500px; margin-inline: auto; }
+body .app-shell-content main h1 {
+  font-family: var(--guide-heading);
+  font-size: clamp(34px, 4vw, 58px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  overflow-wrap: break-word;
+}
+body :is(.explore-hero,.ui-page-header,.catches-page-heading,.fish-activity-hero) {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(14px, 1.7vw, 24px);
+  margin-bottom: 18px;
+}
+body .ui-dialog #policyTitle, .guide-index-title, body .explore-location-heading h2,
+body .my-species-empty h2, body .catch-gallery-empty h3, .policy-page-document h2 {
+  font: 500 clamp(26px, 2.4vw, 34px)/1.18 var(--guide-heading);
+  letter-spacing: -.025em;
+}
+.guide-index-title { margin: 32px 0 14px; }
+.guide-fold { border-block-start: 1px solid var(--line); color: var(--ink); }
+.guide-fold > summary {
+  display: list-item;
+  cursor: pointer;
+  padding: 17px 6px;
+  font-weight: 600;
+}
+.guide-fold > summary::marker, .warning-preview > summary::marker { color: var(--teal); }
+.guide-fold summary:focus-visible, .guide-footer a:focus-visible, .warning-preview summary:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+.guide-fold[open] > .ui-card { margin: 0 0 18px; }
+.guide-footer { display: flex; flex-wrap: wrap; gap: 12px 28px; padding-block: 18px; margin-top: 18px; border-top: 1px solid var(--line); }
+.guide-footer a, .warning-preview > summary { color: var(--teal); font-weight: 600; cursor: pointer; }
+.warning-preview > summary { padding-block: 9px; font-size: 13px; }
+body .catches-privacy { background: transparent; padding-inline: 0; }
+body .catch-gallery:has(.catch-gallery-empty), body .my-species-empty { background: transparent; border: 0; }
+body .catch-gallery:has(.catch-gallery-empty) .catch-gallery-list { display: grid; align-content: start; padding-top: clamp(30px, 7vh, 80px); }
+body .my-species-empty { padding-block: clamp(48px, 10vh, 115px); }
+body .my-species-empty > div:first-child { display: none; }
+body .explore-map-panel, body .explore-location-panel { border: 0; background: transparent; padding: 0; }
+body .explore-workspace { column-gap: clamp(20px, 2.6vw, 42px); }
+body .explore-map { border-radius: 6px; }
+body .explore-location-summary-status { margin-block: 10px; }
+body .app-shell-content main h2, body .ui-dialog .ui-section-title {
+  font-family: var(--guide-heading);
+  font-weight: 500;
+}
+.species-page :is(i, .italic) {
+  font-family: var(--guide-heading);
+  font-size: 1.067rem;
+  font-weight: 400;
+  font-style: italic;
+}
+body .app-shell-content > main.settings-page:not(.ui-page--narrow,.ui-page--wide) { max-width: 1000px; }
+body .settings-grid { display: block; }
+body .settings-card {
+  display: flex; flex-flow: row wrap; align-items: center; justify-content: space-between;
+  gap: 10px 22px; padding: 18px 0; border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; background: transparent;
+}
+body .settings-card-icon { background: transparent; width: 26px; }
+body .settings-card-heading { flex: 1 1 280px; align-items: center; }
+body .settings-card-row, body .settings-card-actions { width: auto; padding-left: 0; flex-wrap: wrap; }
+body .settings-privacy-details { padding-left: 0; }
+body .settings-danger-zone { margin-top: 30px; }
+body .fish-activity-log { padding: 4px 0 12px; }
+body .fish-activity-section-tag { text-transform: none; letter-spacing: normal; }
+body .policy-review { display: flex; align-items: center; gap: 8px; color: var(--review-copy); }
+.policy-page-document { max-width: 72ch; line-height: 1.75; }
+.policy-page-document > section { scroll-margin-top: 80px; }
+body .guide-status { margin: clamp(24px, 9vh, 110px) auto 0; }
+@media (min-width: 768px) {
+  :root .app-shell { --app-sidebar-margin: 0px; }
+  body .app-sidebar { border: 0; border-right: 1px solid var(--line); border-radius: 0; background: var(--guide-rail); box-shadow: none; }
+  body .app-nav-panel { padding-top: 24px; }
+}
+@media (max-width: 767px) {
+  :root { --guide-gutter: 16px; }
+  body .app-shell-content > main { padding-top: 22px; }
+  body .settings-card-heading { flex-basis: 100%; }
+  body .catches-page-heading { flex-wrap: wrap; gap: 4px 16px; }
+  body .ui-page-header { margin-bottom: 14px; }
+}
+
+.ui-button.area-jump { display: none; }
+.forecast-sources { margin-top: 14px; color: var(--teal-dark); }
+.forecast-sources > summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 767px) {
+  .ui-button.area-jump { display: inline-flex; margin-bottom: 12px; }
+}
+
+.welcome-sheet { padding: clamp(22px, 4vw, 36px); }
+.welcome-bilog { width: 78px; height: 78px; object-fit: contain; margin-bottom: 14px; }
+.welcome-heading { font: 500 clamp(28px, 4vw, 38px)/1.12 var(--guide-heading); color: var(--ink); }
+.welcome-preferences { margin-top: 20px; padding-block: 4px; border-block: 1px solid var(--line); }
+.welcome-preferences > summary { padding-block: 10px; color: var(--teal); font-weight: 600; cursor: pointer; }
+.welcome-preferences[open] { padding-bottom: 16px; }
+.welcome-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.welcome-actions .ui-button { min-height: 44px; }
+
+.dropdown-select-option[aria-selected="true"] :is(.dropdown-select-option-icon, .dropdown-select-option-check) {
+  color: currentColor;
 }

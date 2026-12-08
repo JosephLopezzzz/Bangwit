@@ -189,17 +189,17 @@ export default function MySpeciesPage() {
             <h1 className="ui-page-title">{dict.mySpecies.title}</h1>
             <p>{dict.mySpecies.subtitle}</p>
           </div>
-          <Link href="/catches" className="ui-button my-species-log-button">
+          {species.length > 0 && <Link href="/catches" className="ui-button my-species-log-button">
             {dict.mySpecies.logCatchBtn}
-          </Link>
+          </Link>}
         </div>
       </header>
 
-      <p className="my-species-personal-note">
+      {species.length > 0 && <p className="my-species-personal-note">
         <LockKeyhole aria-hidden="true" size={15} />
         <strong>{copy.personalOnly}</strong>
         <span>{dict.mySpecies.disclaimer}</span>
-      </p>
+      </p>}
 
       {error && (
         <p role="alert" className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">

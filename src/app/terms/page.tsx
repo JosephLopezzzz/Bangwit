@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function TermsPage() {
-  redirect("/policies");
+  redirect("/policies#terms");
 }

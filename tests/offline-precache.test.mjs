@@ -77,6 +77,7 @@ test("does not precache source, environment files, or private research/storage f
   assert.deepEqual(entries.map((entry) => entry.url).sort(), [
     ".next/static/chunks/catches-v1.js",
     "/catches",
+    "/fish-activity",
     "/~offline",
     "public/icons/test.svg",
   ]);

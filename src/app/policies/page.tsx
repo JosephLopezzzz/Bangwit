@@ -10,24 +10,21 @@ export default function PoliciesPage() {
 
   return (
     <main className="ui-page ui-page--wide">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs font-bold uppercase tracking-[0.15em] text-teal">{dict.settings.policiesTag}</p>
-        {reviewNotice && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900">
-            <TriangleAlert aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-            {reviewNotice}
-          </span>
-        )}
-      </div>
-
-      <h1 className="ui-page-title mt-2">{dict.policy.title}</h1>
+      <header className="ui-page-header">
+        <h1 className="ui-page-title">{dict.policy.title}</h1>
+        {reviewNotice && <p className="policy-review"><TriangleAlert size={16} aria-hidden="true" />{reviewNotice}</p>}
+      </header>
       <p className="mt-1 text-sm text-muted">{dict.policy.desc}</p>
 
       <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-950">
         {dict.policy.disclaimer}
       </div>
 
-      <PolicyDocument privacy={dict.privacyPage} terms={dict.termsPage} className="ui-card mt-5" />
+      <nav className="guide-footer" aria-label={dict.policy.title}>
+        <a href="#privacy">{dict.privacyPage.title}</a>
+        <a href="#terms">{dict.termsPage.title}</a>
+      </nav>
+      <PolicyDocument privacy={dict.privacyPage} terms={dict.termsPage} className="policy-page-document mt-5" />
     </main>
   );
 }

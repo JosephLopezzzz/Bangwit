@@ -51,8 +51,10 @@ test("keeps prototype policy drafts and review disclosures available in both lan
   assert.match(filipino, /weather, flood, o red-tide alerts/);
   assert.match(english, /protected-species and protected-area restrictions/);
   assert.match(filipino, /protected-species at protected-area restrictions/);
-  assert.match(english, /optional manually entered location text/);
-  assert.match(filipino, /optional na location text na ikaw ang naglagay/);
+  assert.match(english, /optional spot labels/);
+  assert.match(english, /Location labels are manually entered/);
+  assert.match(filipino, /opsyonal na spot label/);
+  assert.match(filipino, /Ikaw ang naglalagay ng location label/);
   assert.match(english, /does not authorize cloud uploads/);
   assert.match(filipino, /hindi pahintulot sa cloud upload/);
   assert.match(provider, /POLICY_VERSION = "prototype-6"/);

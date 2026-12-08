@@ -72,18 +72,18 @@ function CalendarDayButton({ day, modifiers, className, ...buttonProps }: DayBut
         <motion.span
           aria-hidden="true"
           layoutId={`${layoutGroup}-selection`}
-          className="absolute inset-0 rounded-full bg-primary shadow-sm"
+          className="absolute inset-0 rounded-full bg-selected shadow-sm"
           transition={{ type: "spring", stiffness: 500, damping: 35 }}
         />
       )}
-      {isRangeEdge && <span aria-hidden="true" className="absolute inset-0 z-0 rounded-full bg-primary" />}
+      {isRangeEdge && <span aria-hidden="true" className="absolute inset-0 z-0 rounded-full bg-selected" />}
       <motion.button
         {...validProps}
         className={cn(
           className,
           "relative z-10 flex items-center justify-center overflow-visible",
           (showSelection || isRangeEdge) &&
-            "text-primary-foreground hover:bg-transparent hover:text-primary-foreground",
+            "text-selected-ink hover:bg-transparent hover:text-selected-ink",
           modifiers.range_middle && "font-medium text-accent-foreground",
         )}
         whileHover={!isRange && !modifiers.disabled ? { scale: 1.08 } : undefined}

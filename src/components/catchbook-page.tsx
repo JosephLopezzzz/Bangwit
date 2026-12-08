@@ -268,7 +268,6 @@ export function CatchbookPage() {
       <header className="catches-page-heading">
         <div>
           <h1>{dict.catches.title}</h1>
-          <p>{dict.catches.subtitle}</p>
         </div>
         <span className="catches-privacy">
           <LockKeyhole aria-hidden="true" size={14} />

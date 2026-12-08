@@ -72,7 +72,7 @@ test("preserves a version-1 catch and photo through export and empty-database re
   assert.equal(record.photo.lastModified, 1_700_000_000_000);
   assert.deepEqual([...new Uint8Array(await record.photo.arrayBuffer())], [0, 1, 2, 254, 255]);
 
-  await assert.rejects(restoreCatchBackup(backupFile), /May laman na ang catch journal/);
+  await assert.rejects(restoreCatchBackup(backupFile), /May laman na ang local fishing journal/);
   assert.equal((await listCatches()).length, 1);
 });
 

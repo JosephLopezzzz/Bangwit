@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Filter, Fish, LockKeyhole, Plus, Search, Waves } from "lucide-react";
+import { ArrowRight, Filter, Fish, Plus, Search, Waves } from "lucide-react";
 import Image from "next/image";
 import { useId, useMemo, useState } from "react";
 import { useBangwit } from "@/components/bangwit-provider";
@@ -135,7 +135,9 @@ export function CatchGallery({ entries, selectedId, onSelect, onDelete, onAdd, l
   }
 
   return (
-    <section className="catch-gallery" aria-labelledby="catch-gallery-heading">
+    <section className="catch-gallery" aria-label={dict.catches.journalHeading}>
+      {entries.length > 0 && (
+        <>
       <header className="catch-gallery-header">
         <div>
           <h2 id="catch-gallery-heading">{dict.catches.journalHeading}</h2>
@@ -235,6 +237,8 @@ export function CatchGallery({ entries, selectedId, onSelect, onDelete, onAdd, l
         </div>
       </div>
 
+        </>
+      )}
       <div className="catch-gallery-list" aria-busy={loading}>
         {loading ? (
           <div className="catch-gallery-loading" role="status">
@@ -244,17 +248,13 @@ export function CatchGallery({ entries, selectedId, onSelect, onDelete, onAdd, l
           </div>
         ) : entries.length === 0 ? (
           <div className="catch-gallery-empty">
-            <Image src="/assets/bilog-idle-blink-slow-right.gif" alt="" width={92} height={92} unoptimized />
+            <Image src="/assets/bilog.png" alt="" width={92} height={92} unoptimized />
             <h3>{dict.catches.emptyTitle}</h3>
             <p>{dict.catches.emptyDesc}</p>
             <button type="button" onClick={onAdd} className="catch-gallery-add">
               <Plus size={16} aria-hidden="true" />
               {dict.catches.logCatchTab}
             </button>
-            <p className="catch-gallery-private">
-              <LockKeyhole size={14} aria-hidden="true" />
-              {dict.catches.emptyPrivacyNote}
-            </p>
           </div>
         ) : filteredEntries.length === 0 ? (
           <div className="catch-gallery-no-results">
@@ -332,10 +332,6 @@ export function CatchGallery({ entries, selectedId, onSelect, onDelete, onAdd, l
           </div>
         )}
       </div>
-      <p className="catch-gallery-private catch-gallery-device-note">
-        <LockKeyhole size={13} aria-hidden="true" />
-        {copy.guide}
-      </p>
 
       <PhotoViewer
         photos={photos}
