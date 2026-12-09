@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, Minus, Plus, RotateCcw } from "lucide-react";
-import Link from "next/link";
+import { GuideLink } from "./field-guide-link";
 import { useEffect, useRef, useState } from "react";
 import waters from "@/data/field-guide-water-shapes.json";
 import { PHILIPPINE_PROVINCE_PATHS } from "@/data/phl-province-paths";
@@ -235,19 +235,23 @@ export default function FieldGuideMap({
     frame = { x: b.x, y: b.y, w: Math.max(b.width * 1.35, 30), h: Math.max(b.height * 1.35, 27) };
   }
   const listLink = (name: string, url: string) => (
-    <Link key={url} href={url} className="fg-list-link">
+    <GuideLink scroll={false} key={url} href={url} className="fg-list-link">
       {name}
       <ChevronRight size={17} />
-    </Link>
+    </GuideLink>
   );
   return (
     <>
       <nav className="fg-crumb" aria-label={fil ? "Antas ng mapa" : "Map level"}>
-        <Link href={href()}>{fil ? "Pilipinas" : "Philippines"}</Link>
+        <GuideLink scroll={false} href={href()}>
+          {fil ? "Pilipinas" : "Philippines"}
+        </GuideLink>
         {region && (
           <>
             <ChevronRight size={14} />
-            <Link href={regionHref}>CALABARZON</Link>
+            <GuideLink scroll={false} href={regionHref}>
+              CALABARZON
+            </GuideLink>
           </>
         )}
         {selected && (

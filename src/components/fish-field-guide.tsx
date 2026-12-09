@@ -12,8 +12,9 @@ import {
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { GuideLink, openGuideView } from "./field-guide-link";
 import { useLayoutEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import {
   findFish,
   fishDiet,
@@ -57,8 +58,7 @@ function Photo({ fish }: { fish: GuideFish }) {
 export default function FishFieldGuide() {
   const { lang } = useBangwit(),
     fil = lang === "fil";
-  const params = useSearchParams(),
-    router = useRouter();
+  const params = useSearchParams();
   const habitat = habitats.find((h) => h === params.get("habitat")) ?? null;
   const query = params.get("q") ?? "",
     id = params.get("fish");
@@ -74,15 +74,11 @@ export default function FishFieldGuide() {
     const suffix = next.toString();
     return suffix ? "/species?" + suffix : "/species";
   };
-  function selectList(event: { preventDefault(): void }, href: string) {
-    event.preventDefault();
-    window.history.pushState(null, "", href);
-  }
   const listUrl = url({ fish: null, view: null, stage: null, place: null });
   const fishUrl = (f: GuideFish) => url({ fish: f.id, view: null, stage: null, place: null });
   const mapUrl = (stage?: string, place?: string) => url({ view: "map", stage: stage ?? null, place: place ?? null });
   const back = (label: string, href: string) => (
-    <Link
+    <GuideLink
       className="fg-back"
       href={href}
       scroll={href !== listUrl}
@@ -92,7 +88,7 @@ export default function FishFieldGuide() {
     >
       <ArrowLeft size={16} />
       {label}
-    </Link>
+    </GuideLink>
   );
   const studyLink = (
     <Link href="/species/sources" className="fg-sources-link">
@@ -167,7 +163,7 @@ export default function FishFieldGuide() {
             stage={params.get("stage")}
             place={params.get("place")}
             href={mapUrl}
-            navigate={(u) => router.push(u)}
+            navigate={openGuideView}
           />
         ) : (
           <div className="fg-profile">
@@ -191,10 +187,10 @@ export default function FishFieldGuide() {
                 </>
               )}
               {fish.records.length ? (
-                <Link className="ui-button fg-map-action" href={mapUrl()}>
+                <GuideLink className="ui-button fg-map-action" href={mapUrl()}>
                   <MapIcon size={17} />
                   {fil ? "Tingnan sa mapa" : "View locations"}
-                </Link>
+                </GuideLink>
               ) : (
                 <p className="fg-note">{fil ? "Wala pang nakamapang tala." : "No mapped records yet."}</p>
               )}
@@ -257,21 +253,17 @@ export default function FishFieldGuide() {
                 const Icon = habitatIcons[h];
                 const href = url({ habitat: h }, "");
                 return (
-                  <Link key={h} className="fg-habitat" href={href} onNavigate={(e) => selectList(e, href)}>
+                  <GuideLink key={h} className="fg-habitat" href={href}>
                     <Icon />
                     <span>{habitatNames[h][lang]}</span>
                     <ChevronRight size={19} />
-                  </Link>
+                  </GuideLink>
                 );
               })}
-              <Link
-                className="fg-all"
-                href="/species?browse=all"
-                onNavigate={(e) => selectList(e, "/species?browse=all")}
-              >
+              <GuideLink className="fg-all" href="/species?browse=all">
                 {fil ? "Lahat ng isda" : "Browse all fish"}
                 <ChevronRight size={16} />
-              </Link>
+              </GuideLink>
             </>
           ) : (
             <>
@@ -286,13 +278,13 @@ export default function FishFieldGuide() {
                         <Photo fish={f} />
                       </div>
                     )}
-                    <Link className="fg-result" href={fishUrl(f)} onNavigate={rememberList}>
+                    <GuideLink className="fg-result" href={fishUrl(f)} onNavigate={rememberList}>
                       <span>
                         <strong>{f.common?.[lang] ?? f.name}</strong>
                         {f.common && <i>{f.name}</i>}
                       </span>
                       <ChevronRight size={17} />
-                    </Link>
+                    </GuideLink>
                   </li>
                 ))}
               </ul>
@@ -304,9 +296,9 @@ export default function FishFieldGuide() {
                       ? "Subukan ang ibang pangalan o maghanap sa lahat ng tirahan."
                       : "Try another name or search across all habitats."}
                   </p>
-                  <Link href={url({ habitat: null, browse: "all", q: habitat ? query : null })}>
+                  <GuideLink href={url({ habitat: null, browse: "all", q: habitat ? query : null })}>
                     {fil ? "Hanapin sa lahat ng isda" : "Search all fish"}
-                  </Link>
+                  </GuideLink>
                 </div>
               )}
             </>
@@ -315,12 +307,12 @@ export default function FishFieldGuide() {
         {!browsing && featured && (
           <aside className="fg-specimen">
             <Photo fish={featured} />
-            <Link href={fishUrl(featured)} className="fg-feature-link">
+            <GuideLink href={fishUrl(featured)} className="fg-feature-link">
               <span>
                 Tawilis <i>{featured.name}</i>
               </span>
               <ArrowUpRight size={22} />
-            </Link>
+            </GuideLink>
           </aside>
         )}
       </div>
