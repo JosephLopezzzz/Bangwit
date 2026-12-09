@@ -93,8 +93,8 @@ export const filDictionary: Dictionary = {
         text: "Pumili ng probinsya sa mapa. Sa Cavite, puwede ring pumili ng look. Hindi nito kinukumpirma ang pahintulot mangisda o legal na hangganan ng katubigan.",
       },
       {
-        title: "Maghanap ng tala ng isda",
-        text: "Gamitin ang siyentipikong pangalan para maghanap sa mga tala ng Cavite. Makikita sa bawat pag-aaral ang pinagmulan ng datos.",
+        title: "Maghanap ng isda",
+        text: "Pumili ng tirahan o hanapin ang pangalan ng isda. Buksan ang mapa para makita kung saan ito naitala.",
       },
       {
         title: "Itala ang huli mo",

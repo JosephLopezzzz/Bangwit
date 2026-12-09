@@ -24,7 +24,7 @@ const THEME_KEY = "bangwit.theme";
 const LANG_KEY = "bangwit.lang";
 const TOUR_PATH_TARGETS = [
   { path: "/", target: "#areaPicker" },
-  { path: "/species", target: "#cavite-search-heading" },
+  { path: "/species", target: "#fish-guide-picker" },
   { path: "/catches", target: "#catchForm" },
   { path: "/my-species", target: ".my-species-heading-row" },
 ];

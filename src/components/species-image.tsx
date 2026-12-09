@@ -1,6 +1,6 @@
 import { Fish } from "lucide-react";
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import type { SpeciesImageRecord } from "@/lib/species-images";
 
 export type SpeciesImageLabels = {
@@ -16,6 +16,7 @@ type SpeciesImageProps = {
   labels: SpeciesImageLabels;
   sizes?: string;
   className?: string;
+  creditSummary?: string;
 };
 
 function isAllowedLocalImage(image: SpeciesImageRecord): boolean {
@@ -45,11 +46,47 @@ export function SpeciesImage({
   labels,
   sizes = "(max-width: 640px) 100vw, 480px",
   className,
+  creditSummary,
 }: SpeciesImageProps) {
   const [failedSource, setFailedSource] = useState<string | null>(null);
   const registeredImage = image && isAllowedLocalImage(image) ? image : null;
   const allowedImage = registeredImage?.src === failedSource ? null : registeredImage;
   const figureClassName = ["species-image", className].filter(Boolean).join(" ");
+
+  const credits = allowedImage ? (
+    <dl className="species-image__credits">
+      <div>
+        <dt>{labels.source}</dt>
+        <dd>
+          <ExternalLink href={allowedImage.media.sourceUrl}>{allowedImage.media.title}</ExternalLink>
+        </dd>
+      </div>
+      {allowedImage.media.creator && (
+        <div>
+          <dt>{labels.creator}</dt>
+          <dd>{allowedImage.media.creator}</dd>
+        </div>
+      )}
+      <div>
+        <dt>{labels.license}</dt>
+        <dd>
+          {allowedImage.rights.url ? (
+            <ExternalLink href={allowedImage.rights.url}>{allowedImage.rights.label}</ExternalLink>
+          ) : (
+            allowedImage.rights.label
+          )}
+        </dd>
+      </div>
+      <div>
+        <dt>{labels.identification}</dt>
+        <dd>
+          <ExternalLink href={allowedImage.identification.sourceUrl}>
+            {allowedImage.identification.sourceTitle}
+          </ExternalLink>
+        </dd>
+      </div>
+    </dl>
+  ) : null;
 
   return (
     <figure className={figureClassName}>
@@ -74,38 +111,14 @@ export function SpeciesImage({
       </div>
       <figcaption className="species-image__caption">
         {allowedImage ? (
-          <dl className="species-image__credits">
-            <div>
-              <dt>{labels.source}</dt>
-              <dd>
-                <ExternalLink href={allowedImage.media.sourceUrl}>{allowedImage.media.title}</ExternalLink>
-              </dd>
-            </div>
-            {allowedImage.media.creator && (
-              <div>
-                <dt>{labels.creator}</dt>
-                <dd>{allowedImage.media.creator}</dd>
-              </div>
-            )}
-            <div>
-              <dt>{labels.license}</dt>
-              <dd>
-                {allowedImage.rights.url ? (
-                  <ExternalLink href={allowedImage.rights.url}>{allowedImage.rights.label}</ExternalLink>
-                ) : (
-                  allowedImage.rights.label
-                )}
-              </dd>
-            </div>
-            <div>
-              <dt>{labels.identification}</dt>
-              <dd>
-                <ExternalLink href={allowedImage.identification.sourceUrl}>
-                  {allowedImage.identification.sourceTitle}
-                </ExternalLink>
-              </dd>
-            </div>
-          </dl>
+          creditSummary ? (
+            <details>
+              <summary>{creditSummary}</summary>
+              {credits}
+            </details>
+          ) : (
+            credits
+          )
         ) : (
           <p>{labels.unavailable}</p>
         )}

@@ -184,7 +184,7 @@ export function AppHeader() {
           className="app-primary-nav"
         >
           {links.map(({ href, label, icon: Icon }) => {
-            const active = pathname === href;
+            const active = pathname === href || (href === "/species" && pathname.startsWith("/species/"));
             return (
               <Link
                 key={href}

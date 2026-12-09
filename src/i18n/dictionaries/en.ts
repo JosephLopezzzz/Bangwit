@@ -93,8 +93,8 @@ export const enDictionary: Dictionary = {
         text: "Pick a province on the map. In Cavite, you can also choose a bay. The map does not confirm fishing access or legal water boundaries.",
       },
       {
-        title: "Find a species record",
-        text: "Search the Cavite records by scientific name. Each study lists where its records came from.",
+        title: "Find a fish",
+        text: "Choose a habitat or search for a fish. Open its map to see where it was recorded.",
       },
       {
         title: "Log a catch",

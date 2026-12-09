@@ -1,0 +1,353 @@
+.fg {
+  max-width: 1190px;
+  padding-bottom: 3rem;
+}
+.fg-heading {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+}
+.fg-heading p,
+.fg-heading i {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.fg-heading i {
+  font-size: 1.2rem;
+}
+.fg-browser,
+.fg-profile,
+.fg-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+}
+.fg-browser[data-browsing="true"] {
+  display: block;
+  max-width: 760px;
+}
+.fg-search {
+  display: block;
+  position: relative;
+  margin-bottom: 18px;
+}
+.fg-search svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.fg-search input {
+  width: 100%;
+  height: 46px;
+  padding-inline-start: 42px;
+}
+.fg-habitat,
+.fg-result,
+.fg-feature-link,
+.fg-list-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.fg-habitat {
+  padding-block: 18px;
+}
+.fg-habitat span {
+  flex: 1;
+  font: 500 clamp(22px, 2.4vw, 32px) / 1.15 var(--guide-heading);
+}
+.fg-habitat svg,
+.fg-result svg,
+.fg-feature-link svg,
+.fg-list-link svg {
+  color: var(--teal);
+  flex-shrink: 0;
+}
+.fg a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fg :is(button, a, summary):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.fg-all,
+.fg-back,
+.fg-sources-link,
+.fg-crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--teal);
+}
+.fg-all,
+.fg-back,
+.fg-sources-link {
+  width: fit-content;
+  min-height: 44px;
+  font-weight: 600;
+}
+.fg-back {
+  margin-bottom: 8px;
+}
+.fg footer {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.fg-specimen {
+  max-width: 460px;
+}
+.fg .species-image__frame {
+  background: var(--white);
+  border-radius: 5px;
+}
+.fg-specimen .species-image__frame {
+  aspect-ratio: 1.9;
+}
+.fg .species-image__caption {
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.fg-feature-link {
+  font: 500 24px / 1.3 var(--guide-heading);
+}
+.fg-feature-link i,
+.fg-result i {
+  display: block;
+  color: var(--muted);
+}
+.fg-count,
+.fg-note,
+.fg-attribution,
+.fg-record p {
+  color: var(--muted);
+}
+.fg-count {
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+.fg-results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.fg-result {
+  min-height: 53px;
+}
+.fg-empty {
+  padding: 24px 0;
+}
+.fg-profile {
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
+}
+.fg-profile h2,
+.fg-places h2,
+.fg-empty h2 {
+  font: 500 25px / 1.25 var(--guide-heading);
+  margin-bottom: 6px;
+}
+.fg-profile section > p {
+  margin-bottom: 18px;
+  max-width: 60ch;
+}
+.fg-profile .fg-map-action {
+  color: white;
+  min-height: 44px;
+  margin: 2px 0 18px;
+}
+.fg-sources {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.fg-sources summary,
+.fg details summary {
+  cursor: pointer;
+  color: var(--teal);
+}
+.fg-sources p {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.fg-sources small {
+  display: block;
+  color: var(--muted);
+}
+.fg-crumb {
+  margin-bottom: 14px;
+}
+.fg-crumb span {
+  color: var(--ink);
+}
+.fg-map-layout {
+  grid-template-columns: minmax(0, 1.6fr) minmax(200px, 0.8fr);
+  gap: 28px;
+}
+.fg-atlas {
+  position: relative;
+  background: var(--province-map-water);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.fg-atlas .fg-map-drawing {
+  display: block;
+  width: 100%;
+  height: clamp(355px, 54vh, 610px);
+  touch-action: none;
+}
+.fg-area {
+  fill: var(--province-land);
+  stroke: var(--province-land-outline);
+  stroke-width: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+.fg-water {
+  fill: var(--province-map-water);
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.fg-atlas .fg-hit {
+  fill: var(--selected);
+  stroke: var(--province-land-selected-outline);
+  cursor: pointer;
+}
+.fg-ring {
+  fill: transparent;
+  stroke: var(--teal-dark);
+  stroke-width: 2;
+  cursor: pointer;
+  animation: fg-pulse 1.2s ease-out 2;
+}
+@keyframes fg-pulse {
+  0% {
+    stroke-width: 6;
+    stroke-opacity: 0.45;
+  }
+  100% {
+    stroke-width: 2;
+    stroke-opacity: 1;
+  }
+}
+.fg-area.fg-hit {
+  animation: fg-pulse 1.2s ease-out 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-ring,
+  .fg-area.fg-hit {
+    animation: none;
+  }
+}
+.fg-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+}
+.fg-zoom button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--teal);
+  cursor: pointer;
+}
+.fg-zoom button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.fg-zoom svg {
+  width: 17px;
+  height: 17px;
+}
+.fg-places h2 {
+  margin-bottom: 12px;
+}
+.fg-note,
+.fg-attribution {
+  display: block;
+  font-size: 0.88rem;
+  margin-top: 15px;
+}
+.fg-record {
+  margin-bottom: 14px;
+}
+.fg-record a,
+.fg-empty a,
+.fg-sources a {
+  color: var(--teal);
+  text-decoration: underline;
+}
+@media (max-width: 740px) {
+  .fg-browser,
+  .fg-profile,
+  .fg-map-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .fg-specimen {
+    width: 100%;
+    max-width: 400px;
+  }
+  .fg-profile figure {
+    max-width: 400px;
+  }
+  .fg-atlas .fg-map-drawing {
+    height: 350px;
+  }
+}
+
+.fg-with-photo {
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.fg-with-photo .fg-result {
+  border-bottom: 0;
+}
+.fg-thumb {
+  padding-block: 5px;
+}
+.fg-thumb .species-image__frame {
+  aspect-ratio: 1.9;
+}
+.fg-thumb .species-image__caption {
+  font-size: 0.72rem;
+  margin: 0;
+}
+.fg-thumb .species-image__caption details[open] {
+  position: relative;
+  width: min(300px, 70vw);
+  z-index: 1;
+  background: var(--white);
+  padding: 6px;
+}
+.fg-thumb .species-image__asset {
+  max-height: 46px;
+}
+.fg a:focus-visible .fg-hit {
+  stroke: var(--focus);
+  stroke-width: 3px;
+}
+
+.fg-area.fg-context {
+  stroke: var(--teal);
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+}
