@@ -65,8 +65,8 @@ export default function FishFieldGuide() {
   const fish = guideFish.find((f) => f.id === id),
     map = !!fish?.records.length && params.get("view") === "map";
   const browsing = !!habitat || params.get("browse") === "all" || !!query;
-  const url = (changes: Record<string, string | null>, reset = false) => {
-    const next = new URLSearchParams(reset ? "" : params.toString());
+  const url = (changes: Record<string, string | null>, from = params.toString()) => {
+    const next = new URLSearchParams(from);
     for (const [key, value] of Object.entries(changes)) {
       if (value) next.set(key, value);
       else next.delete(key);
@@ -74,6 +74,10 @@ export default function FishFieldGuide() {
     const suffix = next.toString();
     return suffix ? "/species?" + suffix : "/species";
   };
+  function selectList(event: { preventDefault(): void }, href: string) {
+    event.preventDefault();
+    window.history.pushState(null, "", href);
+  }
   const listUrl = url({ fish: null, view: null, stage: null, place: null });
   const fishUrl = (f: GuideFish) => url({ fish: f.id, view: null, stage: null, place: null });
   const mapUrl = (stage?: string, place?: string) => url({ view: "map", stage: stage ?? null, place: place ?? null });
@@ -108,7 +112,10 @@ export default function FishFieldGuide() {
         aria-label={fil ? "Maghanap ng isda" : "Search fish"}
         placeholder={fil ? "Pangalan ng isda" : "Search by fish name"}
         onChange={(e) => {
-          const next = url({ q: e.target.value, fish: null, view: null, stage: null, place: null });
+          const next = url(
+            { q: e.target.value, fish: null, view: null, stage: null, place: null },
+            window.location.search,
+          );
           window.history.replaceState(null, "", next);
         }}
       />
@@ -248,15 +255,20 @@ export default function FishFieldGuide() {
             <>
               {habitats.map((h) => {
                 const Icon = habitatIcons[h];
+                const href = url({ habitat: h }, "");
                 return (
-                  <Link key={h} className="fg-habitat" href={url({ habitat: h }, true)}>
+                  <Link key={h} className="fg-habitat" href={href} onNavigate={(e) => selectList(e, href)}>
                     <Icon />
                     <span>{habitatNames[h][lang]}</span>
                     <ChevronRight size={19} />
                   </Link>
                 );
               })}
-              <Link className="fg-all" href="/species?browse=all">
+              <Link
+                className="fg-all"
+                href="/species?browse=all"
+                onNavigate={(e) => selectList(e, "/species?browse=all")}
+              >
                 {fil ? "Lahat ng isda" : "Browse all fish"}
                 <ChevronRight size={16} />
               </Link>
