@@ -9,12 +9,12 @@ const [review, registry] = await Promise.all([
 ]);
 
 test("primary survey leads are catalogued without copying species tables or claiming current presence", () => {
-  assert.equal(review.status, "two-primary-laguna-survey-leads-confirmed;field-level-species-data-held-pending-rights-date-and-taxonomy-review");
+  assert.equal(review.status, "two-primary-laguna-survey-leads-confirmed;both-fulltext-web-views-read;field-level-species-data-held-pending-rights-date-station-crosswalk-taxonomy-and-reuse-review");
   assert.deepEqual(review.surveys.map((row) => row.sourceId), review.sourceIds);
   assert.equal(review.surveys[0].collectionDate, null);
-  assert.equal(review.surveys[0].sourceReports.includes("16 taxa"), true);
+  assert.equal(review.surveys[0].sourceReports.includes("16 source-classified taxa"), true);
   assert.match(review.surveys[1].surveyPeriod, /2016-2017/);
-  assert.match(review.surveys[1].sourceReports, /1,474 specimens, 15 species/);
+  assert.match(review.surveys[1].sourceReports, /1,474 individuals and 15 taxa/);
   assert.equal(review.decision.speciesRowsTranscribed, 0);
   assert.equal(review.decision.speciesAssertionsAdded, 0);
   assert.equal(review.decision.publicAppProjectionAdded, false);

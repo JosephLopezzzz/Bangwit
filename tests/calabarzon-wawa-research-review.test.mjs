@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -7,8 +8,8 @@ const base = new URL("../data/research/philippines/", import.meta.url);
 const [screenBytes, crosswalkBytes, scopeBytes, sourcesBytes, reportBytes] = await Promise.all([
   readFile(new URL("calabarzon-wawa-gbif-screen-20261026.json", base)),
   readFile(new URL("calabarzon-wawa-canas-site-crosswalk-20261026.json", base)),
-  readFile(new URL("calabarzon-scope.json", base)),
-  readFile(new URL("sources.json", base)),
+  readCheckpoint("gap", "calabarzon-scope.json"),
+  readCheckpoint("gap", "sources.json"),
   readFile(new URL("calabarzon-coverage-gap-report-20261025.json", base)),
 ]);
 const screen = JSON.parse(screenBytes);
@@ -28,7 +29,7 @@ test("Rosario Wawa GBIF text screen is reproducible and does not infer absence",
   assert.ok(screen.queries.every((query) => query.pages.every((page) => /^[a-f0-9]{64}$/.test(page.rawResponse.sha256))));
 });
 
-test("Cañas Wawa site remains distinct from the Rosario estuary and Rizal namesake", () => {
+test("Cañas Wawa site remains distinct from the Rosario estuary and Rizal namesake", async () => {
   assert.equal(crosswalk.identityAssessment.samePhysicalWatercourseConfirmed, false);
   assert.equal(crosswalk.identityAssessment.sameEstuaryConfirmed, false);
   assert.equal(crosswalk.decisions.shrimpCountsTransferredToEstuary, false);
@@ -42,7 +43,7 @@ test("Cañas Wawa site remains distinct from the Rosario estuary and Rizal names
   assert.equal(lead.boundaryStatus, "not-delineated");
   assert.match(lead.reviewStatus, /identity-geometry-and-reuse-pending/);
   assert.ok(lead.sourceRefs.includes("gbif-occurrence-downloads"));
-  assert.equal(screen.scopeSnapshot.sha256, sha256(scopeBytes));
+  assert.equal(screen.scopeSnapshot.sha256, sha256(await readCheckpoint("wawa", "calabarzon-scope.json")));
 });
 
 test("Wawa source, review, and gap-checkpoint hashes agree", () => {

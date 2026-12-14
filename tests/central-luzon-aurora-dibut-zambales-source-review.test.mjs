@@ -37,7 +37,7 @@ test("Zambales reef totals remain landing-page leads behind the login gate",()=>
 test("Both province leads preserve the incomplete Central Luzon research checkpoint",()=>{
  assert.equal(checkpoint.status,"discovery-checkpoint-incomplete");
  assert.equal(checkpoint.auroraDibutRiverSourceReviewFile,"central-luzon-aurora-dibut-river-source-review-20261024.json");
- assert.equal(checkpoint.zambalesMasinlocOyonBayReviewFile,"central-luzon-zambales-masinloc-oyon-bay-report-source-review-20261024.json");
+ assert.equal(checkpoint.zambalesMasinlocOyonBayReviewFile,"national/reviews/central-luzon-zambales-masinloc-oyon-bay-fulltext-access-followup-20261126.json");
  assert.match(checkpoint.nextStep.action,/Bulacan freshwater/);assert.match(checkpoint.nextStep.action,/four country-level GenBank checks/);
  assert.equal(registry.sourceCount,registry.sources.length);
 });

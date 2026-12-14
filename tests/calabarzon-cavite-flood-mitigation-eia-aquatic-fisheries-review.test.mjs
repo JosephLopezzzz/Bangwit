@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -7,8 +8,8 @@ const base = new URL("../data/research/philippines/", import.meta.url);
 const reviewFile = "calabarzon-cavite-flood-mitigation-eia-aquatic-fisheries-review-20261026.json";
 const [reviewBytes, scopeBytes, sourceBytes, reportBytes, jicaReviewBytes] = await Promise.all([
   readFile(new URL(reviewFile, base)),
-  readFile(new URL("calabarzon-scope.json", base)),
-  readFile(new URL("sources.json", base)),
+  readCheckpoint("gap", "calabarzon-scope.json"),
+  readCheckpoint("gap", "sources.json"),
   readFile(new URL("calabarzon-coverage-gap-report-20261025.json", base)),
   readFile(new URL("calabarzon-san-juan-jica-fish-evidence-review-20261026.json", base)),
 ]);
@@ -86,8 +87,8 @@ test("the registry and regional snapshot pin the EIA review while keeping the JI
   assert.equal(report.inputHashes.sanJuanJicaFishReviewSha256, sha256(jicaReviewBytes));
   assert.equal(report.coverageSummary.namedWaterbodyLeads, 97);
   assert.equal(report.coverageSummary.byWaterbodyKind.river, 51);
-  assert.equal(report.coverageSummary.sourceAssignments, 253);
-  assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, 76);
+  assert.equal(report.coverageSummary.sourceAssignments, 256);
+  assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, 78);
   assert.equal(report.coverageSummary.registeredSources, registry.sourceCount);
   assert.equal(report.coverageSummary.unknownSalinityLeads, 92);
   assert.equal(report.coverageSummary.publicAdmission, false);

@@ -8,7 +8,7 @@ const checkpoint = JSON.parse(await readFile(new URL("central-luzon-discovery-ch
 const sourceRegistry = JSON.parse(await readFile(new URL("sources.json", base), "utf8"));
 
 test("Paitan and Vaca preserve the joint stocking allocation and evidence limits", () => {
-  assert.equal(review.status, "source-reconciliation-research-only-not-app-ready");
+  assert.equal(review.status, "historical-paitan-site-candidates-reviewed-vaca-inventory-unresolved-research-only");
   assert.deepEqual(review.waterbodies.map(({ name }) => name), ["Paitan Lake", "Vaca Dam Reservoir"]);
 
   const stocking = review.sources.find(({ id }) => id === "clsu-paitan-vaca-stock-enhancement-2021");
@@ -40,8 +40,8 @@ test("Central Luzon checkpoint lists Paitan and Vaca separately without claiming
   const vaca = leads.find(({ name }) => name === "Vaca Dam Reservoir");
   assert.ok(paitan);
   assert.ok(vaca);
-  assert.match(paitan.status, /no rights-cleared species-by-waterbody table/);
-  assert.match(vaca.status, /no separate stocking allocation/);
+  assert.match(paitan.status, /two historical fish candidates.*rights and geometry remain unverified/);
+  assert.match(vaca.status, /joint 2021 stocking announcement remains unallocated/);
   assert.equal(checkpoint.status, "discovery-checkpoint-incomplete");
 });
 

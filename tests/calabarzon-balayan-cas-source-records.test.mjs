@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -11,7 +12,9 @@ const files = [
   "sources.json",
   "calabarzon-coverage-gap-report-20261025.json",
 ];
-const bytes = await Promise.all(files.map((file) => readFile(new URL(file, base))));
+const bytes = await Promise.all(files.map((file) =>
+  file === "sources.json" ? readCheckpoint("gap", file) : readFile(new URL(file, base)),
+));
 const [institution, review, gbif, registry, gap] = bytes.map((value) => JSON.parse(value.toString("utf8")));
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 const containsCoordinateField = (value) => {

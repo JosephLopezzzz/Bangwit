@@ -15,7 +15,7 @@ test("Pantabangan source conflicts and rights limits remain research-only", () =
   assert.equal(barcode.abstractClaims.coiSequences, 40);
   assert.equal(barcode.abstractClaims.species, 9);
   assert.equal(barcode.abstractClaims.namesVisibleInAbstract.length, 5);
-  assert.ok(barcode.unverified.some((item) => /Sequence accessions/.test(item)));
+  assert.ok(barcode.unverified.some((item) => /40 accessions.*exactly the sequences analyzed/.test(item)));
 
   const olderSurvey = review.sources.find((source) => source.id === "nast-nueva-ecija-freshwater-survey-2006");
   assert.equal(olderSurvey.sourceReportedScope.length, 5);

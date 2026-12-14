@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -5,9 +6,9 @@ import { test } from "node:test";
 const base = new URL("../data/research/philippines/", import.meta.url);
 const [review, registry, sweep, scope] = await Promise.all([
   readFile(new URL("calabarzon-tayabas-river-source-review-20261024.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("sources.json", base), "utf8").then(JSON.parse),
+  readCheckpoint("gap", "sources.json", "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-coverage-source-sweep.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", base), "utf8").then(JSON.parse),
+  readCheckpoint("gap", "calabarzon-scope.json", "utf8").then(JSON.parse),
 ]);
 const audit = JSON.parse(await readFile(new URL("gbif-actinopterygii-retired-key-correction-20261024.json", base), "utf8"));
 

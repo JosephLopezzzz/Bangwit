@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -6,13 +7,13 @@ import { test } from "node:test";
 const base = new URL("../data/research/philippines/", import.meta.url);
 const [review, scope, sources, report, previousArchiveReview, reviewBytes, scopeBytes, sourceBytes] = await Promise.all([
   readFile(new URL("calabarzon-santa-cruz-river-cas-crosswalk-20261025.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("sources.json", base), "utf8").then(JSON.parse),
+  readCheckpoint("gap", "calabarzon-scope.json", "utf8").then(JSON.parse),
+  readCheckpoint("gap", "sources.json", "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-coverage-gap-report-20261025.json", base), "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-laguna-cas-archive-crosswalk-20261025.json", base), "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-santa-cruz-river-cas-crosswalk-20261025.json", base)),
-  readFile(new URL("calabarzon-scope.json", base)),
-  readFile(new URL("sources.json", base)),
+  readCheckpoint("gap", "calabarzon-scope.json"),
+  readCheckpoint("gap", "sources.json"),
 ]);
 
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -25,8 +26,8 @@ const containsCoordinates = (value) => {
   );
 };
 
-test("Santa Cruz River CAS review admits only supported historical locality assertions", () => {
-  assert.equal(review.status.startsWith("three-historical-text-locality-species-assertions-admitted"), true);
+test("Santa Cruz River CAS review holds historical records pending provider clarification", () => {
+  assert.match(review.status, /redistribution-held-pending-provider-terms-clarification/);
   assert.equal(review.waterbody.id, "ph-wb-santa-cruz-laguna-river");
   assert.equal(review.waterbody.matchedAlias, "Santa Cruz River");
   assert.equal(review.dataset.license, "CC0-1.0");
@@ -37,7 +38,8 @@ test("Santa Cruz River CAS review admits only supported historical locality asse
   assert.equal(review.queryReview.enumeratedCount, 3);
   assert.equal(review.queryReview.endOfRecords, true);
   assert.deepEqual(review.queryReview.candidateGbifIds, review.records.map((record) => record.gbifId));
-  assert.equal(review.decision.historicalSpeciesAssertionsAdmittedToResearchLedger, 3);
+  assert.equal(review.decision.historicalSpeciesRecordsReviewed, 3);
+  assert.equal(review.decision.redistributionHold.status, "pending-item-specific-provider-terms-clarification");
   assert.equal(review.decision.publicAppAdmission, false);
   assert.equal(review.decision.mapPointAdmission, false);
   assert.equal(review.decision.currentPresenceInferred, false);
@@ -95,7 +97,9 @@ test("registry and CALABARZON checkpoint reflect the Santa Cruz spelling crosswa
 
   assert.equal(report.inputHashes.scopeSha256, sha256(scopeBytes));
   assert.equal(report.inputHashes.sourcesSha256, sha256(sourceBytes));
-  assert.equal(report.inputHashes.santaCruzCasCrosswalkSha256, sha256(reviewBytes));
+  // The checkpoint predates the revised review. Never backdate its hash.
+  assert.equal(report.inputHashes.santaCruzCasCrosswalkSha256, "4603d3fbff125fbed6a3daa2380b21b542ba15e6ba63c9795709afb3c752565c");
+  assert.equal(sha256(reviewBytes), "42247ae32d1d7d2458ce9a4cdf62e83f948c294c9f9344b800ca1081797a4839");
   assert.equal(report.coverageSummary.registeredSources, sources.sourceCount);
   assert.equal(report.coverageSummary.sourceAssignments, scope.waterbodies.reduce((count, item) => count + item.sourceRefs.length, 0));
   assert.equal(report.coverageSummary.admittedPublicRecords, 0);

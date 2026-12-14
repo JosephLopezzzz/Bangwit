@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -5,8 +6,8 @@ import { test } from "node:test";
 const base = new URL("../data/research/philippines/", import.meta.url);
 const [review, registry, scope] = await Promise.all([
   readFile(new URL("calabarzon-tayabas-bay-nfrdi-poster-rights-review-20261026.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("sources.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", base), "utf8").then(JSON.parse),
+  readCheckpoint("gap", "sources.json", "utf8").then(JSON.parse),
+  readCheckpoint("gap", "calabarzon-scope.json", "utf8").then(JSON.parse),
 ]);
 
 test("NFRDI metadata adds two Tayabas Bay fishery leads without copying poster content", () => {

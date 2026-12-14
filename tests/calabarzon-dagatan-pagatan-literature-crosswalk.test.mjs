@@ -14,8 +14,8 @@ test("records the Pagatan/Dagatan name as a candidate crosswalk without adopting
   assert.equal(review.candidateNameVariant, "Dagatan Lake");
   assert.equal(review.sources[0].reportedRow.lakeNameText, "Pagatan/Dagatan");
   assert.equal(review.sources[0].reportedRow.areaHa, 3.22);
-  assert.match(review.assessment.candidateCrosswalk, /San Antonio alias plausible/i);
-  assert.match(review.assessment.stillUnresolved, /separately prints Dagatan Lake and Pagatan Lake/i);
+  assert.match(review.assessment.candidateCrosswalk, /do not prove whether the San Antonio Dagatan is the BMB Lake Pagatan/i);
+  assert.match(review.assessment.stillUnresolved, /lists Dagatan Lake and Pagatan Lake separately/i);
   assert.equal(review.decision.confirmedAliasesAdded, 0);
   assert.equal(review.decision.scopeLeadsChanged, false);
   assert.equal(review.decision.geometryAdded, false);

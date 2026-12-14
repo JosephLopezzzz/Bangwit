@@ -75,5 +75,5 @@ test("current fish-name sources resolve five Laguna CAS historical mappings with
   const taxonomySource = registry.sources.find((source) => source.id === "calabarzon-laguna-cof-taxonomy-crosscheck");
   assert.ok(taxonomySource.access.reviewFiles.includes("calabarzon-laguna-cas-taxonomy-followup-20261025.json"));
   assert.equal(registry.sourceCount, registry.sources.length);
-  assert.ok(/17-CAS-historical-source-name-mappings-supported/.test(taxonomySource.researchStatus));
+  assert.ok(/laguna-cas-name-crosswalk;molawin-partial-name-crosscheck;specimens-not-reidentified;research-only/.test(taxonomySource.researchStatus));
 });

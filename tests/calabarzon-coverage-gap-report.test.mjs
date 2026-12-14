@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -6,11 +7,11 @@ import { test } from "node:test";
 const base = new URL("../data/research/philippines/", import.meta.url);
 const [report, scope, sweep, sourceRegistry, scopeBytes, sourceBytes, museumBytes, taxonomyFollowupBytes, caviteBayScreenBytes, midasFollowupBytes, dagatdagatanFollowupBytes, balOnSearchBytes, gapanSapangReviewBytes, gapanGeoNamesCrosscheckBytes, ternateRiversReviewBytes, denominatorProfile] = await Promise.all([
   readFile(new URL("calabarzon-coverage-gap-report-20261025.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", base), "utf8").then(JSON.parse),
+  readCheckpoint("denominator", "calabarzon-scope.json", "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-coverage-source-sweep.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("sources.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", base), "utf8"),
-  readFile(new URL("sources.json", base), "utf8"),
+  readCheckpoint("denominator", "sources.json", "utf8").then(JSON.parse),
+  readCheckpoint("denominator", "calabarzon-scope.json", "utf8"),
+  readCheckpoint("denominator", "sources.json", "utf8"),
   readFile(new URL("calabarzon-laguna-museum-catalog-verification-20261025.json", base), "utf8"),
   readFile(new URL("calabarzon-laguna-cas-taxonomy-followup-20261025.json", base), "utf8"),
   readFile(new URL("calabarzon-cavite-bay-gbif-screen-20261025.json", base), "utf8"),
@@ -77,7 +78,7 @@ test("CALABARZON checkpoint reports its gaps without claiming a complete region"
   assert.equal(sweep.regionalGapSummary.regionalBaselineComplete, false);
 });
 
-test("latest CALABARZON denominator profile stays pinned to the incomplete scope", () => {
+test("October CALABARZON denominator profile stays pinned to the incomplete scope", () => {
   const sourceRefs = [...new Set(scope.waterbodies.flatMap((waterbody) => waterbody.sourceRefs))];
   const unresolvedSourceRefs = sourceRefs.filter((sourceRef) => !sourceRegistry.sources.some((source) => source.id === sourceRef));
   const byWaterbodyKind = Object.fromEntries(Object.entries(Object.groupBy(scope.waterbodies, (waterbody) => waterbody.kind))
@@ -98,6 +99,9 @@ test("latest CALABARZON denominator profile stays pinned to the incomplete scope
   assert.deepEqual(denominatorProfile.denominator.unresolvedSourceReferences, unresolvedSourceRefs);
   assert.deepEqual(denominatorProfile.reviewGaps.boundary, boundaryCounts);
   assert.equal(denominatorProfile.reviewGaps.salinity.unknown, unknownSalinityCount);
+  const evidenceCounts = Object.fromEntries(Object.entries(Object.groupBy(scope.waterbodies, (row) => row.fishEvidenceStatus))
+    .map(([status, rows]) => [status, rows.length]));
+  assert.deepEqual(denominatorProfile.reviewGaps.fishEvidence, evidenceCounts);
   assert.deepEqual(denominatorProfile.reviewGaps.fishEvidenceNotReviewed, fishEvidenceNotReviewed);
   assert.equal(denominatorProfile.reviewGaps.researchQueued.length, 25);
   assert.equal(denominatorProfile.existingScopeCounters.geometryValidated, 0);

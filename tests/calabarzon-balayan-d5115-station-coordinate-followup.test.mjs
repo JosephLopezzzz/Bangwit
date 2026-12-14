@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -7,10 +8,10 @@ const base = new URL("../data/research/philippines/", import.meta.url);
 const reviewName = "calabarzon-balayan-d5115-station-coordinate-followup-20261029.json";
 const [review, registry, gap, reviewBytes, registryBytes] = await Promise.all([
   readFile(new URL(reviewName, base), "utf8").then(JSON.parse),
-  readFile(new URL("sources.json", base), "utf8").then(JSON.parse),
+  readCheckpoint("gap", "sources.json", "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-coverage-gap-report-20261025.json", base), "utf8").then(JSON.parse),
   readFile(new URL(reviewName, base)),
-  readFile(new URL("sources.json", base)),
+  readCheckpoint("gap", "sources.json"),
 ]);
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 

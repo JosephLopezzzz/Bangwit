@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -6,11 +7,11 @@ import { test } from "node:test";
 const base = new URL("../data/research/philippines/", import.meta.url);
 const [review, scope, registry, profile, scopeBytes, registryBytes] = await Promise.all([
   readFile(new URL("calabarzon-olo-olo-mangrove-edna-review-20261031.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("sources.json", base), "utf8").then(JSON.parse),
+  readCheckpoint("denominator", "calabarzon-scope.json", "utf8").then(JSON.parse),
+  readCheckpoint("denominator", "sources.json", "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-coverage-denominator-profile-20261031.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", base), "utf8"),
-  readFile(new URL("sources.json", base), "utf8"),
+  readCheckpoint("denominator", "calabarzon-scope.json", "utf8"),
+  readCheckpoint("denominator", "sources.json", "utf8"),
 ]);
 
 test("Olo-Olo eDNA findings stay site-scoped and research-only", () => {

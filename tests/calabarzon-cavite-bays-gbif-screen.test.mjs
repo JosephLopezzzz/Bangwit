@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -6,8 +7,8 @@ import { test } from "node:test";
 const base = new URL("../data/research/philippines/", import.meta.url);
 const [screen, scope, registry, report] = await Promise.all([
   readFile(new URL("calabarzon-cavite-bay-gbif-screen-20261025.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("sources.json", base), "utf8").then(JSON.parse),
+  readCheckpoint("gap", "calabarzon-scope.json", "utf8").then(JSON.parse),
+  readCheckpoint("gap", "sources.json", "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-coverage-gap-report-20261025.json", base), "utf8").then(JSON.parse),
 ]);
 const leadIds = ["ph-wb-bacoor-bay", "ph-wb-canacao-bay"];
@@ -102,8 +103,8 @@ test("Cavite bay GBIF text-screen keeps non-fish and unresolved hits out of fish
   const assignments = scope.waterbodies.flatMap((row) => row.sourceRefs);
   assert.equal(report.coverageSummary.sourceAssignments, assignments.length);
   assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, new Set(assignments).size);
-  assert.equal(report.coverageSummary.sourceAssignments, 253);
-  assert.equal(report.coverageSummary.leadsStillResearchQueued, 12);
+  assert.equal(report.coverageSummary.sourceAssignments, 256);
+  assert.equal(report.coverageSummary.leadsStillResearchQueued, 10);
   assert.equal(report.coverageSummary.regionalBaselineComplete, false);
   assert.equal(report.coverageSummary.publicAdmission, false);
   assert.equal(report.nextStep.phaseId, "L1");

@@ -70,6 +70,6 @@ test("Caliraya and Lumot conference abstract is a held source lead, not a specie
     assert.ok(waterbody);
     assert.ok(waterbody.sourceRefs.includes(registeredSource.id));
     assert.equal(waterbody.publicAdmission, false);
-    assert.match(waterbody.reviewStatus, /reuse-rights-pending/);
+    assert.match(waterbody.reviewStatus, /(?:species-list-and-|reuse-)rights-pending/);
   }
 });

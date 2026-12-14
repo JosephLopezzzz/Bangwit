@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -7,10 +8,10 @@ const base = new URL("../data/research/philippines/", import.meta.url);
 const [visual, screen, scope, registry, report, scopeBytes] = await Promise.all([
   readFile(new URL("calabarzon-bmb-2016-table-visual-review-20261024.json", base), "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-bmb-2016-visual-followup-river-gbif-screen-20261024.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("sources.json", base), "utf8").then(JSON.parse),
+  readCheckpoint("gap", "calabarzon-scope.json", "utf8").then(JSON.parse),
+  readCheckpoint("gap", "sources.json", "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-coverage-gap-report-20261024.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", base), "utf8"),
+  readCheckpoint("gap", "calabarzon-scope.json", "utf8"),
 ]);
 const leads = new Map(scope.waterbodies.map((row) => [row.id, row]));
 const atlas = registry.sources.find((source) => source.id === visual.sourceId);

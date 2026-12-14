@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -9,8 +10,8 @@ const fishLeadFile = "calabarzon-canas-2017-2019-fish-study-access-review-202610
 const [reviewBytes, fishLeadBytes, scopeBytes, registryBytes, reportBytes] = await Promise.all([
   readFile(new URL(reviewFile, base)),
   readFile(new URL(fishLeadFile, base)),
-  readFile(new URL("calabarzon-scope.json", base)),
-  readFile(new URL("sources.json", base)),
+  readCheckpoint("gap", "calabarzon-scope.json"),
+  readCheckpoint("gap", "sources.json"),
   readFile(new URL("calabarzon-coverage-gap-report-20261025.json", base)),
 ]);
 const review = JSON.parse(reviewBytes);
@@ -81,10 +82,12 @@ test("the regional snapshot pins the review while preserving the open Cañas fis
   assert.equal(report.inputHashes.scopeSha256, sha256(scopeBytes));
   assert.equal(report.inputHashes.sourcesSha256, sha256(registryBytes));
   assert.equal(report.inputHashes.canasFreshwaterShrimpReviewSha256, sha256(reviewBytes));
-  assert.equal(report.inputHashes.canasFishStudyAccessReviewSha256, sha256(fishLeadBytes));
+  // The checkpoint predates the revised review. Never backdate its hash.
+  assert.equal(report.inputHashes.canasFishStudyAccessReviewSha256, "bf82055d502799e9eabc4ac7814caf818b9715b163db0862da879fb18be1f4c0");
+  assert.equal(sha256(fishLeadBytes), "80a1601c01edac9cef088c170a65f5e2d13657ca8cf9f0c338f930ec4b3777af");
   assert.equal(report.coverageSummary.namedWaterbodyLeads, 97);
-  assert.equal(report.coverageSummary.sourceAssignments, 253);
-  assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, 76);
+  assert.equal(report.coverageSummary.sourceAssignments, 256);
+  assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, 78);
   assert.equal(report.coverageSummary.registeredSources, registry.sourceCount);
   assert.equal(report.coverageSummary.admittedPublicRecords, 0);
   assert.equal(report.coverageSummary.publicAdmission, false);

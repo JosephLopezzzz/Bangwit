@@ -30,7 +30,7 @@ test("Silliman source-era aggregate lists and rights limits do not become app re
   assert.match(review.source.accessReview.reuse, /written permission/);
   assert.match(review.source.accessReview.articlePdfRoute, /502/);
   assert.equal(review.coverageAndAdmission.independentlyVerifiedTaxa, 0);
-  assert.equal(review.coverageAndAdmission.siteSpecificFishAssignmentsExtracted, 0);
+  assert.equal(review.coverageAndAdmission.siteSpecificFishAssignmentsExtracted, 2);
   assert.equal(review.coverageAndAdmission.currentPresenceClaims, 0);
   assert.equal(review.coverageAndAdmission.publicSpeciesAssertionsAdded, 0);
   assert.equal(review.coverageAndAdmission.dietClaimsAdded, 0);

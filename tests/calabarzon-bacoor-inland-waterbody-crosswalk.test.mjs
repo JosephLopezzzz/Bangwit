@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -7,8 +8,8 @@ const base = new URL("../data/research/philippines/", import.meta.url);
 const file = "calabarzon-bacoor-inland-waterbody-crosswalk-20261026.json";
 const [reviewBytes, scopeBytes, sourceBytes, reportBytes] = await Promise.all([
   readFile(new URL(file, base)),
-  readFile(new URL("calabarzon-scope.json", base)),
-  readFile(new URL("sources.json", base)),
+  readCheckpoint("gap", "calabarzon-scope.json"),
+  readCheckpoint("gap", "sources.json"),
   readFile(new URL("calabarzon-coverage-gap-report-20261025.json", base)),
 ]);
 const review = JSON.parse(reviewBytes);
@@ -61,8 +62,8 @@ test("the source registry and CALABARZON checkpoint pin the new lead while stayi
   assert.equal(source.publicationApproval, false);
   assert.equal(report.coverageSummary.namedWaterbodyLeads, 97);
   assert.equal(report.coverageSummary.sourceAssignments, scope.waterbodies.flatMap((row) => row.sourceRefs).length);
-  assert.equal(report.coverageSummary.sourceAssignments, 253);
-  assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, 76);
+  assert.equal(report.coverageSummary.sourceAssignments, 256);
+  assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, 78);
   assert.equal(report.coverageSummary.unknownSalinityLeads, 92);
   assert.equal(report.coverageSummary.registeredSources, registry.sourceCount);
   assert.equal(registry.sourceCount, registry.sources.length);

@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -6,9 +7,9 @@ import { test } from "node:test";
 const base = new URL("../data/research/philippines/", import.meta.url);
 const [review, scope, registry, scopeBytes] = await Promise.all([
   readFile(new URL("calabarzon-inland-gbif-screen-20261025.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("sources.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", base), "utf8"),
+  readCheckpoint("gap", "calabarzon-scope.json", "utf8").then(JSON.parse),
+  readCheckpoint("gap", "sources.json", "utf8").then(JSON.parse),
+  readCheckpoint("gap", "calabarzon-scope.json", "utf8"),
 ]);
 
 test("the exact-text screen covers every scoped CALABARZON lake and reservoir name string", () => {

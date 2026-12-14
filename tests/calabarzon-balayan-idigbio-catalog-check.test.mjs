@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -23,11 +24,11 @@ const [
 ] = await Promise.all([
   readFile(new URL("calabarzon-balayan-idigbio-catalog-check-20261025.json", base), "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-balayan-gbif-record-details-20261025.json", base), "utf8").then(JSON.parse),
-  readFile(new URL("sources.json", base), "utf8").then(JSON.parse),
+  readCheckpoint("gap", "sources.json", "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-coverage-gap-report-20261025.json", base), "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-balayan-idigbio-catalog-check-20261025.json", base)),
   readFile(new URL("calabarzon-balayan-gbif-record-details-20261025.json", base)),
-  readFile(new URL("sources.json", base)),
+  readCheckpoint("gap", "sources.json"),
   readFile(new URL("calabarzon-balayan-fieldmuseum-source-records-20261025.json", base), "utf8").then(JSON.parse),
   readFile(new URL("calabarzon-balayan-fieldmuseum-source-records-20261025.json", base)),
   readFile(new URL("calabarzon-balayan-nmnh-source-records-20261025.json", base), "utf8").then(JSON.parse),

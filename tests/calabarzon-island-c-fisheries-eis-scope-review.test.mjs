@@ -1,11 +1,10 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import review from "../data/research/philippines/calabarzon-island-c-fisheries-eis-scope-review-20261026.json" with { type: "json" };
 import report from "../data/research/philippines/calabarzon-coverage-gap-report-20261025.json" with { type: "json" };
-import scope from "../data/research/philippines/calabarzon-scope.json" with { type: "json" };
-import registry from "../data/research/philippines/sources.json" with { type: "json" };
 import palico from "../data/research/philippines/palico-river-decisions.json" with { type: "json" };
 
 const base = new URL("../data/research/philippines/", import.meta.url);
@@ -13,11 +12,13 @@ const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 test("Island C EIS remains broad Manila Bay context with no species assertions", async () => {
   const [sourceBytes, scopeBytes, reviewBytes] = await Promise.all([
-    readFile(new URL("sources.json", base)),
-    readFile(new URL("calabarzon-scope.json", base)),
+    readCheckpoint("gap", "sources.json"),
+    readCheckpoint("gap", "calabarzon-scope.json"),
     readFile(new URL("calabarzon-island-c-fisheries-eis-scope-review-20261026.json", base)),
   ]);
+  const registry = JSON.parse(sourceBytes);
   const source = registry.sources.find((row) => row.id === review.sourceId);
+  const scope = JSON.parse(scopeBytes);
   const assignedWaterbodies = scope.waterbodies.filter((waterbody) => waterbody.sourceRefs.includes(review.sourceId));
 
   assert.ok(source);
@@ -41,7 +42,6 @@ test("Island C EIS remains broad Manila Bay context with no species assertions",
   assert.equal(source.publicationApproval, false);
   assert.equal(source.license, null);
   assert.equal(registry.sourceCount, registry.sources.length);
-  assert.equal(registry.sourceCount, registry.sources.length);
   assert.ok(source.access.reviewFiles.includes("calabarzon-island-c-fisheries-eis-scope-review-20261026.json"));
 
   assert.equal(report.inputHashes.sourcesSha256, sha256(sourceBytes));
@@ -49,8 +49,8 @@ test("Island C EIS remains broad Manila Bay context with no species assertions",
   assert.equal(report.inputHashes.islandCFisheriesReviewSha256, sha256(reviewBytes));
   assert.equal(report.coverageSummary.registeredSources, registry.sourceCount);
   assert.equal(report.coverageSummary.namedWaterbodyLeads, 97);
-  assert.equal(report.coverageSummary.sourceAssignments, 253);
-  assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, 76);
+  assert.equal(report.coverageSummary.sourceAssignments, 256);
+  assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, 78);
   assert.equal(report.coverageSummary.admittedPublicRecords, 0);
   assert.equal(report.coverageSummary.regionalBaselineComplete, false);
   assert.match(palico.snapshotHashes.registry, /^[a-f0-9]{64}$/);

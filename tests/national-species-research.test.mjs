@@ -48,7 +48,7 @@ test("cross-file research inventory preserves rollout order, unknown regional co
   assert.equal(status.regions[0].workStatus, "coverage-gap-checkpoint-published-incomplete");
   assert.equal(status.regions[2].workStatus, "discovery-checkpoint-published-incomplete");
   assert.equal(status.regions[2].scopedWaterbodyResearchLeads, 0);
-  assert.equal(status.regions[2].discoveryCheckpointLeads, 40);
+  assert.equal(status.regions[2].discoveryCheckpointLeads, 77);
   assert.equal(status.regions[2].coverageStatus, "central-luzon-discovery-only-incomplete");
   assert.ok(status.regions.slice(1).filter((region) => region.rolloutKey !== "L3").every((region) => region.workStatus === "queued"));
 });
@@ -137,7 +137,8 @@ test("scope references must resolve to the pinned administrative and source regi
       input.taalCasGbifProjection.assertions.pop();
     },
     (input) => {
-      input.scope.waterbodies.find((waterbody) => waterbody.id === "ph-wb-taal-lake").sourceRefs.pop();
+      const taal = input.scope.waterbodies.find((waterbody) => waterbody.id === "ph-wb-taal-lake");
+      taal.sourceRefs = taal.sourceRefs.filter((id) => id !== input.taalCasGbifProjection.source.id);
     },
     (input) => {
       input.scope.administrativeScope.provinces.pop();

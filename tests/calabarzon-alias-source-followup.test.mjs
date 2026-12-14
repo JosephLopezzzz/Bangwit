@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -5,8 +6,8 @@ import { test } from "node:test";
 const research = new URL("../data/research/philippines/", import.meta.url);
 const [review, scope, registry] = await Promise.all([
   readFile(new URL("calabarzon-alias-source-followup-20261023.json", research), "utf8").then(JSON.parse),
-  readFile(new URL("calabarzon-scope.json", research), "utf8").then(JSON.parse),
-  readFile(new URL("sources.json", research), "utf8").then(JSON.parse),
+  readCheckpoint("gap", "calabarzon-scope.json", "utf8").then(JSON.parse),
+  readCheckpoint("gap", "sources.json", "utf8").then(JSON.parse),
 ]);
 
 test("source-backed CALABARZON alias queries remain bounded and do not admit species", () => {

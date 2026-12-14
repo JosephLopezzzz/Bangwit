@@ -39,7 +39,7 @@ test("Central Luzon discovery covers all seven registry provinces and remains in
     ...scope.waterbodyLeads.inlandAndBrackish,
     ...scope.waterbodyLeads.coastalAndMarine,
   ].flatMap((lead) => lead.sourceIds);
-  assert.ok(leadIds.every((sourceId) => sourceIds.has(sourceId)));
+  for (const id of leadIds) assert.ok(sourceIds.has(id), `Missing Central Luzon source: ${id}`);
   assert.deepEqual(
     scope.waterbodyLeads.coastalAndMarine.find((lead) => lead.name === "Manila Bay").sharedPhaseIds,
     ["L2", "L3", "L1"],
@@ -53,7 +53,7 @@ test("Central Luzon discovery covers all seven registry provinces and remains in
 
 test("Bataan source-table transcription reconciles the article's three river richness counts but admits no species", () => {
   const review = tableReview.sourceTableReview;
-  assert.equal(tableReview.status, "research-only-source-table-transcribed-taxonomy-pending");
+  assert.equal(tableReview.status, "research-only-source-table-transcribed;binomial-nomenclature-screen-complete;source-fish-identities-unverified");
   assert.equal(tableReview.source.license, "CC-BY-4.0");
   assert.match(tableReview.source.acquisition.sha256, /^[0-9a-f]{64}$/);
   assert.equal(review.rowCount, 52);

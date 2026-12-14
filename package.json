@@ -12,6 +12,7 @@
     "start": "next start",
     "lint": "biome lint src",
     "icons": "node scripts/generate-icons.mjs",
+    "test": "node --experimental-strip-types --test --test-concurrency=4 \"tests/*.test.mjs\" && python -m unittest discover -s tests -p \"*_test.py\"",
     "test:storage": "node --experimental-strip-types --test tests/catches-storage.test.mjs",
     "test:i18n": "node --experimental-strip-types --test tests/browser-language.test.mjs",
     "format": "biome format --write src",

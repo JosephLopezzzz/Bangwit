@@ -37,7 +37,7 @@ test("Manila Bay trawl table and station map remain held without item-specific p
   const registeredSource = sourceRegistry.sources.find((source) => source.id === review.source.sourceId);
   assert.ok(registeredSource);
   assert.equal(registeredSource.publicationApproval, false);
-  assert.equal(registeredSource.researchStatus, "full-text-reviewed; item-specific-reuse-rights-pending; no-species-assertions-admitted");
+  assert.equal(registeredSource.researchStatus, "full-text-reviewed;historical-south-sector-name-level-context-reviewed;item-specific-reuse-rights-pending;no-species-assertions-admitted");
 
   const followUp = sweep.additionalPrimarySourceFollowUps.find((item) => item.sourceId === review.source.sourceId);
   assert.ok(followUp);

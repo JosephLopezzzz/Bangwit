@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -6,7 +7,7 @@ import { test } from "node:test";
 const base = new URL("../data/research/philippines/", import.meta.url);
 const [reviewBytes, registryBytes, report] = await Promise.all([
   readFile(new URL("calabarzon-psa-inland-fisheries-review-20261026.json", base)),
-  readFile(new URL("sources.json", base)),
+  readCheckpoint("gap", "sources.json"),
   readFile(new URL("calabarzon-coverage-gap-report-20261025.json", base), "utf8").then(JSON.parse),
 ]);
 const review = JSON.parse(reviewBytes.toString("utf8"));
@@ -43,8 +44,8 @@ test("PSA statistical context is registered without adding waterbody assignments
   assert.match(source.researchStatus, /not-waterbody-resolved/);
   assert.equal(registry.sourceCount, registry.sources.length);
   assert.equal(report.coverageSummary.registeredSources, registry.sourceCount);
-  assert.equal(report.coverageSummary.sourceAssignments, 253);
-  assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, 76);
+  assert.equal(report.coverageSummary.sourceAssignments, 256);
+  assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, 78);
   assert.equal(report.coverageSummary.admittedPublicRecords, 0);
   assert.equal(report.coverageSummary.regionalBaselineComplete, false);
   assert.equal(report.inputHashes.sourcesSha256, sha256(registryBytes));

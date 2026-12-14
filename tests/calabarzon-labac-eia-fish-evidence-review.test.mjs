@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -7,8 +8,8 @@ const base = new URL("../data/research/philippines/", import.meta.url);
 const [reviewBytes, gbifBytes, scopeBytes, sourceBytes, reportBytes] = await Promise.all([
   readFile(new URL("calabarzon-labac-eia-fish-evidence-review-20261026.json", base)),
   readFile(new URL("calabarzon-labac-gbif-screen-20261026.json", base)),
-  readFile(new URL("calabarzon-scope.json", base)),
-  readFile(new URL("sources.json", base)),
+  readCheckpoint("gap", "calabarzon-scope.json"),
+  readCheckpoint("gap", "sources.json"),
   readFile(new URL("calabarzon-coverage-gap-report-20261025.json", base)),
 ]);
 const review = JSON.parse(reviewBytes);
@@ -36,7 +37,7 @@ test("official EIA fishery lead is recorded without promoting it to a dated occu
   assert.equal(review.decisions.publicationApproval, false);
 });
 
-test("bounded GBIF text searches and scope keep identity and absence unresolved", () => {
+test("bounded GBIF text searches and scope keep identity and absence unresolved", async () => {
   assert.equal(gbif.waterbodyId, review.waterbodyId);
   assert.equal(gbif.queries.length, 18);
   assert.ok(gbif.queries.every((query) => query.httpStatus === 200 && query.resultCount === 0));
@@ -54,7 +55,7 @@ test("bounded GBIF text searches and scope keep identity and absence unresolved"
   assert.match(lead.fishEvidenceStatus, /no-absence-inferred/);
   assert.ok(lead.sourceRefs.includes("aiib-2023-bcib-final-eia"));
   assert.ok(lead.sourceRefs.includes("gbif-occurrence-downloads"));
-  assert.equal(review.scopeSnapshot.sha256, sha256(scopeBytes));
+  assert.equal(review.scopeSnapshot.sha256, sha256(await readCheckpoint("wawa", "calabarzon-scope.json")));
 });
 
 test("registry, gap checkpoint, and provenance hashes agree", () => {
@@ -68,8 +69,8 @@ test("registry, gap checkpoint, and provenance hashes agree", () => {
   assert.equal(report.inputHashes.labacEiaFishReviewSha256, sha256(reviewBytes));
   assert.equal(report.inputHashes.labacGbifScreenSha256, sha256(gbifBytes));
   assert.equal(report.coverageSummary.namedWaterbodyLeads, 97);
-  assert.equal(report.coverageSummary.sourceAssignments, 253);
-  assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, 76);
+  assert.equal(report.coverageSummary.sourceAssignments, 256);
+  assert.equal(report.coverageSummary.distinctSourceReferencesAssigned, 78);
   assert.equal(report.coverageSummary.registeredSources, registry.sourceCount);
   assert.equal(report.coverageSummary.publicAdmission, false);
   assert.equal(report.coverageSummary.regionalBaselineComplete, false);

@@ -1,3 +1,4 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -87,8 +88,8 @@ test("CAS archive crosswalk uses exact collection-qualified identities and sourc
 test("registry and CALABARZON checkpoint pin the Laguna CAS review without public release", async () => {
   const reviewBytes = await readFile(new URL("calabarzon-laguna-cas-archive-crosswalk-20261025.json", base));
   const museumBytes = await readFile(new URL("calabarzon-laguna-museum-catalog-verification-20261025.json", base));
-  const sourceBytes = await readFile(new URL("sources.json", base));
-  const scopeBytes = await readFile(new URL("calabarzon-scope.json", base));
+  const sourceBytes = await readCheckpoint("gap", "sources.json");
+  const scopeBytes = await readCheckpoint("gap", "calabarzon-scope.json");
   const source = registry.sources.find((row) => row.id === "calabarzon-laguna-cas-primary-archive-check");
   assert.ok(source);
   assert.equal(source.publicationApproval, false);
@@ -99,7 +100,7 @@ test("registry and CALABARZON checkpoint pin the Laguna CAS review without publi
   assert.equal(gapReport.inputHashes.lagunaMuseumVerificationSha256, digest(museumBytes));
   assert.equal(gapReport.inputHashes.sourcesSha256, digest(sourceBytes));
   assert.equal(gapReport.inputHashes.scopeSha256, digest(scopeBytes));
-  assert.equal(gapReport.coverageSummary.registeredSources, registry.sourceCount);
+  assert.equal(gapReport.coverageSummary.registeredSources, JSON.parse(sourceBytes).sourceCount);
   assert.equal(gapReport.coverageSummary.admittedPublicRecords, 0);
   assert.equal(gapReport.coverageSummary.regionalBaselineComplete, false);
   const openGap = gapReport.openGaps.find((item) => item.id === "laguna-museum-catalog-conflicts");

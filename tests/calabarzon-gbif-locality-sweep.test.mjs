@@ -1,11 +1,12 @@
+import { readCheckpoint } from "./fixtures/research/read-checkpoint.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 const research = new URL("../data/research/philippines/", import.meta.url);
 const review = JSON.parse(await readFile(new URL("calabarzon-gbif-locality-sweep-20261023.json", research), "utf8"));
-const scope = JSON.parse(await readFile(new URL("calabarzon-scope.json", research), "utf8"));
-const registry = JSON.parse(await readFile(new URL("sources.json", research), "utf8"));
+const scope = JSON.parse(await readCheckpoint("gap", "calabarzon-scope.json", "utf8"));
+const registry = JSON.parse(await readCheckpoint("gap", "sources.json", "utf8"));
 
 test("additional CALABARZON GBIF zero-result locality checks remain bounded gaps", () => {
   assert.equal(review.batchId, "calabarzon-gbif-locality-sweep-20261023");
