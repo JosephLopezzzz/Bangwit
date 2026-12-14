@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { GuideLink, openGuideView } from "./field-guide-link";
+import { GbifDataLink, GuideLink, openGuideView } from "./field-guide-link";
 import { useLayoutEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { studyReference } from "@/lib/field-guide-studies";
@@ -155,6 +155,8 @@ export default function FishFieldGuide() {
     const diet = fishDiet(fish);
     const taxonomy = taxonSource(fish);
     const anchovy = fish.id === "worms:152017" || fish.id === "worms:212280";
+    const historicalUrl =
+      "https://www.gbif.org/occurrence/" + (fish.id === "worms:152017" ? "1319578353" : "1052613118");
     const waters = Array.from(new Set(fish.records.map((r) => placeNames[r.place][lang])));
     const studyAreas = Array.from(new Set((fish.studies ?? []).map((s) => s.water)));
     const localities = waters.length ? waters : studyAreas;
@@ -238,6 +240,7 @@ export default function FishFieldGuide() {
                       )}
                       {r.locator && <>{r.locator[lang]} · </>}
                       {r.credit}
+                      <GbifDataLink url={r.itemUrl ?? r.url} fil={fil} />
                       {r.correctionUrl && (
                         <>
                           {" "}
@@ -258,6 +261,7 @@ export default function FishFieldGuide() {
                     <a href={taxonomy.url}>
                       {fish.name} · {taxonomy.label}
                     </a>
+                    <GbifDataLink url={taxonomy.url} fil={fil} />
                     {taxonomy.nameSource && (
                       <small>
                         <a
@@ -279,14 +283,10 @@ export default function FishFieldGuide() {
                       {fil ? "Pagbabago sa pagkilala sa mga dilis" : "Revised anchovy identification"}
                     </a>
                     <small>
-                      <a
-                        href={
-                          "https://www.gbif.org/occurrence/" +
-                          (fish.id === "worms:152017" ? "1319578353" : "1052613118")
-                        }
-                      >
+                      <a href={historicalUrl}>
                         {fil ? "Lumang tala sa museo" : "Historical museum identification"} · Malampaya Sound
                       </a>
+                      <GbifDataLink url={historicalUrl} fil={fil} />
                     </small>
                   </p>
                 )}
@@ -300,6 +300,7 @@ export default function FishFieldGuide() {
                       {reference && (
                         <small>
                           <a href={reference.url}>{reference.title}</a>
+                          <GbifDataLink url={reference.url} fil={fil} />
                           {reference.areas && " · " + reference.areas}
                         </small>
                       )}

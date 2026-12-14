@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, Minus, Plus, RotateCcw } from "lucide-react";
-import { GuideLink } from "./field-guide-link";
+import { GbifDataLink, GuideLink } from "./field-guide-link";
 import { useEffect, useRef, useState } from "react";
 import waters from "@/data/field-guide-water-shapes.json";
 import { PHILIPPINE_PROVINCE_PATHS } from "@/data/phl-province-paths";
@@ -337,6 +337,7 @@ export default function FieldGuideMap({
                   <a href={r.itemUrl ?? r.url} target="_blank" rel="noreferrer">
                     {fil ? "Basahin ang sanggunian" : "Read the source"}
                   </a>
+                  <GbifDataLink url={r.itemUrl ?? r.url} fil={fil} />
                   {r.correctionUrl && (
                     <p>
                       <a href={r.correctionUrl} target="_blank" rel="noreferrer">
