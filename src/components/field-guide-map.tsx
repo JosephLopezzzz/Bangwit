@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import waters from "@/data/field-guide-water-shapes.json";
 import { PHILIPPINE_PROVINCE_PATHS } from "@/data/phl-province-paths";
 import { PHILIPPINE_PROVINCES } from "@/data/phl-provinces";
-import { type GuideFish, type Place, placeNames } from "@/lib/fish-field-guide";
+import { type GuideFish, type Place, placeNames, recordDate } from "@/lib/fish-field-guide";
 
 const regionNames = new Set<string>(["Batangas", "Cavite", "Laguna", "Quezon", "Rizal"]);
 const provinces = PHILIPPINE_PROVINCES.filter((p) => regionNames.has(p.name));
@@ -178,6 +178,10 @@ function Atlas({
         {waterLayer("manila")}
         {waterLayer("palico")}
         {waterLayer("limbones")}
+        {waterLayer("pansipit")}
+        {waterLayer("molawin")}
+        {waterLayer("pasig")}
+        {waterLayer("san-miguel")}
       </svg>
       <div className="fg-zoom">
         <button
@@ -285,9 +289,23 @@ export default function FieldGuideMap({
                 <div key={r.url + r.locality} className="fg-record">
                   <strong>
                     {r.kind[lang]}
-                    {r.year && " · " + r.year}
+                    {r.year && " · " + recordDate(r, lang)}
                   </strong>
                   {r.locality !== placeNames[r.place].en && <p>{r.locality}</p>}
+                  {r.place === "manila" && (
+                    <p>
+                      {fil
+                        ? "Para sa buong look ang tala. Maaaring iba ang baybayin ng pinanggalingan ng isda."
+                        : "This record concerns the wider bay. It may come from another stretch of coast."}
+                    </p>
+                  )}
+                  {r.place === "tayabas" && (
+                    <p>
+                      {fil
+                        ? "Sa Dalahican sinuri ang mga isdang idinaong mula sa Look ng Tayabas. Pinagsama sa Talahanayan 2 ang datos noong 2014–2016."
+                        : "Fish from Tayabas Bay were sampled at Dalahican landing site. Table 2 pools results for 2014–2016."}
+                    </p>
+                  )}
                   {r.place === "sulu" && (
                     <p>
                       {fil
@@ -314,22 +332,32 @@ export default function FieldGuideMap({
                       {fil ? "Mga lugar sa sarbey" : "Survey sites"} · {r.sites.join(", ")}
                     </p>
                   )}
-                  <a href={r.url} target="_blank" rel="noreferrer">
+                  {r.locator && <p>{r.locator[lang]}</p>}
+                  {r.source.startsWith("GBIF ·") && <p>{r.source}</p>}
+                  <a href={r.itemUrl ?? r.url} target="_blank" rel="noreferrer">
                     {fil ? "Basahin ang sanggunian" : "Read the source"}
                   </a>
+                  {r.correctionUrl && (
+                    <p>
+                      <a href={r.correctionUrl} target="_blank" rel="noreferrer">
+                        {fil ? "Pagwawasto sa lokasyon" : "Location correction"}
+                      </a>
+                    </p>
+                  )}
                 </div>
               ))}
           <p className="fg-note">
             {fil
-              ? "Saklaw ng mga tala ang kulay sa mapa. Pangalan ng lugar ang ipinapakita ng bilog."
-              : "Shading shows the area named in a record. A ring marks the waterbody label."}
+              ? "Saklaw ng mga tala ang kulay sa mapa. Tanda ng katubigan ang bilog. Hindi ito eksaktong pinaghulihan."
+              : "Shading shows the area named in a record. Rings mark named waters, not exact catch sites."}
           </p>
         </section>
       </div>
       <small className="fg-attribution">
         <a href="https://www.geoboundaries.org/">geoBoundaries · 2020</a> ·{" "}
         <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a> ·{" "}
-        <a href="https://www.naturalearthdata.com/">Natural Earth</a>
+        <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.geonames.org/">GeoNames</a>{" "}
+        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
       </small>
     </>
   );

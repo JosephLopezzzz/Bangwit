@@ -1,3 +1,4 @@
+import { caviteRecordLink } from "../cavite-record-links";
 import cavite from "../../data/cavite-historical-evidence.json" with { type: "json" };
 import palico from "../../data/palico-river-survey-evidence.json" with { type: "json" };
 import releaseRegistry from "../../data/species-explorer-release-registry.json" with { type: "json" };
@@ -95,6 +96,8 @@ function adaptCavite(): ExplorerAssertion[] {
         commonName: commonName(row.acceptedTaxonId, row.acceptedName),
         evidenceKind: "historical-specimen" as const,
         source,
+        itemUrl: caviteRecordLink(row),
+        locator: { en: row.id, fil: row.id },
         observedOn: row.collectedOn,
         reviewedOn: cavite.snapshot.taxonomyReviewedAt.slice(0, 10),
         reportedLocality: row.reportedLocality,
@@ -137,6 +140,7 @@ function adaptTaal(): ExplorerAssertion[] {
         commonName: commonName(id, row.scientificName),
         evidenceKind: "literature-checklist" as const,
         source,
+        itemUrl: row.sourceUrl,
         observedOn: row.observationDate,
         reviewedOn: taal.reviewedOn,
         reportedLocality: row.reportedLocality,
@@ -197,6 +201,10 @@ function adaptPalico(): ExplorerAssertion[] {
         evidenceKind: "survey-table" as const,
         source,
         observedOn: row.observationDate,
+        locator: {
+          en: "Table " + row.sourceTable + ", p. " + row.sourcePrintedPage,
+          fil: "Talahanayan " + row.sourceTable + ", p. " + row.sourcePrintedPage,
+        },
         reviewedOn: palico.reviewedOn,
         reportedLocality: palico.waterbody.name,
         localityPrecision: "marked-survey-sites" as const,

@@ -78,17 +78,22 @@ function makeSunMoonUrl() {
 export async function fetchMarineActivityForecast(signal?: AbortSignal): Promise<MarineActivityForecast> {
   const [marine, sunMoon] = await Promise.all([
     fetchRecord(makeMarineUrl(), signal),
-    fetchRecord(makeSunMoonUrl(), signal),
+    fetchRecord(makeSunMoonUrl(), signal).catch(() => null),
   ]);
   const hourly = isRecord(marine.hourly) ? marine.hourly : null;
-  const daily = isRecord(sunMoon.daily) ? sunMoon.daily : null;
-  if (!hourly || !daily) throw new Error("Forecast data was missing hourly or daily conditions.");
+  const daily = isRecord(sunMoon?.daily) ? sunMoon.daily : {};
+  if (!hourly) throw new Error("Missing hourly forecast.");
 
   const times = stringArray(hourly.time);
   const seaLevels = nullableNumberArray(hourly.sea_level_height_msl);
   const waveHeights = nullableNumberArray(hourly.wave_height);
   const currentSpeeds = nullableNumberArray(hourly.ocean_current_velocity);
-  if (!times.length || !seaLevels.length) throw new Error("No sea-level trend data was returned.");
+  if (
+    !times.length ||
+    ![seaLevels, waveHeights, currentSpeeds].some((series) => series.some((value) => value !== null))
+  ) {
+    throw new Error("No marine measurements were returned.");
+  }
 
   const dailyDates = stringArray(daily.time);
   const events: ActivityEvent[] = [];
@@ -117,6 +122,7 @@ export function isMarineActivityForecast(value: unknown): value is MarineActivit
   return (
     isRecord(value) &&
     typeof value.fetchedAt === "string" &&
+    Number.isFinite(Date.parse(value.fetchedAt)) &&
     typeof value.modelLatitude === "number" &&
     typeof value.modelLongitude === "number" &&
     Array.isArray(value.hourly) &&

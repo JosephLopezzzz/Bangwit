@@ -15,6 +15,7 @@ import Link from "next/link";
 import { GuideLink, openGuideView } from "./field-guide-link";
 import { useLayoutEffect } from "react";
 import { useSearchParams } from "next/navigation";
+import { studyReference } from "@/lib/field-guide-studies";
 import {
   findFish,
   fishDiet,
@@ -23,6 +24,8 @@ import {
   type Habitat,
   habitatNames,
   placeNames,
+  recordDate,
+  taxonSource,
 } from "@/lib/fish-field-guide";
 import { getSpeciesImageForTaxon } from "@/lib/species-images";
 import { useBangwit } from "./bangwit-provider";
@@ -60,6 +63,7 @@ export default function FishFieldGuide() {
     fil = lang === "fil";
   const params = useSearchParams();
   const habitat = habitats.find((h) => h === params.get("habitat")) ?? null;
+  const bay = habitat === "seas" && params.get("water") === "manila";
   const query = params.get("q") ?? "",
     id = params.get("fish");
   const fish = guideFish.find((f) => f.id === id),
@@ -149,9 +153,25 @@ export default function FishFieldGuide() {
       ...new Set([...fish.records.map((r) => r.habitat), ...(fish.studies ?? []).map((s) => s.habitat)]),
     ];
     const diet = fishDiet(fish);
+    const taxonomy = taxonSource(fish);
+    const anchovy = fish.id === "worms:152017" || fish.id === "worms:212280";
+    const waters = Array.from(new Set(fish.records.map((r) => placeNames[r.place][lang])));
+    const studyAreas = Array.from(new Set((fish.studies ?? []).map((s) => s.water)));
+    const localities = waters.length ? waters : studyAreas;
     return (
       <main className="ui-page species-page fg">
-        {back(map ? (common ?? fish.name) : fil ? "Mga isda" : "Fish guide", map ? fishUrl(fish) : listUrl)}
+        {back(
+          map
+            ? (common ?? fish.name)
+            : bay
+              ? placeNames.manila[lang]
+              : habitat
+                ? habitatNames[habitat][lang]
+                : fil
+                  ? "Mga isda"
+                  : "Fish guide",
+          map ? fishUrl(fish) : listUrl,
+        )}
         <header className="fg-heading">
           <h1>{name}</h1>
           {common && <i>{fish.name}</i>}
@@ -169,21 +189,12 @@ export default function FishFieldGuide() {
           <div className="fg-profile">
             <Photo key={fish.id} fish={fish} />
             <section>
-              {habitatsUsed.length > 0 && <h2>{fil ? "Tirahan" : "Habitat"}</h2>}
-              <p>{habitatsUsed.map((h) => habitatNames[h][lang]).join(" · ")}</p>
-              {habitatsUsed.length > 0 && <h2>{fil ? "Mga lugar na may tala" : "Recorded waters"}</h2>}
-              <p>
-                {[
-                  ...new Set([
-                    ...fish.records.map((r) => placeNames[r.place][lang]),
-                    ...(fish.studies ?? []).map((s) => s.water),
-                  ]),
-                ].join(" · ")}
-              </p>
-              {diet && (
+              {habitatsUsed.length > 0 && (
                 <>
-                  <h2>{fil ? "Pagkain" : "Diet"}</h2>
-                  <p>{diet.summary[lang]}</p>
+                  <h2>{fil ? "Tirahan" : "Habitat"}</h2>
+                  <p>{habitatsUsed.map((h) => habitatNames[h][lang]).join(" · ")}</p>
+                  <h2>{fil ? "Mga lugar na may tala" : "Recorded waters"}</h2>
+                  <p>{localities.join(" · ")}</p>
                 </>
               )}
               {fish.records.length ? (
@@ -192,7 +203,21 @@ export default function FishFieldGuide() {
                   {fil ? "Tingnan sa mapa" : "View locations"}
                 </GuideLink>
               ) : (
-                <p className="fg-note">{fil ? "Wala pang nakamapang tala." : "No mapped records yet."}</p>
+                <p className="fg-note">
+                  {anchovy
+                    ? fil
+                      ? "Nagbago ang pagkakakilanlan ng ilang uri ng dilis. Kailangang suriin muli ang mga lumang tala bago ilagay sa mapa."
+                      : "Researchers have split this anchovy group into several species. Older Philippine identifications need review before mapping."
+                    : fil
+                      ? "Makikita sa sanggunian ang mga lugar na binanggit sa pag-aaral. Wala pang tiyak na lokasyon sa mapa."
+                      : "The study describes the area. A reliable map location is still unavailable."}
+                </p>
+              )}
+              {diet && (
+                <>
+                  <h2>{fil ? "Pagkain" : "Diet"}</h2>
+                  <p>{diet.summary[lang]}</p>
+                </>
               )}
               <details className="fg-sources">
                 <summary>{fil ? "Mga sanggunian" : "Sources"}</summary>
@@ -202,7 +227,23 @@ export default function FishFieldGuide() {
                       {r.source}
                     </a>
                     <small>
+                      {r.kind[lang]} · {placeNames[r.place][lang]}
+                      {r.year && " · " + recordDate(r, lang)}
+                    </small>
+                    <small>
+                      {r.itemUrl && (
+                        <>
+                          <a href={r.itemUrl}>{fil ? "Tingnan ang orihinal na tala" : "Open original record"}</a> ·{" "}
+                        </>
+                      )}
+                      {r.locator && <>{r.locator[lang]} · </>}
                       {r.credit}
+                      {r.correctionUrl && (
+                        <>
+                          {" "}
+                          · <a href={r.correctionUrl}>{fil ? "Pagwawasto sa lokasyon" : "Location correction"}</a>
+                        </>
+                      )}
                       {r.licenseUrl && (
                         <>
                           {" "}
@@ -212,18 +253,67 @@ export default function FishFieldGuide() {
                     </small>
                   </p>
                 ))}
-                {fish.studies?.map((s) => (
-                  <p key={s.section}>
-                    <Link href={"/species/sources#study-" + s.section}>
-                      {s.water} · {fil ? "Tingnan ang tala" : "View study record"}
-                    </Link>
+                {taxonomy && (
+                  <p>
+                    <a href={taxonomy.url}>
+                      {fish.name} · {taxonomy.label}
+                    </a>
+                    {taxonomy.nameSource && (
+                      <small>
+                        <a
+                          href={
+                            "https://nfrdi.da.gov.ph/tpjf/etc/Common%20and%20Local%20Names%20of%20Marine%20Fishes%20of%20the%20Phils.PDF#page=" +
+                            taxonomy.nameSource.page
+                          }
+                        >
+                          {fil ? "Lokal na pangalan" : "Local name"} · BFAR · {taxonomy.nameSource.region} · PDF{" "}
+                          {taxonomy.nameSource.page}
+                        </a>
+                      </small>
+                    )}
                   </p>
-                ))}
-                {diet?.sources.map((s) => (
-                  <p key={s.url}>
-                    <a href={s.url}>{s.title}</a>
+                )}
+                {anchovy && (
+                  <p>
+                    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10061296/">
+                      {fil ? "Pagbabago sa pagkilala sa mga dilis" : "Revised anchovy identification"}
+                    </a>
+                    <small>
+                      <a
+                        href={
+                          "https://www.gbif.org/occurrence/" +
+                          (fish.id === "worms:152017" ? "1319578353" : "1052613118")
+                        }
+                      >
+                        {fil ? "Lumang tala sa museo" : "Historical museum identification"} · Malampaya Sound
+                      </a>
+                    </small>
                   </p>
-                ))}
+                )}
+                {fish.studies?.map((s) => {
+                  const reference = studyReference(s);
+                  return (
+                    <p key={s.section}>
+                      <Link href={"/species/sources#study-" + s.section}>
+                        {s.water} · {fil ? "Tingnan ang tala" : "View study record"}
+                      </Link>
+                      {reference && (
+                        <small>
+                          <a href={reference.url}>{reference.title}</a>
+                          {reference.areas && " · " + reference.areas}
+                        </small>
+                      )}
+                    </p>
+                  );
+                })}
+                {diet?.sources
+                  .filter((s) => s.url !== diet.taxonUrl)
+                  .map((s) => (
+                    <p key={s.url}>
+                      <a href={s.url}>{s.title}</a>
+                      <small>{s.locator}</small>
+                    </p>
+                  ))}
               </details>
             </section>
           </div>
@@ -232,16 +322,31 @@ export default function FishFieldGuide() {
     );
   }
   const featured = guideFish.find((f) => f.name === "Sardinella tawilis");
-  const matches = findFish(query, habitat).sort(
-    (a, b) =>
-      Number(!!b.common) - Number(!!a.common) ||
-      (a.common?.[lang] ?? a.name).localeCompare(b.common?.[lang] ?? b.name, lang),
-  );
+  const matches = findFish(query, habitat)
+    .filter((f) => !bay || f.records.some((r) => r.place === "manila"))
+    .sort(
+      (a, b) =>
+        Number(!!b.common) - Number(!!a.common) ||
+        (a.common?.[lang] ?? a.name).localeCompare(b.common?.[lang] ?? b.name, lang),
+    );
   return (
     <main className="ui-page species-page fg">
       {browsing && back(fil ? "Lahat ng tirahan" : "All habitats", "/species")}
       <header className="fg-heading">
-        <h1>{habitat ? habitatNames[habitat][lang] : fil ? "Gabay sa mga isda" : "Fish guide"}</h1>
+        <h1>
+          {bay
+            ? placeNames.manila[lang]
+            : habitat
+              ? habitatNames[habitat][lang]
+              : fil
+                ? "Gabay sa mga isda"
+                : "Fish guide"}
+        </h1>
+        {bay && (
+          <p>
+            {fil ? "Mga dating tala mula sa iba’t ibang bahagi ng look." : "Historical records from across the bay."}
+          </p>
+        )}
         {!browsing && <p>{fil ? "Saan mo gustong maghanap ng isda?" : "Where would you like to look for fish?"}</p>}
       </header>
       <div className="fg-browser" data-browsing={browsing}>
@@ -296,7 +401,7 @@ export default function FishFieldGuide() {
                       ? "Subukan ang ibang pangalan o maghanap sa lahat ng tirahan."
                       : "Try another name or search across all habitats."}
                   </p>
-                  <GuideLink href={url({ habitat: null, browse: "all", q: habitat ? query : null })}>
+                  <GuideLink href={url({ habitat: null, water: null, browse: "all", q: habitat ? query : null })}>
                     {fil ? "Hanapin sa lahat ng isda" : "Search all fish"}
                   </GuideLink>
                 </div>

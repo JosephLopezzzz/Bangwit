@@ -110,7 +110,7 @@ export const filDictionary: Dictionary = {
     tag: "Pilipinas · Cavite pilot",
     pilotBadge: "Hindi pa verified ang local records",
     title: "Mga katubigan ng Pilipinas",
-    subtitle: "Pumili ng probinsya. Sa Cavite pa lang may listahan ng mga pangisdaan.",
+    subtitle: "Pumili ng lalawigan. Sa Cavite, puwede ka ring pumili ng look.",
     safetyTag: "Bago bumiyahe",
     safetyTitle: "Safety at advisories",
     safetyStatus: "Hindi live",
@@ -683,23 +683,21 @@ export const filDictionary: Dictionary = {
   fishActivity: {
     tag: "Para sa anglers · gabay sa pagpaplano",
     title: "Aktibidad ng isda",
-    description: "Tingnan ang lagay ng dagat o itala ang paglalakbay mo.",
+    description: "Tingnan ang lagay ng dagat o itala ang pangingisda mo.",
     waterTypeLabel: "Uri ng tubig",
     waterTypes: { sea: "Dagat", lake: "Lawa", river: "Ilog" },
     coverageTitle: "Saklaw ng forecast",
     seaCoverage:
       "Tantiya ng modelo para sa 14.7833° N, 120.6833° E. Maaaring iba ang lokasyon ng marine grid cell.",
-    freshwaterCoverage:
-      "Wala pang live activity forecast para sa lawa at ilog. Maaari ka pa ring magtala rito ng fishing trip para makabuo ng lokal na datos sa Bangwit.",
-    loading: "Kinukuha ang lokal na kondisyon sa dagat…",
+    freshwaterCoverage: "Wala pang pagtataya para sa lawa at ilog. Puwede mo pa ring itala ang pangingisda mo.",
+    loading: "Kinukuha ang lagay ng dagat…",
     refresh: "I-refresh ang kondisyon",
     refreshing: "Nagre-refresh…",
     updatedAt: "Na-update",
     stale: "Ipinapakita ang naka-save na kondisyon. Maaaring luma na ito.",
     loadError: "Hindi makuha ang live na kondisyon. Subukan ulit kapag may koneksyon.",
-    timingTitle: "Mga posibleng oras ng aktibidad",
-    timingDescription:
-      "Isang oras na gabay na nakasentro sa pagsikat at paglubog ng araw at paglitaw at paglubog ng buwan. Gabay lang ito sa oras, hindi aktuwal na obserbasyon ng aktibidad ng isda.",
+    timingTitle: "Araw at buwan",
+    timingDescription: "Kasama ang 30 minuto bago at pagkatapos ng bawat pangyayari. Pinagsasama ang magkalapit na oras. Hindi nito hinuhulaan kung kailan kakagat ang isda.",
     windowLabel: "Gabay sa oras",
     noWindows: "Walang ibinalik na paparating na oras ng pagsikat o paglubog ng araw o buwan.",
     cues: {
@@ -708,7 +706,7 @@ export const filDictionary: Dictionary = {
       moonrise: "Paglitaw ng buwan",
       moonset: "Paglubog ng buwan",
     },
-    conditionsTitle: "Kondisyon ng dagat · tantiya ng modelo",
+    conditionsTitle: "Tantiya sa lagay ng dagat",
     seaLevelTrend: "Galaw ng lebel ng dagat",
     rising: "Tumataas",
     falling: "Bumababa",
@@ -723,7 +721,7 @@ export const filDictionary: Dictionary = {
     attribution:
       "Marine data mula sa Open-Meteo · iniangkop ang sea-level values bilang panandaliang trend cue · kabilang sa mga source provider ang Météo-France / Copernicus Marine, ECMWF, NOAA NCEP, DWD, at Copernicus Climate Change Service",
     dataLicense: "Lisensya ng data: CC BY 4.0",
-    logTitle: "Itala ang fishing trip",
+    logTitle: "Itala ang pangingisda",
     logDescription:
       "Itala pati ang mga trip na walang kagat. Mananatili ang mga entry sa browser ng device na ito at maisasama sa Bangwit backup.",
     locationLabel: "Katubigan o lugar ng pangingisda",

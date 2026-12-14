@@ -286,6 +286,9 @@
 .fg-record {
   margin-bottom: 14px;
 }
+.fg-record {
+  overflow-wrap: anywhere;
+}
 .fg-record a,
 .fg-empty a,
 .fg-sources a {
@@ -350,4 +353,26 @@
   stroke: var(--teal);
   stroke-width: 2;
   stroke-dasharray: 5 3;
+}
+
+.fg-profile:has(.species-image__fallback) {
+  grid-template-columns: minmax(0, 44rem);
+  gap: 12px;
+}
+.fg-profile .species-image:has(.species-image__fallback) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fg-profile .species-image__frame:has(.species-image__fallback) {
+  width: 24px;
+  height: 24px;
+  border: 0;
+}
+.fg-profile .species-image__fallback svg {
+  width: 20px;
+  height: 20px;
+}
+.fg-profile .species-image:has(.species-image__fallback) figcaption {
+  margin: 0;
 }

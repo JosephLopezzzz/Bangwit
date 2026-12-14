@@ -69,14 +69,7 @@
 }
 
 .fish-activity-water-select {
-  grid-row: span 2;
-}
-
-.fish-activity-coverage-label {
-  margin: 0;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 800;
+  grid-row: 1;
 }
 
 .fish-activity-coverage-copy {
@@ -142,10 +135,8 @@
   align-items: flex-start;
   gap: 12px;
   min-width: 0;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--paper);
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
 }
 
 .fish-activity-window-icon {
@@ -181,9 +172,7 @@
 }
 
 .fish-activity-conditions {
-  margin-top: 20px;
-  padding-top: 17px;
-  border-top: 1px solid var(--line);
+  margin-top: 4px;
 }
 
 .fish-activity-conditions-heading {
@@ -332,10 +321,8 @@
 
 .fish-activity-trip {
   min-width: 0;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--paper);
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
 }
 
 .fish-activity-trip-date,
@@ -445,7 +432,7 @@
   }
 
   .fish-activity-metric-label {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .fish-activity-metric strong {
@@ -456,4 +443,49 @@
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+.fish-activity-cues {
+  margin: 18px 0 4px;
+  font: 500 21px / 1.25 var(--guide-heading);
+}
+.fish-activity-conditions .fish-activity-metric {
+  padding: 4px 0;
+  background: transparent;
+  min-height: 52px;
+}
+.fish-activity-conditions .fish-activity-metric-label {
+  font-size: 13px;
+}
+.fish-activity-conditions .fish-activity-updated {
+  font-size: 13px;
+}
+.fish-activity-window-grid {
+  column-gap: 28px;
+  row-gap: 0;
+}
+@media (max-width: 480px) {
+  .fish-activity-conditions .fish-activity-metric-grid {
+    grid-template-columns: 1fr;
+  }
+  .fish-activity-conditions .fish-activity-metric {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+    min-height: 32px;
+  }
+  .fish-activity-metric strong {
+    text-align: right;
+  }
+}
+
+.fish-activity-alert {
+  flex-wrap: wrap;
+}
+.fish-activity-alert span {
+  flex: 1 1 180px;
+}
+.fish-activity-refresh {
+  min-height: 44px;
+  min-width: 44px;
 }

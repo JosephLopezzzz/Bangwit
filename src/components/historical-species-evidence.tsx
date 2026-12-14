@@ -3,6 +3,7 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useBangwit } from "@/components/bangwit-provider";
 import evidence from "@/data/cavite-historical-evidence.json";
+import { caviteRecordLink } from "@/lib/cavite-record-links";
 import { countEvidenceSpecies } from "@/lib/species-research";
 
 type HistoricalSpeciesEvidenceProps = {
@@ -122,7 +123,7 @@ export function HistoricalSpeciesEvidence({ records }: HistoricalSpeciesEvidence
                           </div>
                         </dl>
                         <div className="flex flex-wrap gap-x-5 gap-y-3 pb-5 text-sm">
-                          <a href={record.sourceUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                          <a href={caviteRecordLink(record)} target="_blank" rel="noopener noreferrer" className={linkClass}>
                             {copy.recordLink}
                             <ArrowUpRight aria-hidden="true" size={16} />
                             <span className="sr-only">{copy.opensTab}</span>

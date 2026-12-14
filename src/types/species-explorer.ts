@@ -35,6 +35,8 @@ export type ExplorerAssertion = {
   commonName: ExplorerText | null;
   evidenceKind: "historical-specimen" | "literature-checklist" | "survey-table";
   source: ExplorerSource;
+  itemUrl?: string;
+  locator?: ExplorerText;
   observedOn: string | null;
   reviewedOn: string;
   reportedLocality: string;

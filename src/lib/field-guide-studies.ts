@@ -12,6 +12,26 @@ import type { Habitat } from "./fish-field-guide";
 // Index only the published assertions already shown in Sources. Held leads and
 // inferred coordinates never travel through this catalog index.
 export type StudyEntry = { section: string; habitat: Habitat; name: string; water: string };
+
+export function studyReference(study: StudyEntry) {
+  if (study.section === "angat") {
+    const row = angat.assertions[0].records[0];
+    return { title: "CAS · " + row.catalogNumber + " · " + row.eventDate, url: row.url };
+  }
+  if (study.section === "palawan") {
+    const observations =
+      study.name === palawan.speciesNameAsPublished
+        ? palawan.assertions.map((row) => row.locality.split(",")[0])
+        : palawan.additionalSpeciesObservations
+            .filter((row) => row.speciesName === study.name)
+            .map((row) => row.locality.split(";")[0]);
+    return {
+      title: "Maeda & Palla (2015)",
+      url: palawan.source.articleUrl,
+      areas: [...new Set(observations)].join(" · "),
+    };
+  }
+}
 function index(section: string, habitat: Habitat, water: string, names: string[]): StudyEntry[] {
   return Array.from(new Set(names.map((name) => name.split(" ").slice(0, 2).join(" ")))).map((name) => ({
     section,

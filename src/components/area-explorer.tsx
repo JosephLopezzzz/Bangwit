@@ -2,6 +2,7 @@
 
 import {
   ArrowUpRight,
+  FlaskConical,
   ChevronDown,
   LocateFixed,
   MapPin,
@@ -19,6 +20,7 @@ import {
   useRef,
   useState,
 } from "react";
+import Link from "next/link";
 import { useBangwit } from "@/components/bangwit-provider";
 import { type DropdownOption, DropdownSelect } from "@/components/dropdown-select";
 import { WarningCallout, WarningDetails, WarningLegend, WarningToolbar } from "@/components/map-warning-ui";
@@ -216,6 +218,7 @@ export function AreaExplorer() {
   const viewX = camera.centerX - viewWidth / 2;
   const viewY = camera.centerY - viewHeight / 2;
   const isCavite = selectedProvince === CAVITE_PROVINCE_ID;
+  const bayRecords = isCavite && selectedArea === "Manila Bay";
   const isHistoricalMaguindanao = selectedProvinceData.sourceName === "Maguindanao";
   const labelMaxWidth = Math.min(stageSize.width * 0.4, 180);
   const labelAnchorX =
@@ -680,6 +683,24 @@ export function AreaExplorer() {
             <ArrowUpRight aria-hidden="true" size={13} />
           </a>
         </p>
+        {!demoScenario && (
+          <details className="warning-preview">
+            <summary>{lang === "fil" ? "Demo ng babala" : "Warning demo"}</summary>
+            <button
+              type="button"
+              className="ui-button ui-button--secondary"
+              onClick={() => {
+                setHazardFilter("all");
+                setDismissedCalloutKey(null);
+                setDemoScenario("warnings");
+                workspaceRef.current?.scrollIntoView({ block: "start" });
+              }}
+            >
+              <FlaskConical aria-hidden="true" size={15} />
+              {dict.mapWarnings.preview}
+            </button>
+            </details>
+        )}
       </section>
 
       <div id="areaPicker" className="explore-location-picker" hidden={!regionDetailsOpen}>
@@ -688,7 +709,7 @@ export function AreaExplorer() {
             <div>
               <h2 id="location-heading">{selectedProvinceData.name}</h2>
               <p className="explore-location-summary-status">
-                {isCavite ? dict.areaExplorer.pendingReviewTitle : dict.areaExplorer.unsupportedTitle}
+                {bayRecords ? (lang === "fil" ? "Mga dating tala sa buong look" : "Historical records across the bay") : isCavite ? dict.areaExplorer.pendingReviewTitle : dict.areaExplorer.unsupportedTitle}
               </p>
             </div>
             <div className="explore-location-actions">
@@ -731,13 +752,26 @@ export function AreaExplorer() {
             {isCavite && <LocationOptions group="explore-location" />}
 
             <section className="explore-coverage" aria-live="polite">
+              {bayRecords ? (
+                <>
+                  <h3>{lang === "fil" ? "Mga isda sa Look ng Maynila" : "Fish recorded in Manila Bay"}</h3>
+                  <p>{lang === "fil" ? "Kasama rito ang mga tala sa labas ng Cavite. Alamin muna ang mga patakaran sa lugar bago mangisda." : "Historical records include other shores of the bay. Check local fishing rules before you go."}</p>
+                </>
+              ) : (
+                <>
               <h3>
                 {isCavite
                   ? `${selectedArea} · ${dict.areaExplorer.pendingReviewTitle}`
                   : `${selectedProvinceData.name} · ${dict.areaExplorer.unsupportedTitle}`}
               </h3>
               <p>{isCavite ? dict.areaExplorer.pendingReviewDesc : dict.areaExplorer.unsupportedDesc}</p>
+                </>
+              )}
             </section>
+            <Link className="explore-guide-link" href={bayRecords ? "/species?habitat=seas&water=manila" : "/species?browse=all"}>
+              {bayRecords ? (lang === "fil" ? "Tingnan ang mga tala sa look" : "View bay records") : (lang === "fil" ? "Tingnan ang lahat ng isda" : "Browse all fish")}
+              <ArrowUpRight aria-hidden="true" size={16} />
+            </Link>
           </div>
         </aside>
       </div>

@@ -665,3 +665,27 @@
     appearance: auto;
   }
 }
+
+@media (max-width: 767px) {
+  .explore-map-heading h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .explore-map-panel .map-warning-toolbar { gap: 8px; }
+  .explore-map-panel .map-warning-feed { flex-basis: 190px; }
+  .explore-map-panel [data-demo="false"] .map-warning-actions { width: auto; }
+  .explore-map-zoom-hint { display: none; }
+}
+
+.explore-guide-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  color: var(--teal);
+  font-weight: 600;
+}
+.explore-guide-link:hover { text-decoration: underline; }

@@ -10,7 +10,7 @@ export const enMapWarnings = {
   refreshing: "Checking…",
   demoBadge: "DEMO · fictional conditions",
   demoDescription: "Sample warnings on a fixed 1 Jan 2026 timeline. These are not current conditions.",
-  unavailableDescription: "A verified live feed is not connected. Check official bulletins for current conditions.",
+  unavailableDescription: "Check the latest official bulletins before you go.",
   lastKnownDescription: "Last-known warnings remain visible. Current conditions could have changed.",
   connectedDescription: "Published advisories only. Check the issue time and affected locations.",
   filter: "Filter hazards",
@@ -62,7 +62,7 @@ export const enMapWarnings = {
 export const filMapWarnings: typeof enMapWarnings = {
   heading: "Mga babala sa panahon at tubig",
   loading: "Sinusuri ang advisory coverage",
-  unavailable: "Walang live advisory na available",
+  unavailable: "Hindi makuha ang mga bagong babala",
   offline: "Offline · walang bagong update",
   connected: "Mga advisory mula sa opisyal na source",
   preview: "I-preview ang mga babala",
@@ -72,7 +72,7 @@ export const filMapWarnings: typeof enMapWarnings = {
   demoBadge: "DEMO · kathang-isip na kondisyon",
   demoDescription: "Mga halimbawang babala noong 1 Ene 2026. Hindi ito kasalukuyang kondisyon.",
   unavailableDescription:
-    "Wala pang konektadong verified live feed. Tingnan ang opisyal na bulletin para sa kasalukuyang kondisyon.",
+    "Tingnan ang pinakabagong abiso ng PAGASA bago pumalaot.",
   lastKnownDescription: "Nananatiling nakikita ang huling babala. Maaaring nagbago na ang kasalukuyang kondisyon.",
   connectedDescription: "Mga inilathalang advisory lamang. Suriin ang oras at mga apektadong lugar.",
   filter: "Salain ang mga hazard",
