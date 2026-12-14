@@ -1,8 +1,23 @@
+import { guideSketches, reviewedMedia } from "./field-guide-media";
+
+export type GuideSketch = {
+  kind: "sketch";
+  taxonKey: string;
+  taxonName: string;
+  src: `/assets/species/${string}`;
+  thumb: `/assets/species/${string}`;
+  alt: string;
+  reference: string;
+  url: string;
+};
+
 /**
  * Public species-photo registry contract. Only rights-cleared, locally stored
  * images with a source-specific identification review belong here.
  */
 export type SpeciesImageRecord = {
+  kind?: "photo" | "plate";
+  thumb?: `/assets/species/${string}`;
   /** A stable accepted-name key, preferably a verified taxon identifier. */
   taxonKey: string;
   taxonName: string;
@@ -44,6 +59,7 @@ export type SpeciesImageRecord = {
  * the image link. Only cleared, locally stored references belong here.
  */
 export const speciesImageRegistry = {
+  ...reviewedMedia,
   "worms:293639": {
     taxonKey: "worms:293639",
     taxonName: "Oreochromis niloticus",
@@ -209,7 +225,8 @@ export const speciesImageRegistry = {
     media: {
       title: "Maeda & Palla 2015, Figure 5d; cropped panel of a live male",
       sourceUrl: "https://www.mapress.com/zt/article/download/zootaxa.4018.3.3/37431/38815",
-      specimenOrMediaId: "Figure 5d; live male observed at Barake Stream, Aborlan, 15 May 2015. Original multi-panel image preserved at data/research/philippines/national/reviews/stiphodon-palawanensis-maeda-palla-fig5-original-2015.jpg",
+      specimenOrMediaId:
+        "Figure 5d; live male observed at Barake Stream, Aborlan, 15 May 2015. Original multi-panel image preserved at data/research/philippines/national/reviews/stiphodon-palawanensis-maeda-palla-fig5-original-2015.jpg",
     },
     rights: {
       status: "cleared",
@@ -241,4 +258,13 @@ export function getSpeciesImageForTaxon(taxonKey: string, scientificName: string
 
   if (!image || image.taxonKey !== taxonKey) return undefined;
   return normalizeTaxonName(image.taxonName) === normalizeTaxonName(scientificName) ? image : undefined;
+}
+
+// This resolver is for presentation only. Evidence consumers use getSpeciesImageForTaxon.
+export function getGuideVisual(taxonKey: string, name: string): SpeciesImageRecord | GuideSketch | undefined {
+  const reference = getSpeciesImageForTaxon(taxonKey, name);
+  if (reference) return reference;
+  const art = guideSketches[taxonKey as keyof typeof guideSketches];
+  if (art?.taxonKey !== taxonKey || normalizeTaxonName(art.taxonName) !== normalizeTaxonName(name)) return undefined;
+  return art;
 }

@@ -112,6 +112,12 @@
   background: var(--white);
   border-radius: 5px;
 }
+.fg :where([data-media="sketch"]) .species-image__frame {
+  background: #f7fbfc;
+}
+.fg-profile :where([data-media="sketch"]) .species-image__frame {
+  aspect-ratio: 2 / 1;
+}
 .fg-specimen .species-image__frame {
   aspect-ratio: 1.9;
 }
@@ -320,32 +326,20 @@
   }
 }
 
-.fg-with-photo {
+.fg-result {
   display: grid;
-  grid-template-columns: 75px minmax(0, 1fr);
+  grid-template-columns: 75px minmax(0, 1fr) auto;
   gap: 12px;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-}
-.fg-with-photo .fg-result {
-  border-bottom: 0;
-}
-.fg-thumb {
-  padding-block: 5px;
+  padding-block: 10px;
+  overflow-wrap: anywhere;
 }
 .fg-thumb .species-image__frame {
   aspect-ratio: 1.9;
 }
 .fg-thumb .species-image__caption {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
+  text-align: center;
   margin: 0;
-}
-.fg-thumb .species-image__caption details[open] {
-  position: relative;
-  width: min(300px, 70vw);
-  z-index: 1;
-  background: var(--white);
-  padding: 6px;
 }
 .fg-thumb .species-image__asset {
   max-height: 46px;

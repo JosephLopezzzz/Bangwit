@@ -27,7 +27,7 @@ import {
   recordDate,
   taxonSource,
 } from "@/lib/fish-field-guide";
-import { getSpeciesImageForTaxon } from "@/lib/species-images";
+import { getGuideVisual } from "@/lib/species-images";
 import { useBangwit } from "./bangwit-provider";
 import { SpeciesImage } from "./species-image";
 
@@ -39,12 +39,14 @@ type ListPosition = { url: string; top: number; windowY: number };
 let lastList: ListPosition | undefined;
 let returningToList = false;
 
-function Photo({ fish }: { fish: GuideFish }) {
-  const { dict } = useBangwit(),
+function GuideImage({ fish, thumbnail }: { fish: GuideFish; thumbnail?: boolean }) {
+  const { dict, lang } = useBangwit(),
     c = dict.feedingGuides;
   return (
     <SpeciesImage
-      image={getSpeciesImageForTaxon(fish.id, fish.name)}
+      fil={lang === "fil"}
+      thumbnail={thumbnail}
+      image={getGuideVisual(fish.id, fish.name)}
       labels={{
         unavailable: c.imageUnavailable,
         source: c.imageSourceLabel,
@@ -189,7 +191,7 @@ export default function FishFieldGuide() {
           />
         ) : (
           <div className="fg-profile">
-            <Photo key={fish.id} fish={fish} />
+            <GuideImage key={fish.id} fish={fish} />
             <section>
               {habitatsUsed.length > 0 && (
                 <>
@@ -378,13 +380,11 @@ export default function FishFieldGuide() {
               </p>
               <ul className="fg-results">
                 {matches.map((f) => (
-                  <li key={f.id} className={getSpeciesImageForTaxon(f.id, f.name) ? "fg-with-photo" : undefined}>
-                    {getSpeciesImageForTaxon(f.id, f.name) && (
-                      <div className="fg-thumb">
-                        <Photo fish={f} />
-                      </div>
-                    )}
+                  <li key={f.id}>
                     <GuideLink className="fg-result" href={fishUrl(f)} onNavigate={rememberList}>
+                      <div className="fg-thumb">
+                        <GuideImage fish={f} thumbnail />
+                      </div>
                       <span>
                         <strong>{f.common?.[lang] ?? f.name}</strong>
                         {f.common && <i>{f.name}</i>}
@@ -412,7 +412,7 @@ export default function FishFieldGuide() {
         </section>
         {!browsing && featured && (
           <aside className="fg-specimen">
-            <Photo fish={featured} />
+            <GuideImage fish={featured} />
             <GuideLink href={fishUrl(featured)} className="fg-feature-link">
               <span>
                 Tawilis <i>{featured.name}</i>

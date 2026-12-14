@@ -1,16 +1,18 @@
 # Bangwit species image standard
 
-**Status:** Implementation standard; six canonical photos are approved for the Nile tilapia, snakehead, Indian anchovy, tawilis, tiger-toothed croaker, and Palawan goby feeding-guide entries. Commerson's anchovy uses the verified-photo fallback.
-**Reviewed:** 12 November 2026
+**Reviewed 15 December 2026**
+
+The guide displays 40 photographs, two published plates and nine original illustrations across 51 profiles. The original six feeding-guide photos retain their individual reviews below. The [December item ledger](species-media-review.json) records the new sources, licenses, identifications, and hashes. Search thumbnails open the corresponding profile for full credits.
 
 ## Image audit
 
-- The public species-image registry currently contains six reviewed reference photos: *Oreochromis niloticus*, *Channa striata*, *Stolephorus indicus*, *Sardinella tawilis*, *Otolithes ruber*, and *Stiphodon palawanensis*. Other species evidence records have no canonical photo fields or approved image assets.
+- The reference registry accepts the six previous photos and 36 additional items through `reviewedMedia`. Wikimedia Commons supplies item licenses and file credits. GBIF records supply the license on the matching multimedia item. Catalog identifiers, dates when available and name exceptions are recorded per item. Local display files are full-frame WebP conversions and retain the source licenses. The thumbnail and full view share the same credit.
+- The nine original side views in `guideSketches` illustrate descriptions from the cited literature. Their colors, shapes and fin details are approximate. They have no independent taxonomic review and must never count as identification or occurrence evidence. Only the presentation resolver can return them. Replacing a drawing with a reference requires the same admission checklist as any other species.
 - `My Species` uses photos attached to a person's own catch entries. Those are private journal records, not public identification references; keep them in the existing local storage and do not substitute them for canonical imagery.
 - The ignored research render `tmp/pdfs/region02-source-review-20261110/ludong-03.png` is page 141 of Escaño et al. (2022), Table 1. It shows 15 small specimen thumbnails in rows with sample code, locality/date, GenBank accession and sequence identity. The thumbnails vary in lighting, scale and background and are embedded in a table, not supplied as standalone app assets. The article reports these sampled northern Luzon fish as *Cestraeus goldiei* and states CC BY-NC 4.0 at the end of the PDF. Do not copy them into the app by default: the low-resolution table presentation is not a good field-guide reference, and the non-commercial condition would constrain any future commercial use. If Bangwit later explicitly stays non-commercial, a media-specific attribution/rights check could reconsider them.
 - A 2018 Darwin Initiative annual-report review notes two Annex 13 janitor-fish photos, but the report does not link them to a named locality, date, event, collector, voucher or catalog number, and the review found no item-specific open reuse license. They are not taxon-verified image records and are excluded. See [the research review](../data/research/philippines/national/reviews/region02-darwin-2018-ar1-janitor-fish-cmg-fid-review-20261111.json) and [the report](https://www.darwininitiative.org.uk/documents/DAR24016/24699/24-016%20AR1%20-%20edited.pdf).
 
-Most Species Explorer records remain text-and-evidence views. Feeding-guide entries use a shared 4:3 photo frame, source credits, and a localized fallback; do not add decorative or unverified images just to fill empty image slots.
+Feeding-guide entries use a shared 4:3 photo frame, source credits, and a localized fallback; do not add decorative or unverified images just to fill empty image slots.
 
 ## Admission checklist
 
