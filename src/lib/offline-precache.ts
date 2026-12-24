@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { InjectManifestOptions } from "@serwist/turbopack";
 
-const offlineDocuments = ["/~offline", "/catches", "/fish-activity"];
+const offlineDocuments = ["/~offline", "/catches", "/my-species"];
 
 export const offlinePrecacheOptions = {
   // Species photography can grow with national coverage; let the bounded image

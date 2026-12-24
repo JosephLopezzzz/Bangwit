@@ -18,23 +18,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7fbfc",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c2033" },
+  ],
 };
 
 const themeBootstrap = `try {
-  document.documentElement.dataset.theme = localStorage.getItem("bangwit.theme") === "dark" ? "dark" : "light";
+  const theme = localStorage.getItem("bangwit.theme");
+  document.documentElement.dataset.theme =
+    theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   const lang = localStorage.getItem("bangwit.lang") === "en" ? "en" : "fil";
   document.documentElement.lang = lang;
   document.documentElement.dataset.lang = lang;
 } catch {
   document.documentElement.dataset.theme = "light";
   document.documentElement.lang = "fil";
-}
-try {
-  const sidebar = localStorage.getItem("bangwit.sidebar");
-  if (sidebar === "expanded" || sidebar === "collapsed") document.documentElement.dataset.sidebar = sidebar;
-} catch {
-  // Responsive CSS supplies the default when storage is unavailable.
 }`;
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

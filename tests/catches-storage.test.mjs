@@ -1,7 +1,18 @@
 import "fake-indexeddb/auto";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { clearCatches, exportCatchBackup, listCatches, restoreCatchBackup, saveCatch } from "../src/lib/storage/catches.ts";
+import {
+  clearCatches,
+  clearLocalFishingData,
+  exportCatchBackup,
+  listCatches,
+  listFishingTrips,
+  removeFishingTrip,
+  restoreCatchBackup,
+  saveCatch,
+  saveFishingTrip,
+  updateCatch,
+} from "../src/lib/storage/catches.ts";
 
 test("preserves a version-1 catch and photo through export and empty-database restore", async () => {
   await clearCatches();
@@ -115,4 +126,94 @@ test("preserves chosen measurement units through backup and rejects unsupported 
     );
     assert.equal((await listCatches()).length, 0);
   }
+});
+
+test("edits a saved catch in place without adding a second record", async () => {
+  await clearCatches();
+  const entry = {
+    species: "Tilapya",
+    date: "2026-12-24",
+    habitat: "Hindi alam",
+    location: "",
+    length: "",
+    weight: "",
+    bait: "",
+    notes: "",
+    disposition: "Not recorded",
+    photo: null,
+    savedAt: "2026-12-24T01:00:00.000Z",
+    syncStatus: "device-only",
+  };
+  const id = Number(await saveCatch(entry));
+  await updateCatch({ ...entry, id, species: "Tilapia", habitat: "Freshwater" });
+
+  assert.deepEqual(await listCatches(), [{ ...entry, id, species: "Tilapia", habitat: "Freshwater" }]);
+  await assert.rejects(updateCatch(entry), /Walang ID/);
+  assert.equal((await listCatches()).length, 1);
+});
+
+const catchFixture = {
+  species: "Hasa-hasa",
+  date: "2026-12-20",
+  habitat: "Saltwater",
+  location: "",
+  length: "24",
+  weight: "",
+  bait: "",
+  notes: "",
+  disposition: "Not recorded",
+  photo: null,
+  savedAt: "2026-12-20T14:00:00.000Z",
+  syncStatus: "device-only",
+};
+const tripFixture = {
+  waterType: "sea",
+  date: "2026-12-20",
+  startTime: "17:30",
+  endTime: "02:10",
+  location: "Bacoor Bay",
+  targetSpecies: "",
+  method: "",
+  outcome: "caught-fish",
+  biteCount: null,
+  notes: "",
+  savedAt: "2026-12-20T18:30:00.000Z",
+};
+const links = async () => (await listCatches()).map((entry) => entry.tripId);
+
+test("links catches to a trip, relinks them on edit, and keeps them when the trip is deleted", async () => {
+  await clearLocalFishingData();
+  const first = Number(await saveCatch(catchFixture));
+  const second = Number(await saveCatch({ ...catchFixture, species: "Talakitok" }));
+  const tripId = await saveFishingTrip(tripFixture, [first]);
+  assert.deepEqual(await links(), [tripId, undefined]);
+
+  assert.equal(await saveFishingTrip({ ...tripFixture, id: tripId, location: "Manila Bay" }, [second]), tripId);
+  assert.deepEqual(await links(), [undefined, tripId]);
+  const trips = await listFishingTrips();
+  assert.equal(trips.length, 1);
+  assert.equal(trips[0].location, "Manila Bay");
+
+  await removeFishingTrip(tripId);
+  assert.deepEqual(await listFishingTrips(), []);
+  assert.equal((await listCatches()).length, 2);
+  assert.ok((await listCatches()).every((entry) => !("tripId" in entry)));
+});
+
+test("keeps trip links through backup and drops a link to a trip the file does not hold", async () => {
+  await clearLocalFishingData();
+  const catchId = Number(await saveCatch({ ...catchFixture, guideId: "worms:219718" }));
+  const tripId = await saveFishingTrip(tripFixture, [catchId]);
+  const backup = JSON.parse(await exportCatchBackup());
+  const restore = async (value) => {
+    await clearLocalFishingData();
+    await restoreCatchBackup(new File([JSON.stringify(value)], "backup.json"));
+    return (await listCatches())[0];
+  };
+
+  const restored = await restore(backup);
+  assert.equal(restored.tripId, tripId);
+  assert.equal(restored.guideId, "worms:219718");
+  assert.equal((await restore({ ...backup, fishingTrips: [] })).tripId, undefined);
+  await assert.rejects(restore({ ...backup, catches: [{ ...backup.catches[0], tripId: "one" }] }), /tripId/);
 });

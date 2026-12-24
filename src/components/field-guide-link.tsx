@@ -27,17 +27,21 @@ export function GuideLink({
   children,
   onNavigate,
   scroll = true,
+  current,
 }: {
   href: string;
   className?: string;
   children: ReactNode;
   onNavigate?: () => void;
   scroll?: boolean;
+  /** Marks the chosen item in a list or a row of chips. */
+  current?: boolean;
 }) {
   return (
     <Link
       href={href}
       className={className}
+      aria-current={current || undefined}
       prefetch={false}
       onNavigate={(event) => {
         event.preventDefault();

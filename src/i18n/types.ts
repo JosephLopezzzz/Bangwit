@@ -1,9 +1,14 @@
+import type { enExplore, enJournal, enSettings, enStart } from "./journal";
 import type { enMapWarnings } from "./map-warnings";
 
 export type Language = "fil" | "en";
 
 export type Dictionary = {
   mapWarnings: typeof enMapWarnings;
+  journal: typeof enJournal;
+  start: typeof enStart;
+  settingsPage: typeof enSettings;
+  explore: typeof enExplore;
   common: {
     appName: string;
     tagline: string;
@@ -156,6 +161,10 @@ export type Dictionary = {
     opensPdf: string;
   };
   catches: {
+    photoWrongType: string;
+    photoTooLarge: string;
+    catchSaved: string;
+    catchSaveFailed: string;
     catchTab: string;
     detailsTab: string;
     journalTab: string;
@@ -214,6 +223,10 @@ export type Dictionary = {
     notesPlaceholder: string;
     submitBtn: string;
     submittingBtn: string;
+    editCatch: string;
+    editSubmitBtn: string;
+    editSaved: string;
+    discardEditsConfirm: string;
     storageNote: string;
     journalHeading: string;
     catchesCount: string;
@@ -644,6 +657,8 @@ export type Dictionary = {
     saveError: string;
     locationRequired: string;
     timeRangeInvalid: string;
+    endsNextDay: string;
+    nextDay: string;
     historyTitle: string;
     emptyHistory: string;
     removeTrip: string;

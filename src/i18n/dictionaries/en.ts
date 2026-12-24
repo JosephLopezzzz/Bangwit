@@ -1,8 +1,13 @@
+import { enExplore, enJournal, enSettings, enStart } from "../journal";
 import { enMapWarnings } from "../map-warnings";
 import type { Dictionary } from "../types";
 
 export const enDictionary: Dictionary = {
   mapWarnings: enMapWarnings,
+  journal: enJournal,
+  start: enStart,
+  settingsPage: enSettings,
+  explore: enExplore,
   common: {
     appName: "Bangwit",
     tagline: "Every catch has a story.",
@@ -102,7 +107,7 @@ export const enDictionary: Dictionary = {
       },
       {
         title: "See the species you’ve caught",
-        text: "When you identify a fish in your journal, it appears in My Species.",
+        text: "When you identify a fish in your journal, it appears in My species.",
       },
     ],
   },
@@ -120,7 +125,7 @@ export const enDictionary: Dictionary = {
     bfarLink: "BFAR red tide",
     ctaTitle: "Begin the story of your catches",
     ctaDesc: "Once the journal is opened, catches save to your device even without cellular signal.",
-    ctaBtn: "Open My Catches",
+    ctaBtn: "Open your journal",
     mascotAlt: "Bilog, swimming gently to the right.",
     footerLeft: "Bangwit prototype · Cavite pilot",
     footerRight: "Province outlines use 2020 data; species, access, rules, and live alerts are not verified.",
@@ -183,6 +188,10 @@ export const enDictionary: Dictionary = {
     opensPdf: "(PDF, opens in a new tab)",
   },
   catches: {
+    photoWrongType: "Please choose an image file for the catch photo.",
+    photoTooLarge: "Photo size is limited to 10 MB.",
+    catchSaved: "Catch saved to this device.",
+    catchSaveFailed: "The catch was not saved. Your details are still here, so you can try again.",
     catchTab: "Catch",
     detailsTab: "More details",
     journalTab: "Journal",
@@ -242,6 +251,10 @@ export const enDictionary: Dictionary = {
     notesPlaceholder: "Conditions, tackle, or other details",
     submitBtn: "Save catch",
     submittingBtn: "Saving…",
+    editCatch: "Edit catch",
+    editSubmitBtn: "Save changes",
+    editSaved: "Changes saved on this device.",
+    discardEditsConfirm: "Discard your changes to this catch?",
     storageNote: "Saved in your device's browser. No cloud sync or GPS tracking.",
     journalHeading: "Your Journal",
     catchesCount: "catches",
@@ -736,7 +749,9 @@ export const enDictionary: Dictionary = {
     tripSaved: "Fishing trip saved on this device.",
     saveError: "The trip could not be saved on this device.",
     locationRequired: "Add the waterbody or fishing spot to save this trip.",
-    timeRangeInvalid: "End time must be later than the start time for this same-day trip.",
+    timeRangeInvalid: "Start and end times can’t be the same.",
+    endsNextDay: "Ends the next day",
+    nextDay: "next day",
     historyTitle: "Recent trips",
     emptyHistory:
       "No trips logged yet. Include sessions with no bites so future activity estimates can be compared with real outcomes.",
@@ -801,7 +816,7 @@ export const enDictionary: Dictionary = {
     privacyTitle: "Local prototype data",
     privacyDesc:
       "Catch logs, fishing trips, and optional photos are stored in this device's browser storage. No account, no cloud sync, and no GPS tracking.",
-    eraseBtn: "Erase Bangwit data on device",
+    eraseBtn: "Erase all data",
     erasePending: "Data erasure is waiting for your confirmation.",
     erasingLabel: "Erasing…",
     eraseDone: "Data erased",

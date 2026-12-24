@@ -2,17 +2,16 @@
 
 import {
   ArrowUpRight,
+  ChevronRight,
   FlaskConical,
-  ChevronDown,
   LocateFixed,
   MapPin,
   Minus,
-  PanelRightClose,
-  PanelRightOpen,
   Plus,
   RotateCcw,
-  X,
+  TriangleAlert,
 } from "lucide-react";
+import Link from "next/link";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
@@ -20,10 +19,12 @@ import {
   useRef,
   useState,
 } from "react";
-import Link from "next/link";
+import { PageHeader } from "@/components/app-header";
 import { useBangwit } from "@/components/bangwit-provider";
+import { CaviteFisheriesEvidence } from "@/components/cavite-fisheries-evidence";
 import { type DropdownOption, DropdownSelect } from "@/components/dropdown-select";
 import { WarningCallout, WarningDetails, WarningLegend, WarningToolbar } from "@/components/map-warning-ui";
+import { SeaEstimate } from "@/components/sea-estimate";
 import { useMapAdvisories } from "@/components/use-map-advisories";
 import { CAVITE_AREAS } from "@/data/cavite-areas";
 import { type AdvisoryDemoScenario, createAdvisoryDemo, DEMO_ADVISORY_NOW } from "@/data/map-advisory-demo";
@@ -34,6 +35,7 @@ import "./area-explorer.css";
 import "./map-warnings.css";
 
 const MAX_ZOOM = 5;
+const MIN_VIEW_HEIGHT = 90;
 const provinceOptions: DropdownOption[] = PHILIPPINE_PROVINCES.map(({ id, name }) => ({
   value: id,
   label: name,
@@ -67,6 +69,12 @@ function provinceBoundsCenter(province: (typeof PHILIPPINE_PROVINCES)[number]) {
     x: province.bounds.x + province.bounds.width / 2,
     y: province.bounds.y + province.bounds.height / 2,
   };
+}
+
+function cameraOn(provinceId: ProvinceId) {
+  const province = PHILIPPINE_PROVINCES.find(({ id }) => id === provinceId) ?? PHILIPPINE_PROVINCES[0];
+  const center = provinceBoundsCenter(province);
+  return { centerX: center.x, centerY: center.y };
 }
 
 function clampCameraCenter(centerX: number, centerY: number, viewWidth: number, viewHeight: number) {
@@ -103,40 +111,13 @@ function directionalProvince(currentId: ProvinceId, direction: "ArrowUp" | "Arro
   return candidates[0]?.province.id ?? currentId;
 }
 
-function LocationOptions({ group }: { group: string }) {
-  const { selectedArea, setSelectedArea, dict } = useBangwit();
-
-  return (
-    <fieldset className="location-options">
-      <legend className="sr-only">{dict.areaExplorer.selectAreaLabel}</legend>
-      {CAVITE_AREAS.map((name) => (
-        <label key={name} className="location-row" data-selected={selectedArea === name}>
-          <span className="location-copy">
-            <span className="location-name">{name}</span>
-            <span className="location-subtitle">{dict.areaExplorer.areas[name]?.subtitle}</span>
-          </span>
-          <input
-            type="radio"
-            name={group}
-            value={name}
-            checked={selectedArea === name}
-            onChange={() => setSelectedArea(name)}
-          />
-        </label>
-      ))}
-    </fieldset>
-  );
-}
-
 export function AreaExplorer() {
-  const { selectedArea, selectedProvince, setSelectedProvince, dict, lang } = useBangwit();
+  const { selectedProvince, setSelectedProvince, dict, lang } = useBangwit();
   const liveAdvisories = useMapAdvisories();
   const [demoScenario, setDemoScenario] = useState<AdvisoryDemoScenario | null>(null);
   const [hazardFilter, setHazardFilter] = useState<HazardType | "all">("all");
-  const [regionDetailsOpen, setRegionDetailsOpen] = useState(true);
   const [dismissedCalloutKey, setDismissedCalloutKey] = useState<string | null>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
-  const detailsToggleRef = useRef<HTMLButtonElement>(null);
   const warningSnapshot = demoScenario ? createAdvisoryDemo(demoScenario) : liveAdvisories.snapshot;
   const warningNow = demoScenario
     ? DEMO_ADVISORY_NOW + (demoScenario === "stale" ? 4 * 60 * 60 * 1000 : 0)
@@ -188,19 +169,15 @@ export function AreaExplorer() {
   const [stageSize, setStageSize] = useState({ width: 0, height: 0 });
   const [hoveredProvince, setHoveredProvince] = useState<ProvinceId | null>(null);
   const [keyboardProvinceId, setKeyboardProvinceId] = useState<ProvinceId>(selectedProvince);
-  const [detailsExpanded, setDetailsExpanded] = useState(false);
   const [isPanning, setIsPanning] = useState(false);
   const [camera, setCamera] = useState<MapCamera>({
-    centerX: mapCenter.x,
-    centerY: mapCenter.y,
+    ...cameraOn(selectedProvince),
     zoom: 1,
-    targetProvinceId: null,
+    targetProvinceId: selectedProvince,
   });
   const selectedProvinceData =
     PHILIPPINE_PROVINCES.find(({ id }) => id === selectedProvince) ?? PHILIPPINE_PROVINCES[0];
-  const hoveredProvinceData = PHILIPPINE_PROVINCES.find(({ id }) => id === hoveredProvince);
   const targetProvinceData = PHILIPPINE_PROVINCES.find(({ id }) => id === camera.targetProvinceId);
-  const labelProvince = hoveredProvinceData ?? selectedProvinceData;
   const aspect = stageSize.width > 0 && stageSize.height > 0 ? stageSize.width / stageSize.height : 1.2;
   const fitBounds = targetProvinceData
     ? targetProvinceData.bounds
@@ -211,28 +188,41 @@ export function AreaExplorer() {
         height: mapBounds.bottom - mapBounds.top,
       };
   const fitPadding = targetProvinceData ? 1.45 : 1.08;
-  const baseViewWidth = Math.max(fitBounds.width * fitPadding, fitBounds.height * aspect * fitPadding);
+  // Small provinces keep some of their neighbors in view, so the place is easy to recognize.
+  const baseViewWidth = Math.max(
+    fitBounds.width * fitPadding,
+    fitBounds.height * aspect * fitPadding,
+    targetProvinceData ? MIN_VIEW_HEIGHT * Math.min(aspect, 1.2) : 0,
+  );
   const baseViewHeight = baseViewWidth / aspect;
   const viewWidth = baseViewWidth / camera.zoom;
   const viewHeight = baseViewHeight / camera.zoom;
   const viewX = camera.centerX - viewWidth / 2;
   const viewY = camera.centerY - viewHeight / 2;
   const isCavite = selectedProvince === CAVITE_PROVINCE_ID;
-  const bayRecords = isCavite && selectedArea === "Manila Bay";
   const isHistoricalMaguindanao = selectedProvinceData.sourceName === "Maguindanao";
-  const labelMaxWidth = Math.min(stageSize.width * 0.4, 180);
-  const labelAnchorX =
-    ((labelProvince.bounds.x + labelProvince.bounds.width * 0.85 - viewX) / viewWidth) * stageSize.width;
-  const labelAnchorY = ((labelProvince.center.y - viewY) / viewHeight) * stageSize.height;
-  const mapLabelLeft = stageSize.width
-    ? Math.max(8, Math.min(stageSize.width - labelMaxWidth - 16, labelAnchorX))
-    : undefined;
-  const mapLabelTop = stageSize.height ? Math.max(16, Math.min(stageSize.height - 16, labelAnchorY)) : undefined;
-  const labelInView =
-    labelProvince.bounds.x < viewX + viewWidth &&
-    labelProvince.bounds.x + labelProvince.bounds.width > viewX &&
-    labelProvince.bounds.y < viewY + viewHeight &&
-    labelProvince.bounds.y + labelProvince.bounds.height > viewY;
+  // Name every province whose shape is wide enough on screen to hold its name.
+  const scale = stageSize.width / viewWidth;
+  const labelCandidates = PHILIPPINE_PROVINCES.filter(({ id, name, bounds }) => {
+    if (!stageSize.width) return false;
+    if (id === hoveredProvince || id === selectedProvince) return true;
+    return bounds.width * scale > name.length * 8 + 12 && bounds.height * scale > 28;
+  }).map((province) => ({
+    ...province,
+    left: (province.center.x - viewX) * scale,
+    top: ((province.center.y - viewY) / viewHeight) * stageSize.height,
+  }));
+  const important = (id: ProvinceId) => Number(id === hoveredProvince) * 2 + Number(id === selectedProvince);
+  const labels: typeof labelCandidates = [];
+  for (const label of labelCandidates.sort((a, b) => important(b.id) - important(a.id))) {
+    const half = label.name.length * 4;
+    const outside = label.left < half || label.left > stageSize.width - half || label.top < 10;
+    const covered = labels.some(
+      (other) =>
+        Math.abs(other.left - label.left) < half + other.name.length * 4 + 6 && Math.abs(other.top - label.top) < 20,
+    );
+    if (!outside && !covered) labels.push(label);
+  }
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -251,18 +241,16 @@ export function AreaExplorer() {
         event.defaultPrevented ||
         !(event.target instanceof Node) ||
         !workspaceRef.current?.contains(event.target) ||
-        (!regionDetailsOpen && !visibleCalloutKey)
+        !visibleCalloutKey
       )
         return;
       event.preventDefault();
-      setRegionDetailsOpen(false);
-      if (visibleCalloutKey) setDismissedCalloutKey(visibleCalloutKey);
+      setDismissedCalloutKey(visibleCalloutKey);
       setHoveredProvince(null);
-      detailsToggleRef.current?.focus({ preventScroll: true });
     };
     document.addEventListener("keydown", onEscape);
     return () => document.removeEventListener("keydown", onEscape);
-  }, [regionDetailsOpen, visibleCalloutKey]);
+  }, [visibleCalloutKey]);
 
   useEffect(() => {
     const mapSvg = mapSvgRef.current;
@@ -315,21 +303,10 @@ export function AreaExplorer() {
     setSelectedProvince(provinceId);
     setKeyboardProvinceId(provinceId);
     setHoveredProvince(null);
-    setRegionDetailsOpen(true);
-  }
-
-  function dismissRegionDetails() {
-    setRegionDetailsOpen(false);
-    if (warningCalloutKey) setDismissedCalloutKey(warningCalloutKey);
-    setHoveredProvince(null);
-    detailsToggleRef.current?.focus({ preventScroll: true });
   }
 
   function focusProvince(provinceId: ProvinceId) {
-    const province = PHILIPPINE_PROVINCES.find(({ id }) => id === provinceId);
-    if (!province) return;
-    const center = provinceBoundsCenter(province);
-    setCamera({ centerX: center.x, centerY: center.y, zoom: 1, targetProvinceId: provinceId });
+    setCamera({ ...cameraOn(provinceId), zoom: 1, targetProvinceId: provinceId });
   }
 
   function fitPhilippines() {
@@ -422,78 +399,34 @@ export function AreaExplorer() {
     }
   }
 
+  const showWarnings = Boolean(demoScenario || warningSnapshot);
+
   return (
-    <div ref={workspaceRef} className="explore-workspace" data-details-open={regionDetailsOpen}>
-      <section aria-labelledby="area-heading" className="explore-map-panel ui-card">
-        <div className="explore-map-heading">
-          <h2 id="area-heading">{dict.areaExplorer.heading}</h2>
-          <div className="explore-map-heading-actions">
-            <DropdownSelect
-              id="province-select"
-              label={dict.areaExplorer.provinceSelectLabel}
-              value={selectedProvince}
-              onValueChange={(province) => {
-                const provinceId = province as ProvinceId;
-                selectProvince(provinceId);
-                focusProvince(provinceId);
-              }}
-              options={provinceOptions}
-              searchable={{
-                placeholder: dict.areaExplorer.provinceSearchLabel,
-                noResults: dict.areaExplorer.provinceNoResults,
-                resultCountLabel: dict.areaExplorer.provinceResultsCount,
-              }}
-              className="dropdown-select--compact explore-province-select"
-            />
-            <button
-              ref={detailsToggleRef}
-              type="button"
-              className="ui-button ui-button--secondary ui-button--icon"
-              aria-expanded={regionDetailsOpen}
-              aria-controls="areaPicker"
-              aria-label={
-                regionDetailsOpen ? dict.areaExplorer.hideProvinceDetails : dict.areaExplorer.showProvinceDetails
-              }
-              title={regionDetailsOpen ? dict.areaExplorer.hideProvinceDetails : dict.areaExplorer.showProvinceDetails}
-              onClick={() => (regionDetailsOpen ? dismissRegionDetails() : setRegionDetailsOpen(true))}
-            >
-              {regionDetailsOpen ? (
-                <PanelRightClose aria-hidden="true" size={17} />
-              ) : (
-                <PanelRightOpen aria-hidden="true" size={17} />
-              )}
-            </button>
-          </div>
-        </div>
-
-        {isCavite && (
-          <button type="button" className="ui-button ui-button--secondary area-jump"
-            onClick={() => {
-              setRegionDetailsOpen(true);
-              setDetailsExpanded(true);
-              requestAnimationFrame(() => {
-                document.querySelector<HTMLInputElement>('#areaPicker input[type="radio"]:checked')?.focus();
-              });
-            }}>
-            {lang === "fil" ? "Pumili ng katubigan" : "Choose a water area"}
-          </button>
-        )}
-
-        <WarningToolbar
-          demo={demoScenario}
-          onDemoChange={(scenario) => {
-            setDemoScenario(scenario);
-            setHazardFilter("all");
-            setDismissedCalloutKey(null);
+    <div ref={workspaceRef} className="explore-layout">
+      <div className="explore-top" id="areaPicker">
+        <PageHeader title="Explore" />
+        <DropdownSelect
+          id="province-select"
+          label={dict.areaExplorer.provinceSelectLabel}
+          value={selectedProvince}
+          onValueChange={(province) => {
+            const provinceId = province as ProvinceId;
+            selectProvince(provinceId);
+            focusProvince(provinceId);
           }}
-          connection={liveAdvisories.connection}
-          refreshing={liveAdvisories.refreshing}
-          onRefresh={() => void liveAdvisories.refresh()}
-          snapshot={liveAdvisories.snapshot}
+          options={provinceOptions}
+          searchable={{
+            placeholder: dict.areaExplorer.provinceSearchLabel,
+            noResults: dict.areaExplorer.provinceNoResults,
+            resultCountLabel: dict.areaExplorer.provinceResultsCount,
+          }}
         />
+      </div>
+
+      <div className="explore-map-panel">
         <fieldset
           className="explore-map"
-          aria-labelledby="area-heading"
+          aria-label={dict.areaExplorer.heading}
           aria-describedby="province-map-description map-warning-description"
         >
           <p id="province-map-description" className="sr-only">
@@ -511,7 +444,7 @@ export function AreaExplorer() {
               viewBox={`${viewX} ${viewY} ${viewWidth} ${viewHeight}`}
               preserveAspectRatio="xMidYMid meet"
               role="group"
-              aria-labelledby="area-heading"
+              aria-label={dict.areaExplorer.heading}
               data-panning={isPanning}
               onPointerDown={handleMapPointerDown}
               onPointerMove={handleMapPointerMove}
@@ -585,18 +518,17 @@ export function AreaExplorer() {
                 ))}
               </g>
             </svg>
-            {labelInView && (regionDetailsOpen || hoveredProvince !== null) && (
+            {labels.map((province) => (
               <span
+                key={province.id}
                 className="province-map-label"
+                data-selected={province.id === selectedProvince || undefined}
                 aria-hidden="true"
-                style={{
-                  left: mapLabelLeft === undefined ? "50%" : `${mapLabelLeft}px`,
-                  top: mapLabelTop === undefined ? "50%" : `${mapLabelTop}px`,
-                }}
+                style={{ left: `${province.left}px`, top: `${province.top}px` }}
               >
-                <strong>{labelProvince.name}</strong>
+                {province.name}
               </span>
-            )}
+            ))}
           </div>
 
           {visibleCalloutKey && urgentProvince?.warning?.alerts[0] && (
@@ -606,10 +538,7 @@ export function AreaExplorer() {
               alert={urgentProvince.warning.alerts[0]}
               stale={urgentProvince.warning.stale}
               demo={Boolean(demoScenario)}
-              onDismiss={() => {
-                setDismissedCalloutKey(warningCalloutKey);
-                detailsToggleRef.current?.focus({ preventScroll: true });
-              }}
+              onDismiss={() => setDismissedCalloutKey(warningCalloutKey)}
               onSelect={() => {
                 selectProvince(urgentProvince.province.id);
                 focusProvince(urgentProvince.province.id);
@@ -659,121 +588,138 @@ export function AreaExplorer() {
           </div>
         </fieldset>
 
-        {warningSnapshot && (
-        <WarningLegend
-          filter={hazardFilter}
-          onFilterChange={setHazardFilter}
-          count={affectedCount}
-          available={Boolean(warningSnapshot)}
-          filteredCount={affectedProvinces.length}
-          calloutHidden={Boolean(warningCalloutKey && !visibleCalloutKey)}
-          onRestoreCallout={() => setDismissedCalloutKey(null)}
-          stale={[...warningsByProvince.values()].some((warning) => warning.stale && warning.alerts.length > 0)}
-        />
-        )}
         <p className="explore-map-note">
-          <span className="explore-map-zoom-hint">{dict.areaExplorer.mapZoomHint}</span>
-          <span>{dict.areaExplorer.mapSourceNote}</span>
           <a
             href="https://github.com/wmgeolab/geoBoundaries/raw/41af8f1/releaseData/gbOpen/PHL/ADM2/geoBoundaries-PHL-ADM2_simplified.geojson"
             target="_blank"
             rel="noreferrer"
           >
-            {dict.areaExplorer.mapSourceLinkLabel}
-            <ArrowUpRight aria-hidden="true" size={13} />
+            {dict.explore.mapCredit}
           </a>
         </p>
-        {!demoScenario && (
-          <details className="warning-preview">
-            <summary>{lang === "fil" ? "Demo ng babala" : "Warning demo"}</summary>
-            <button
-              type="button"
-              className="ui-button ui-button--secondary"
-              onClick={() => {
-                setHazardFilter("all");
-                setDismissedCalloutKey(null);
-                setDemoScenario("warnings");
-                workspaceRef.current?.scrollIntoView({ block: "start" });
-              }}
-            >
-              <FlaskConical aria-hidden="true" size={15} />
-              {dict.mapWarnings.preview}
-            </button>
-            </details>
-        )}
-      </section>
+      </div>
 
-      <div id="areaPicker" className="explore-location-picker" hidden={!regionDetailsOpen}>
-        <aside className="explore-location-panel ui-card" aria-labelledby="location-heading">
-          <div className="explore-location-heading">
-            <div>
-              <h2 id="location-heading">{selectedProvinceData.name}</h2>
-              <p className="explore-location-summary-status">
-                {bayRecords ? (lang === "fil" ? "Mga dating tala sa buong look" : "Historical records across the bay") : isCavite ? dict.areaExplorer.pendingReviewTitle : dict.areaExplorer.unsupportedTitle}
-              </p>
-            </div>
-            <div className="explore-location-actions">
-              <button
-                type="button"
-                className="ui-button ui-button--secondary explore-details-toggle"
-                aria-expanded={detailsExpanded}
-                aria-controls="explore-location-details"
-                aria-label={
-                  detailsExpanded ? dict.areaExplorer.hideProvinceDetails : dict.areaExplorer.showProvinceDetails
+      <div className="explore-info">
+        <section className="explore-section" aria-labelledby="before-heading">
+          <h2 id="before-heading">{dict.explore.before}</h2>
+          {showWarnings ? (
+            <>
+              <WarningToolbar
+                demo={demoScenario}
+                onDemoChange={(scenario) => {
+                  setDemoScenario(scenario);
+                  setHazardFilter("all");
+                  setDismissedCalloutKey(null);
+                }}
+                connection={liveAdvisories.connection}
+                refreshing={liveAdvisories.refreshing}
+                onRefresh={() => void liveAdvisories.refresh()}
+                snapshot={liveAdvisories.snapshot}
+              />
+              <WarningLegend
+                filter={hazardFilter}
+                onFilterChange={setHazardFilter}
+                count={affectedCount}
+                available={Boolean(warningSnapshot)}
+                filteredCount={affectedProvinces.length}
+                calloutHidden={Boolean(warningCalloutKey && !visibleCalloutKey)}
+                onRestoreCallout={() => setDismissedCalloutKey(null)}
+                stale={[...warningsByProvince.values()].some((warning) => warning.stale && warning.alerts.length > 0)}
+              />
+              <WarningDetails
+                warning={
+                  warningsByProvince.get(selectedProvince) ?? getProvinceWarning(null, selectedProvince, warningNow)
                 }
-                onClick={() => setDetailsExpanded((expanded) => !expanded)}
-              >
-                <ChevronDown aria-hidden="true" size={18} />
-              </button>
+                provinceId={selectedProvince}
+                snapshot={warningSnapshot}
+                demo={Boolean(demoScenario)}
+              />
+            </>
+          ) : (
+            <p className="explore-notice">
+              <TriangleAlert aria-hidden="true" size={18} strokeWidth={1.75} />
+              {dict.explore.notLive}
+            </p>
+          )}
+          <ul className="explore-rows">
+            <li>
+              <a href="https://bagong.pagasa.dost.gov.ph/products-and-services" target="_blank" rel="noreferrer">
+                <span>
+                  PAGASA
+                  <small>{dict.explore.pagasaHint}</small>
+                </span>
+                <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.75} />
+              </a>
+            </li>
+            <li>
+              <a href="https://www.bfar.da.gov.ph/red-tide-archives/" target="_blank" rel="noreferrer">
+                <span>
+                  BFAR
+                  <small>{dict.explore.bfarHint}</small>
+                </span>
+                <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.75} />
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <SeaEstimate />
+
+        <section className="explore-section" aria-labelledby="waters-heading" aria-live="polite">
+          <h2 id="waters-heading">{dict.explore.waters}</h2>
+          {isHistoricalMaguindanao && <p>{dict.areaExplorer.historicalBoundaryNote}</p>}
+          {!isCavite && <p>{dict.explore.noProvince(selectedProvinceData.name)}</p>}
+          <ul className="explore-rows">
+            {isCavite &&
+              CAVITE_AREAS.map((area) =>
+                area === "Manila Bay" ? (
+                  <li key={area}>
+                    <Link href="/species?habitat=seas&water=manila">
+                      <span>{lang === "fil" ? "Look ng Maynila" : area}</span>
+                      <ChevronRight aria-hidden="true" size={18} strokeWidth={1.75} />
+                    </Link>
+                  </li>
+                ) : (
+                  <li key={area}>
+                    <span>
+                      {area}
+                      <small>{dict.explore.pending}</small>
+                    </span>
+                  </li>
+                ),
+              )}
+            <li>
+              <Link href="/species">
+                <span>{dict.explore.allFish}</span>
+                <ChevronRight aria-hidden="true" size={18} strokeWidth={1.75} />
+              </Link>
+            </li>
+          </ul>
+          {isCavite && (
+            <details className="guide-fold">
+              <summary>{dict.fisheriesEvidence.title}</summary>
+              <CaviteFisheriesEvidence />
+            </details>
+          )}
+          {!demoScenario && (
+            <details className="guide-fold">
+              <summary>{lang === "fil" ? "Demo ng babala" : "Warning demo"}</summary>
               <button
                 type="button"
-                className="ui-button ui-button--quiet ui-button--icon"
-                aria-label={dict.areaExplorer.hideProvinceDetails}
-                title={dict.areaExplorer.hideProvinceDetails}
-                onClick={dismissRegionDetails}
+                className="ui-button ui-button--secondary"
+                onClick={() => {
+                  setHazardFilter("all");
+                  setDismissedCalloutKey(null);
+                  setDemoScenario("warnings");
+                  workspaceRef.current?.scrollIntoView({ block: "start" });
+                }}
               >
-                <X aria-hidden="true" size={17} />
+                <FlaskConical aria-hidden="true" size={18} strokeWidth={1.75} />
+                {dict.mapWarnings.preview}
               </button>
-            </div>
-          </div>
-
-          <WarningDetails
-            warning={warningsByProvince.get(selectedProvince) ?? getProvinceWarning(null, selectedProvince, warningNow)}
-            provinceId={selectedProvince}
-            snapshot={warningSnapshot}
-            demo={Boolean(demoScenario)}
-          />
-          <div id="explore-location-details" className="explore-location-content" data-expanded={detailsExpanded}>
-
-            {isHistoricalMaguindanao && (
-              <p className="explore-historical-note">{dict.areaExplorer.historicalBoundaryNote}</p>
-            )}
-
-            {isCavite && <LocationOptions group="explore-location" />}
-
-            <section className="explore-coverage" aria-live="polite">
-              {bayRecords ? (
-                <>
-                  <h3>{lang === "fil" ? "Mga isda sa Look ng Maynila" : "Fish recorded in Manila Bay"}</h3>
-                  <p>{lang === "fil" ? "Kasama rito ang mga tala sa labas ng Cavite. Alamin muna ang mga patakaran sa lugar bago mangisda." : "Historical records include other shores of the bay. Check local fishing rules before you go."}</p>
-                </>
-              ) : (
-                <>
-              <h3>
-                {isCavite
-                  ? `${selectedArea} · ${dict.areaExplorer.pendingReviewTitle}`
-                  : `${selectedProvinceData.name} · ${dict.areaExplorer.unsupportedTitle}`}
-              </h3>
-              <p>{isCavite ? dict.areaExplorer.pendingReviewDesc : dict.areaExplorer.unsupportedDesc}</p>
-                </>
-              )}
-            </section>
-            <Link className="explore-guide-link" href={bayRecords ? "/species?habitat=seas&water=manila" : "/species?browse=all"}>
-              {bayRecords ? (lang === "fil" ? "Tingnan ang mga tala sa look" : "View bay records") : (lang === "fil" ? "Tingnan ang lahat ng isda" : "Browse all fish")}
-              <ArrowUpRight aria-hidden="true" size={16} />
-            </Link>
-          </div>
-        </aside>
+            </details>
+          )}
+        </section>
       </div>
     </div>
   );

@@ -1,5 +1,10 @@
-import { CatchbookPage } from "@/components/catchbook-page";
+import { Suspense } from "react";
+import { JournalPage } from "@/components/journal-page";
 
 export default function CatchesPage() {
-  return <CatchbookPage />;
+  return (
+    <Suspense>
+      <JournalPage />
+    </Suspense>
+  );
 }

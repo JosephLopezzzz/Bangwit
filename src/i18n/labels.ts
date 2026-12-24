@@ -13,13 +13,17 @@ export function getHabitatLabel(value: string | undefined, lang: Language): stri
   switch (normalized) {
     case "saltwater":
     case "dagat":
-      return lang === "fil" ? "Saltwater (Dagat)" : "Saltwater (Marine)";
+      return lang === "fil" ? "Dagat" : "Sea";
+    case "lake":
+      return lang === "fil" ? "Lawa" : "Lake";
+    case "river":
+      return lang === "fil" ? "Ilog" : "River";
     case "freshwater":
     case "ilog o lawa":
-      return lang === "fil" ? "Freshwater (Ilog o lawa)" : "Freshwater (River/Lake)";
+      return lang === "fil" ? "Ilog o lawa" : "River or lake";
     case "brackish":
     case "halo ng alat at tabang":
-      return lang === "fil" ? "Brackish (Halo ng alat at tabang)" : "Brackish (Estuary)";
+      return lang === "fil" ? "Halo ng alat at tabang" : "Brackish";
     case "hindi alam":
     case "unknown":
       return lang === "fil" ? "Hindi alam" : "Unknown";
@@ -29,27 +33,29 @@ export function getHabitatLabel(value: string | undefined, lang: Language): stri
 }
 
 export function getDispositionLabel(value: string | undefined, lang: Language): string {
-  if (!value) return lang === "fil" ? "Not recorded" : "Not recorded";
+  if (!value) return lang === "fil" ? "Hindi naitala" : "Not recorded";
   const normalized = value.trim().toLowerCase();
 
   switch (normalized) {
     case "released":
-      return lang === "fil" ? "Released" : "Released";
+      return lang === "fil" ? "Pinakawalan" : "Released";
     case "kept":
-      return lang === "fil" ? "Kept" : "Kept";
+      return lang === "fil" ? "Itinabi" : "Kept";
     case "not recorded":
-      return lang === "fil" ? "Not recorded" : "Not recorded";
+      return lang === "fil" ? "Hindi naitala" : "Not recorded";
     default:
       return value;
   }
 }
 
+export function isUnidentifiedSpecies(name: string | undefined): boolean {
+  const normalized = name?.trim().toLowerCase();
+  return !normalized || normalized === "hindi pa natukoy" || normalized === "unidentified";
+}
+
 export function getSpeciesDisplay(name: string | undefined, lang: Language): string {
-  const trimmed = name?.trim();
-  if (!trimmed || trimmed.toLowerCase() === "hindi pa natukoy" || trimmed.toLowerCase() === "unidentified") {
-    return lang === "fil" ? "Hindi pa natukoy" : "Unidentified";
-  }
-  return trimmed;
+  if (!name || isUnidentifiedSpecies(name)) return lang === "fil" ? "Hindi pa natukoy" : "Unidentified";
+  return name.trim();
 }
 
 export function getFisherTypeLabel(type: string | undefined, lang: Language): string {

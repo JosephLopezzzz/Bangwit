@@ -1,4 +1,4 @@
-export type FishingWaterType = "sea" | "lake" | "river";
+export type FishingWaterType = "sea" | "lake" | "river" | "not-recorded";
 export type FishingTripOutcome = "no-bites" | "bites" | "caught-fish" | "not-recorded";
 
 export type FishingTrip = {
