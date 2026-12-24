@@ -16,6 +16,10 @@ export type CatchEntry = {
   notes: string;
   disposition: CatchDisposition | string;
   photo: Blob | File | null;
+  /** The guide entry picked for this catch. Left out when the name was typed by hand. */
+  guideId?: string;
+  /** The trip this catch belongs to. Left out when it was logged on its own. */
+  tripId?: number;
   savedAt: string;
   syncStatus: "device-only" | string;
 };

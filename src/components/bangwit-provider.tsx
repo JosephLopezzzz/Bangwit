@@ -1,12 +1,11 @@
 "use client";
 
 import { BriefcaseBusiness, Compass, Droplets, Fish, Users, Waves } from "lucide-react";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { DropdownSelect } from "@/components/dropdown-select";
-import { PolicyDocument } from "@/components/policy-document";
+import { StartScreen } from "@/components/start-screen";
 import { CAVITE_AREAS } from "@/data/cavite-areas";
 import { DEFAULT_PROVINCE_ID, PHILIPPINE_PROVINCES, type ProvinceId } from "@/data/phl-provinces";
 import { getBrowserPreferredLanguage } from "@/i18n/browser-language";
@@ -18,18 +17,18 @@ import type { FisherProfile } from "@/types/catch";
 const POLICY_KEY = "bangwit.policy.2026-09-prototype";
 const POLICY_VERSION = "prototype-6";
 const PROFILE_KEY = "bangwit.profile";
-const ONBOARDING_KEY = "bangwit.onboarding.seen";
 const TOUR_KEY = "bangwit.tour.done";
 const THEME_KEY = "bangwit.theme";
 const LANG_KEY = "bangwit.lang";
 const TOUR_PATH_TARGETS = [
   { path: "/", target: "#areaPicker" },
   { path: "/species", target: "#fish-guide-picker" },
-  { path: "/catches", target: "#catchForm" },
-  { path: "/my-species", target: ".my-species-heading-row" },
+  { path: "/catches", target: "#journal-entries" },
+  { path: "/my-species", target: "#journal-tabs" },
 ];
 
 type ColorTheme = "light" | "dark";
+export type ThemeChoice = ColorTheme | "system";
 type NativeViewTransition = { finished: Promise<void> };
 
 type BangwitContextValue = {
@@ -37,14 +36,13 @@ type BangwitContextValue = {
   setSelectedArea: (area: string) => void;
   selectedProvince: ProvinceId;
   setSelectedProvince: (province: string) => void;
-  theme: ColorTheme;
-  toggleTheme: () => void;
+  themeChoice: ThemeChoice;
+  setThemeChoice: (choice: ThemeChoice) => void;
   lang: Language;
   setLang: (lang: Language) => void;
   dict: Dictionary;
   profile: FisherProfile | null;
   openProfile: () => void;
-  openWelcome: () => void;
   showMessage: (message: string) => void;
   startTour: () => void;
 };
@@ -88,29 +86,30 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
   const isPolicyPage = pathname === "/policies" || pathname === "/terms" || pathname === "/privacy";
   const [ready, setReady] = useState(false);
   const [accepted, setAccepted] = useState(false);
-  const [policyChecked, setPolicyChecked] = useState(false);
-  const [policyRead, setPolicyRead] = useState(false);
   const [profile, setProfile] = useState<FisherProfile | null>(null);
-  const [profileOpen, setProfileOpen] = useState<"welcome" | "edit" | null>(null);
-  const [preferencesChanged, setPreferencesChanged] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [fisherType, setFisherType] = useState<FisherProfile["type"]>("exploring");
   const [preferredWater, setPreferredWater] = useState<FisherProfile["water"]>("any");
   const [selectedArea, setSelectedAreaState] = useState(CAVITE_AREAS[0]);
   const [selectedProvince, setSelectedProvinceState] = useState<ProvinceId>(DEFAULT_PROVINCE_ID);
-  const [theme, setTheme] = useState<ColorTheme>("light");
+  const [themeChoice, setThemeChoiceState] = useState<ThemeChoice>("system");
   const [lang, setLangState] = useState<Language>("fil");
   const themeRef = useRef<ColorTheme>("light");
   const themeTransitionRef = useRef(0);
   const [tourStep, setTourStep] = useState<number | null>(null);
   const [message, setMessage] = useState("");
-  const policyReaderRef = useRef<HTMLElement>(null);
 
   const dict = useMemo(() => (lang === "en" ? enDictionary : filDictionary), [lang]);
 
   useEffect(() => {
     const initialTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
     themeRef.current = initialTheme;
-    setTheme(initialTheme);
+    try {
+      const storedTheme = localStorage.getItem(THEME_KEY);
+      if (storedTheme === "light" || storedTheme === "dark") setThemeChoiceState(storedTheme);
+    } catch {
+      /* Follow the device when local preferences are unavailable. */
+    }
 
     let savedLang = getBrowserPreferredLanguage(
       navigator.languages?.length ? navigator.languages : [navigator.language],
@@ -125,36 +124,11 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = savedLang;
     document.documentElement.dataset.lang = savedLang;
 
-    let didAccept = false;
-    try {
-      didAccept = hasCurrentPolicyAcceptance();
-      const savedProfile = readProfile();
-      setProfile(savedProfile);
-      if (didAccept && localStorage.getItem(ONBOARDING_KEY) === "pending") {
-        setFisherType(savedProfile?.type ?? "exploring");
-        setPreferredWater(savedProfile?.water ?? "any");
-        setProfileOpen("welcome");
-      }
-    } catch {
-      setMessage(
-        savedLang === "fil"
-          ? "Hindi mabasa ang browser preferences. Local storage may be unavailable."
-          : "Could not read browser preferences. Local storage may be unavailable.",
-      );
-    }
+    const didAccept = hasCurrentPolicyAcceptance();
+    setProfile(readProfile());
     setAccepted(didAccept);
     setReady(true);
   }, []);
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: A language change replaces the policy text and must reset reading and checkbox progress.
-  useEffect(() => {
-    if (!ready || accepted || isPolicyPage) return;
-    const reader = policyReaderRef.current;
-    if (!reader) return;
-    reader.scrollTop = 0;
-    setPolicyChecked(false);
-    setPolicyRead(reader.scrollHeight <= reader.clientHeight + 1);
-  }, [accepted, isPolicyPage, lang, ready]);
 
   const setLang = useCallback((nextLang: Language) => {
     setLangState(nextLang);
@@ -250,88 +224,99 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const openSetup = useCallback(
-    (mode: "welcome" | "edit") => {
-      setPreferencesChanged(false);
-      setFisherType(profile?.type ?? "exploring");
-      setPreferredWater(profile?.water ?? "any");
-      setProfileOpen(mode);
-    },
-    [profile],
-  );
-
-  const openProfile = useCallback(() => openSetup("edit"), [openSetup]);
-  const openWelcome = useCallback(() => openSetup("welcome"), [openSetup]);
+  const openProfile = useCallback(() => {
+    setFisherType(profile?.type ?? "exploring");
+    setPreferredWater(profile?.water ?? "any");
+    setProfileOpen(true);
+  }, [profile]);
 
   const startTour = useCallback(() => setTourStep(0), []);
 
-  const toggleTheme = useCallback(() => {
-    const nextTheme = themeRef.current === "dark" ? "light" : "dark";
-    const root = document.documentElement;
-    themeRef.current = nextTheme;
+  const setThemeChoice = useCallback(
+    (choice: ThemeChoice) => {
+      const nextTheme =
+        choice === "system" ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : choice;
+      const root = document.documentElement;
+      const unchanged = themeRef.current === nextTheme;
+      themeRef.current = nextTheme;
 
-    const commitTheme = () => {
-      root.dataset.theme = nextTheme;
-      let storageError = false;
-      try {
-        localStorage.setItem(THEME_KEY, nextTheme);
-      } catch {
-        storageError = true;
-      }
-      flushSync(() => {
-        setTheme(nextTheme);
-        if (storageError) {
-          setMessage(
-            lang === "fil"
-              ? "Hindi na-save ang theme preference. Maaaring bumalik ito sa light sa susunod na bukas."
-              : "Could not save theme preference.",
-          );
+      const commitTheme = () => {
+        root.dataset.theme = nextTheme;
+        let storageError = false;
+        try {
+          if (choice === "system") localStorage.removeItem(THEME_KEY);
+          else localStorage.setItem(THEME_KEY, choice);
+        } catch {
+          storageError = true;
         }
-      });
-    };
+        flushSync(() => {
+          setThemeChoiceState(choice);
+          if (storageError) {
+            setMessage(
+              lang === "fil"
+                ? "Hindi na-save ang theme preference. Maaaring sumunod ito sa device sa susunod na bukas."
+                : "Could not save theme preference.",
+            );
+          }
+        });
+      };
 
-    const startViewTransition = (
-      document as Document & {
-        startViewTransition?: (updateCallback: () => void) => NativeViewTransition;
+      const startViewTransition = (
+        document as Document & {
+          startViewTransition?: (updateCallback: () => void) => NativeViewTransition;
+        }
+      ).startViewTransition;
+      const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+      const supportsWave =
+        typeof CSS !== "undefined" && CSS.supports("clip-path", "polygon(0 100%, 100% 100%, 100% 0%)");
+
+      if (unchanged || !startViewTransition || reduceMotion || !supportsWave) {
+        root.removeAttribute("data-theme-transition");
+        commitTheme();
+        return;
       }
-    ).startViewTransition;
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const supportsWave = typeof CSS !== "undefined" && CSS.supports("clip-path", "polygon(0 100%, 100% 100%, 100% 0%)");
 
-    if (!startViewTransition || reduceMotion || !supportsWave) {
-      root.removeAttribute("data-theme-transition");
-      commitTheme();
-      return;
-    }
+      root.dataset.themeTransition = nextTheme === "dark" ? "rise" : "recede";
+      const transitionId = ++themeTransitionRef.current;
+      const clearTransitionDirection = () => {
+        if (transitionId === themeTransitionRef.current) root.removeAttribute("data-theme-transition");
+      };
 
-    root.dataset.themeTransition = nextTheme === "dark" ? "rise" : "recede";
-    const transitionId = ++themeTransitionRef.current;
-    const clearTransitionDirection = () => {
-      if (transitionId === themeTransitionRef.current) root.removeAttribute("data-theme-transition");
+      try {
+        const transition = startViewTransition.call(document, commitTheme);
+        void transition.finished.then(clearTransitionDirection, clearTransitionDirection);
+      } catch {
+        clearTransitionDirection();
+        commitTheme();
+      }
+    },
+    [lang],
+  );
+
+  useEffect(() => {
+    if (themeChoice !== "system") return;
+    const device = window.matchMedia("(prefers-color-scheme: dark)");
+    const followDevice = () => {
+      themeRef.current = device.matches ? "dark" : "light";
+      document.documentElement.dataset.theme = themeRef.current;
     };
+    device.addEventListener("change", followDevice);
+    return () => device.removeEventListener("change", followDevice);
+  }, [themeChoice]);
 
-    try {
-      const transition = startViewTransition.call(document, commitTheme);
-      void transition.finished.then(clearTransitionDirection, clearTransitionDirection);
-    } catch {
-      clearTransitionDirection();
-      commitTheme();
-    }
-  }, [lang]);
   const contextValue = useMemo(
     () => ({
       selectedArea,
       setSelectedArea,
       selectedProvince,
       setSelectedProvince,
-      theme,
-      toggleTheme,
+      themeChoice,
+      setThemeChoice,
       lang,
       setLang,
       dict,
       profile,
       openProfile,
-      openWelcome,
       showMessage: setMessage,
       startTour,
     }),
@@ -340,28 +325,25 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
       setSelectedArea,
       selectedProvince,
       setSelectedProvince,
-      theme,
-      toggleTheme,
+      themeChoice,
+      setThemeChoice,
       lang,
       setLang,
       dict,
       profile,
       openProfile,
-      openWelcome,
       startTour,
     ],
   );
 
   function acceptPolicies() {
-    if (!policyRead || !policyChecked) return;
     try {
       localStorage.setItem(
         POLICY_KEY,
         JSON.stringify({ acceptedAt: new Date().toISOString(), version: POLICY_VERSION }),
       );
       setAccepted(true);
-      openWelcome();
-      localStorage.setItem(ONBOARDING_KEY, "pending");
+      if (pathname === "/") router.replace("/catches");
     } catch {
       setMessage(
         lang === "fil"
@@ -385,14 +367,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
         );
       }
     }
-    if (profileOpen === "welcome") {
-      try {
-        localStorage.setItem(ONBOARDING_KEY, "yes");
-      } catch {
-        // The welcome can still close when the browser cannot save its state.
-      }
-    }
-    setProfileOpen(null);
+    setProfileOpen(false);
   }
 
   function closeTour(markDone: boolean) {
@@ -420,11 +395,11 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
         {dict.onboarding.fisherTypeLabel}
       </label>
       <DropdownSelect
-        initialFocus={profileOpen === "edit"}
+        initialFocus
         id="fisherType"
         label={dict.onboarding.fisherTypeLabel}
         value={fisherType}
-        onValueChange={(value) => { setFisherType(value as FisherProfile["type"]); setPreferencesChanged(true); }}
+        onValueChange={(value) => setFisherType(value as FisherProfile["type"])}
         className="mt-2"
         options={[
           { value: "exploring", label: dict.onboarding.types.exploring, icon: Compass },
@@ -440,7 +415,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
         id="preferredWater"
         label={dict.onboarding.preferredWaterLabel}
         value={preferredWater}
-        onValueChange={(value) => { setPreferredWater(value as FisherProfile["water"]); setPreferencesChanged(true); }}
+        onValueChange={(value) => setPreferredWater(value as FisherProfile["water"])}
         className="mt-2"
         options={[
           { value: "any", label: dict.onboarding.waters.any, icon: Waves },
@@ -456,87 +431,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
     <BangwitContext.Provider value={contextValue}>
       {children}
       {ready && !accepted && !isPolicyPage && (
-        <div className="app-dialog-scrim fixed inset-0 z-50 grid place-items-center overflow-y-auto p-4 backdrop-blur-sm">
-          <section
-            data-bangwit-dialog
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="policyTitle"
-            className="ui-dialog my-auto max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto"
-          >
-            <div className="flex items-center justify-end gap-3">
-              {/* Language switcher inside the policy dialog */}
-              <fieldset
-                className="flex rounded-lg border border-line bg-paper p-0.5 text-xs font-bold m-0"
-                aria-label={dict.policy.selectLanguage}
-              >
-                <button
-                  type="button"
-                  onClick={() => setLang("fil")}
-                  aria-pressed={lang === "fil"}
-                  className={`rounded-md px-2.5 py-1 transition-colors ${lang === "fil" ? "bg-selected text-selected-ink font-extrabold" : "text-muted hover:text-ink"}`}
-                >
-                  Filipino
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang("en")}
-                  aria-pressed={lang === "en"}
-                  className={`rounded-md px-2.5 py-1 transition-colors ${lang === "en" ? "bg-selected text-selected-ink font-extrabold" : "text-muted hover:text-ink"}`}
-                >
-                  English
-                </button>
-              </fieldset>
-            </div>
-            <h1 id="policyTitle" className="ui-section-title mt-2">
-              {dict.policy.title}
-            </h1>
-            <p className="mt-3 text-sm leading-6 text-muted">{dict.policy.desc}</p>
-            <section
-              ref={policyReaderRef}
-              data-initial-focus
-              // biome-ignore lint/a11y/noNoninteractiveTabindex: The scrollable reader needs keyboard scrolling and the dialog's initial focus.
-              tabIndex={0}
-              aria-label={dict.policy.title}
-              aria-describedby="policyReadStatus"
-              onScroll={(event) => {
-                const reader = event.currentTarget;
-                if (reader.scrollTop + reader.clientHeight >= reader.scrollHeight - 4) setPolicyRead(true);
-              }}
-              className="policy-reader mt-4 max-h-[min(38vh,22rem)] overflow-y-auto rounded-xl border border-line bg-paper p-4"
-            >
-              <PolicyDocument privacy={dict.privacyPage} terms={dict.termsPage} className="space-y-6" />
-            </section>
-            <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm text-muted">
-              <summary className="cursor-pointer font-semibold text-ink">{dict.policy.summaryTitle}</summary>
-              <p className="mt-3 leading-6">{dict.policy.summaryText}</p>
-            </details>
-            <p id="policyReadStatus" role="status" aria-live="polite" className="mt-4 text-xs leading-5 text-muted">
-              {policyRead ? dict.policy.readComplete : dict.policy.readToContinue}
-            </p>
-            <label
-              className={`mt-3 flex items-start gap-3 text-sm leading-6 ${policyRead ? "cursor-pointer text-ink" : "cursor-not-allowed text-muted"}`}
-            >
-              <input
-                type="checkbox"
-                disabled={!policyRead}
-                checked={policyChecked}
-                onChange={(event) => setPolicyChecked(event.target.checked)}
-                className="mt-1 h-4 w-4 accent-teal disabled:cursor-not-allowed"
-              />
-              {dict.policy.agreeCheckbox}
-            </label>
-            <button
-              type="button"
-              disabled={!policyRead || !policyChecked}
-              onClick={acceptPolicies}
-              className="ui-button mt-4 w-full"
-            >
-              {dict.policy.agreeBtn}
-            </button>
-            <p className="mt-3 text-xs leading-5 text-muted">{dict.policy.disclaimer}</p>
-          </section>
-        </div>
+        <StartScreen dict={dict} lang={lang} setLang={setLang} onAccept={acceptPolicies} />
       )}
 
       {ready && accepted && profileOpen && (
@@ -545,48 +440,27 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
             data-bangwit-dialog
             role="dialog"
             aria-modal="true"
-            aria-labelledby="welcomeTitle"
+            aria-labelledby="profileTitle"
             onKeyDown={(event) => {
               if (event.key !== "Escape" || event.defaultPrevented) return;
               event.preventDefault();
               event.stopPropagation();
               finishProfile(false);
             }}
-            className={`ui-dialog my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto ${profileOpen === "welcome" ? "welcome-sheet" : ""}`}
+            className="ui-dialog my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto"
           >
-            {profileOpen === "welcome" && (
-              <Image src="/assets/bilog.png" width={88} height={88} unoptimized alt="" className="welcome-bilog" />
-            )}
-            <h2 id="welcomeTitle" tabIndex={-1} data-initial-focus={profileOpen === "welcome" ? true : undefined}
-              className="welcome-heading">
-              {profileOpen === "welcome" ? dict.onboarding.title : dict.settings.profileTag}
+            <h2 id="profileTitle" className="ui-section-title">
+              {dict.settings.profileTag}
             </h2>
-            <p className="mt-2 text-sm leading-6 text-muted">
-              {profileOpen === "welcome" ? dict.onboarding.intro : dict.onboarding.desc}
-            </p>
-            {profileOpen === "welcome" ? (
-              <details className="welcome-preferences">
-                <summary>{dict.onboarding.preferences}</summary>
-                {preferenceFields}
-              </details>
-            ) : preferenceFields}
-            <div className="welcome-actions">
-              {profileOpen === "welcome" ? (
-                <>
-                  <button type="button" className="ui-button" onClick={() => finishProfile(preferencesChanged)}>
-                    {dict.onboarding.continueBtn}
-                  </button>
-                  <button type="button" className="ui-button ui-button--secondary" onClick={() => {
-                    finishProfile(preferencesChanged);
-                    startTour();
-                  }}>{dict.onboarding.tourBtn}</button>
-                </>
-              ) : (
-                <>
-                  <button type="button" className="ui-button" onClick={() => finishProfile(true)}>{dict.onboarding.saveBtn}</button>
-                  <button type="button" className="ui-button ui-button--secondary" onClick={() => finishProfile(false)}>{dict.onboarding.closeBtn}</button>
-                </>
-              )}
+            <p className="mt-2 text-sm leading-6 text-muted">{dict.onboarding.desc}</p>
+            {preferenceFields}
+            <div className="mt-5 flex flex-wrap gap-2">
+              <button type="button" className="ui-button" onClick={() => finishProfile(true)}>
+                {dict.onboarding.saveBtn}
+              </button>
+              <button type="button" className="ui-button ui-button--secondary" onClick={() => finishProfile(false)}>
+                {dict.onboarding.closeBtn}
+              </button>
             </div>
           </section>
         </div>
@@ -598,7 +472,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
           aria-modal="false"
           aria-labelledby="tourTitle"
           aria-describedby="tourText"
-          className="ui-dialog fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl sm:bottom-6"
+          className="ui-dialog app-tour fixed inset-x-4 z-50 mx-auto max-w-xl"
         >
           <div className="flex items-center justify-between text-sm font-semibold text-teal">
             <span>{dict.tour.header}</span>
@@ -635,7 +509,7 @@ export function BangwitProvider({ children }: { children: ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="app-status-message fixed bottom-4 left-1/2 z-[60] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 rounded-xl px-4 py-3 text-center text-sm font-semibold shadow-xl"
+          className="app-status-message fixed left-1/2 z-[60] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 rounded-xl px-4 py-3 text-center text-sm font-semibold shadow-xl"
         >
           {message}
         </div>

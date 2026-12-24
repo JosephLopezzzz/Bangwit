@@ -70,12 +70,60 @@ function transact<T>(
 export const listCatches = () => transact<CatchEntry[]>(CATCH_STORE, "readonly", (store) => store.getAll());
 export const saveCatch = (entry: CatchEntry) =>
   transact<IDBValidKey>(CATCH_STORE, "readwrite", (store) => store.add(entry));
+export const updateCatch = (entry: CatchEntry) => {
+  // Without an id, put() would add a second record instead of replacing the first.
+  if (entry.id == null) return Promise.reject(new Error("Walang ID ang catch na ina-update."));
+  return transact<IDBValidKey>(CATCH_STORE, "readwrite", (store) => store.put(entry));
+};
 export const removeCatch = (id: number) => transact<undefined>(CATCH_STORE, "readwrite", (store) => store.delete(id));
 export const listFishingTrips = () => transact<FishingTrip[]>(TRIP_STORE, "readonly", (store) => store.getAll());
-export const saveFishingTrip = (entry: FishingTrip) =>
-  transact<IDBValidKey>(TRIP_STORE, "readwrite", (store) => store.add(entry));
+
+/** Runs one change over trips and catches together, so a trip and its links can never be half saved. */
+async function transactBoth(action: (trips: IDBObjectStore, catches: IDBObjectStore) => void): Promise<void> {
+  const db = await openDatabase();
+  await new Promise<void>((resolve, reject) => {
+    const transaction = db.transaction([TRIP_STORE, CATCH_STORE], "readwrite");
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error ?? new Error("Local storage transaction failed."));
+    transaction.onabort = () => reject(transaction.error ?? new Error("Local storage transaction was cancelled."));
+    action(transaction.objectStore(TRIP_STORE), transaction.objectStore(CATCH_STORE));
+  });
+}
+
+/** Makes `catchIds` exactly the set of catches that point at `tripId`. */
+function linkCatches(store: IDBObjectStore, tripId: number, catchIds: ReadonlySet<number>) {
+  const request = store.openCursor();
+  request.onsuccess = () => {
+    const cursor = request.result;
+    if (!cursor) return;
+    const { tripId: current, ...entry } = cursor.value as CatchEntry;
+    const wanted = catchIds.has(Number(cursor.primaryKey));
+    if (wanted && current !== tripId) cursor.update({ ...entry, tripId });
+    else if (!wanted && current === tripId) cursor.update(entry);
+    cursor.continue();
+  };
+}
+
+/** Adds a trip, or replaces it when it has an id, and links exactly the given catches to it. */
+export async function saveFishingTrip(trip: FishingTrip, catchIds: Iterable<number> = []): Promise<number> {
+  const linked = new Set(catchIds);
+  let id = 0;
+  await transactBoth((trips, catches) => {
+    const request = trips.put(trip);
+    request.onsuccess = () => {
+      id = Number(request.result);
+      linkCatches(catches, id, linked);
+    };
+  });
+  return id;
+}
+
+/** Deletes a trip. Its catches stay in the journal and only lose the link. */
 export const removeFishingTrip = (id: number) =>
-  transact<undefined>(TRIP_STORE, "readwrite", (store) => store.delete(id));
+  transactBoth((trips, catches) => {
+    trips.delete(id);
+    linkCatches(catches, id, new Set());
+  });
 
 function encodeBytes(bytes: Uint8Array): string {
   let binary = "";
@@ -178,6 +226,13 @@ async function parseBackup(file: File): Promise<{ catches: CatchEntry[]; fishing
         throw new Error("May invalid na weight unit sa backup.");
       }
 
+      if (value.guideId !== undefined && typeof value.guideId !== "string") {
+        throw new Error("May invalid na guideId field sa backup.");
+      }
+      if (value.tripId !== undefined && !Number.isSafeInteger(value.tripId)) {
+        throw new Error("May invalid na tripId field sa backup.");
+      }
+
       let photo: Blob | null = null;
       if (value.photo !== null) {
         if (
@@ -212,7 +267,10 @@ async function parseBackup(file: File): Promise<{ catches: CatchEntry[]; fishing
             !isRecord(value) ||
             !Number.isSafeInteger(value.id) ||
             Number(value.id) < 1 ||
-            (value.waterType !== "sea" && value.waterType !== "lake" && value.waterType !== "river") ||
+            (value.waterType !== "sea" &&
+              value.waterType !== "lake" &&
+              value.waterType !== "river" &&
+              value.waterType !== "not-recorded") ||
             (value.outcome !== "no-bites" &&
               value.outcome !== "bites" &&
               value.outcome !== "caught-fish" &&
@@ -237,8 +295,18 @@ async function parseBackup(file: File): Promise<{ catches: CatchEntry[]; fishing
         })
       : [];
 
-  return { catches, fishingTrips };
+  // A link to a trip that is not in the file would point at nothing, or later at an unrelated trip.
+  const tripIds = new Set(fishingTrips.map((trip) => trip.id));
+  const linkedCatches = catches.map((entry) => {
+    if (entry.tripId === undefined || tripIds.has(entry.tripId)) return entry;
+    const { tripId: _missing, ...rest } = entry;
+    return rest;
+  });
+  return { catches: linkedCatches, fishingTrips };
 }
+
+/** Restoring never merges or replaces, so it stops when the journal already has records. */
+export class JournalNotEmptyError extends Error {}
 
 export async function restoreCatchBackup(file: File): Promise<number> {
   const { catches, fishingTrips } = await parseBackup(file);
@@ -254,7 +322,7 @@ export async function restoreCatchBackup(file: File): Promise<number> {
       if (catchCount > 0 || tripCount > 0) {
         transaction.abort();
         reject(
-          new Error(
+          new JournalNotEmptyError(
             "May laman na ang local fishing journal. I-export muna ito; hindi papalitan o paghahaluin ang records.",
           ),
         );

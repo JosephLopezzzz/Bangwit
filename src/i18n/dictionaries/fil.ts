@@ -1,8 +1,13 @@
+import { filExplore, filJournal, filSettings, filStart } from "../journal";
 import { filMapWarnings } from "../map-warnings";
 import type { Dictionary } from "../types";
 
 export const filDictionary: Dictionary = {
   mapWarnings: filMapWarnings,
+  journal: filJournal,
+  start: filStart,
+  settingsPage: filSettings,
+  explore: filExplore,
   common: {
     appName: "Bangwit",
     tagline: "Bawat huli, may kuwento.",
@@ -102,7 +107,7 @@ export const filDictionary: Dictionary = {
       },
       {
         title: "Tingnan ang mga isdang nahuli mo",
-        text: "Kapag natukoy mo ang isda sa talaan ng huli, lalabas ito sa My Species.",
+        text: "Kapag natukoy mo ang isda sa talaan ng huli, lalabas ito sa Mga species ko.",
       },
     ],
   },
@@ -185,6 +190,10 @@ export const filDictionary: Dictionary = {
     opensPdf: "(PDF, magbubukas sa bagong tab)",
   },
   catches: {
+    photoWrongType: "Pumili ng image file para sa larawan ng huli.",
+    photoTooLarge: "Hanggang 10 MB ang larawan.",
+    catchSaved: "Naka-save ang huli sa device mo.",
+    catchSaveFailed: "Hindi na-save ang huli. Narito pa ang mga detalye para masubukan ulit.",
     catchTab: "Huli",
     detailsTab: "Dagdag na detalye",
     journalTab: "Journal",
@@ -244,6 +253,10 @@ export const filDictionary: Dictionary = {
     notesPlaceholder: "Kondisyon, gear, o iba pang detalye",
     submitBtn: "I-save ang huli",
     submittingBtn: "Sine-save…",
+    editCatch: "I-edit ang huli",
+    editSubmitBtn: "I-save ang mga pagbabago",
+    editSaved: "Naka-save ang mga pagbabago sa device na ito.",
+    discardEditsConfirm: "Itapon ang mga pagbabago mo sa huling ito?",
     storageNote: "Naka-save sa browser ng device mo. Wala pang cloud sync o GPS.",
     journalHeading: "Ang iyong journal",
     catchesCount: "huli",
@@ -265,9 +278,9 @@ export const filDictionary: Dictionary = {
     unidentifiedSpecies: "Hindi pa natukoy",
     dateNotRecorded: "Petsa hindi naitala",
     habitatNotRecorded: "Uri ng tubig hindi naitala",
-    dispositionReleased: "Released",
-    dispositionKept: "Kept",
-    dispositionNotRecorded: "Not recorded",
+    dispositionReleased: "Pinakawalan",
+    dispositionKept: "Itinabi",
+    dispositionNotRecorded: "Hindi naitala",
     habitats: {
       saltwater: { label: "Saltwater", detail: "Dagat" },
       freshwater: { label: "Freshwater", detail: "Ilog o lawa" },
@@ -748,7 +761,9 @@ export const filDictionary: Dictionary = {
     tripSaved: "Naka-save ang fishing trip sa device na ito.",
     saveError: "Hindi na-save ang trip sa device na ito.",
     locationRequired: "Ilagay ang katubigan o lugar ng pangingisda para ma-save ang trip.",
-    timeRangeInvalid: "Dapat mas huli ang oras ng pagtatapos kaysa simula para sa trip sa iisang araw.",
+    timeRangeInvalid: "Hindi puwedeng magkapareho ang oras ng simula at pagtatapos.",
+    endsNextDay: "Matatapos kinabukasan",
+    nextDay: "kinabukasan",
     historyTitle: "Mga kamakailang trip",
     emptyHistory:
       "Wala pang naka-log na trip. Itala rin ang mga trip na walang kagat para maikumpara ang mga activity estimate sa totoong kinalabasan.",
@@ -813,7 +828,7 @@ export const filDictionary: Dictionary = {
     privacyTitle: "Local prototype data",
     privacyDesc:
       "Catch logs, fishing trip at optional na larawan ay naka-save sa browser storage ng device na ito. Walang account o cloud sync. Walang kinukuhang GPS.",
-    eraseBtn: "Burahin ang Bangwit data sa device",
+    eraseBtn: "Burahin ang lahat ng datos",
     erasePending: "Hinihintay ang kumpirmasyon bago burahin ang data.",
     erasingLabel: "Binubura…",
     eraseDone: "Nabura ang data",
@@ -832,7 +847,7 @@ export const filDictionary: Dictionary = {
     tag: "Bangwit · Offline",
     title: "Walang koneksyon",
     desc: "Kung nabuksan mo na ang talaan ng huli sa device na ito, magagamit mo ito kahit offline.",
-    catchesBtn: "Puntahan ang My Catches",
+    catchesBtn: "Buksan ang journal",
   },
   termsPage: {
     tag: "Bangwit prototype · draft",

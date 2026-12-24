@@ -22,7 +22,7 @@ import evidence from "@/data/cavite-historical-evidence.json";
 import { filterHistoricalEvidence } from "@/lib/species-research";
 
 export default function SpeciesPage() {
-  const { selectedArea, dict, lang } = useBangwit();
+  const { dict, lang } = useBangwit();
   const [query, setQuery] = useState("");
   const [locality, setLocality] = useState<"all" | "limbones-cove" | "cavite-manila-bay">("all");
   const [date, setDate] = useState<"all" | "dated" | "undated">("all");
@@ -148,9 +148,6 @@ export default function SpeciesPage() {
           {copy.localStatusTitle}
         </h2>
         <p className="mt-2 max-w-[75ch] leading-relaxed text-muted">{copy.localStatusDesc}</p>
-        <p className="mt-4 text-xs text-muted">
-          {copy.selectedGroundLabel} <strong className="text-ink">{selectedArea}</strong>
-        </p>
       </section>
     </main>
   );

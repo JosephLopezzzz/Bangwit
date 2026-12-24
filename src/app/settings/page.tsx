@@ -1,30 +1,62 @@
 "use client";
 
 import {
-  ArrowRight,
-  BookOpen,
-  Check,
+  ChevronLeft,
+  ChevronRight,
+  CircleCheck,
+  Clock3,
   Database,
-  FileText,
-  Languages,
+  Download,
+  Globe2,
   LoaderCircle,
-  LockKeyhole,
+  MonitorSmartphone,
+  Moon,
+  Sun,
   Trash2,
   Upload,
-  UserRound,
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { useBangwit } from "@/components/bangwit-provider";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { type ThemeChoice, useBangwit } from "@/components/bangwit-provider";
+import { DropdownSelect } from "@/components/dropdown-select";
 import { getFisherTypeLabel, getPreferredWaterLabel } from "@/i18n/labels";
 import { MARINE_ACTIVITY_CACHE_KEY } from "@/lib/fish-activity";
 import { PUBLIC_ADVISORY_CACHE_KEY } from "@/lib/map-advisories";
-import { clearLocalFishingData, exportCatchBackup, restoreCatchBackup } from "@/lib/storage/catches";
+import {
+  clearLocalFishingData,
+  exportCatchBackup,
+  JournalNotEmptyError,
+  listCatches,
+  listFishingTrips,
+  restoreCatchBackup,
+} from "@/lib/storage/catches";
 import "./settings.css";
 
+const LAST_BACKUP_KEY = "bangwit.last-backup";
+
+type JournalSize = { catches: number; trips: number; lastBackup: string | null; newSince: number };
+
+async function readJournalSize(): Promise<JournalSize> {
+  const [catches, trips] = await Promise.all([listCatches(), listFishingTrips()]);
+  let lastBackup: string | null = null;
+  try {
+    const stored = localStorage.getItem(LAST_BACKUP_KEY);
+    if (stored && !Number.isNaN(Date.parse(stored))) lastBackup = stored;
+  } catch {
+    /* Without preferences the page simply says there is no backup. */
+  }
+  const newSince = lastBackup
+    ? [...catches, ...trips].filter((record) => record.savedAt > (lastBackup as string)).length
+    : 0;
+  return { catches: catches.length, trips: trips.length, lastBackup, newSince };
+}
+
 export default function SettingsPage() {
-  const { profile, openProfile, openWelcome, showMessage, lang, setLang, dict } = useBangwit();
+  const { profile, openProfile, startTour, showMessage, lang, setLang, themeChoice, setThemeChoice, dict } =
+    useBangwit();
+  const text = dict.settingsPage;
+  const [journal, setJournal] = useState<JournalSize | null>(null);
   const [busy, setBusy] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [restoreFile, setRestoreFile] = useState<File | null>(null);
@@ -38,8 +70,6 @@ export default function SettingsPage() {
   const copy =
     lang === "fil"
       ? {
-          privacyMore: "Tungkol sa privacy at local storage",
-          privacyLink: "Basahin ang privacy notice",
           backupTitle: "Gumawa ng backup?",
           backupText:
             "Magda-download ng file na may catch details, fishing trips, optional na spot label, at photos. Ingatan ito dahil pribado ang laman.",
@@ -54,7 +84,6 @@ export default function SettingsPage() {
             "Nagawa ang backup file sa device mo. Ingatan ito dahil may pribadong catch details, fishing trips, at photos.",
           restoreSuccess: (count: number) =>
             `${count} ${count === 1 ? "fishing record" : "fishing records"} ang na-restore sa device na ito.`,
-          dangerHeading: "Danger zone",
           eraseTitle: "Burahin ang lahat ng Bangwit data?",
           eraseText:
             "Permanenteng mabubura ang catch logs, fishing trips, photos, preferences, at policy acknowledgment na naka-save ng Bangwit sa browser na ito. Hindi na ito maibabalik.",
@@ -65,8 +94,6 @@ export default function SettingsPage() {
           saving: "Sandali…",
         }
       : {
-          privacyMore: "About privacy and local storage",
-          privacyLink: "Read the Privacy Notice",
           backupTitle: "Create a backup?",
           backupText:
             "This downloads a file with catch details, fishing trips, optional spot labels, and photos. Keep it safe because it contains private information.",
@@ -81,7 +108,6 @@ export default function SettingsPage() {
             "Backup file downloaded to this device. Keep it safe; it contains private catch details, fishing trips, and photos.",
           restoreSuccess: (count: number) =>
             `${count} ${count === 1 ? "fishing record" : "fishing records"} restored on this device.`,
-          dangerHeading: "Danger zone",
           eraseTitle: "Erase all Bangwit data?",
           eraseText:
             "This permanently removes catch logs, fishing trips, photos, preferences, and policy acknowledgments stored by Bangwit in this browser. It cannot be undone.",
@@ -91,6 +117,17 @@ export default function SettingsPage() {
           close: "Close",
           saving: "Working…",
         };
+
+  const refreshJournal = useCallback(async () => {
+    try {
+      setJournal(await readJournalSize());
+    } catch {
+      setJournal(null);
+    }
+  }, []);
+  useEffect(() => {
+    void refreshJournal();
+  }, [refreshJournal]);
 
   useEffect(() => {
     const dialog = backupDialogRef.current;
@@ -117,6 +154,7 @@ export default function SettingsPage() {
     setBusy(true);
     setFeedback("");
     try {
+      const startedAt = new Date().toISOString();
       const content = await exportCatchBackup();
       const url = URL.createObjectURL(new Blob([content], { type: "application/json" }));
       const link = document.createElement("a");
@@ -124,16 +162,22 @@ export default function SettingsPage() {
       link.download = `bangwit-catches-${new Date().toISOString().slice(0, 10)}.json`;
       link.click();
       URL.revokeObjectURL(url);
+      try {
+        localStorage.setItem(LAST_BACKUP_KEY, startedAt);
+      } catch {
+        /* The file is still saved; only the reminder cannot be updated. */
+      }
+      await refreshJournal();
       setFeedback(copy.backupSuccess);
       showMessage(copy.backupSuccess);
       setBackupOpen(false);
     } catch (error) {
       const message =
-        error instanceof Error
-          ? error.message
-          : lang === "fil"
-            ? "Hindi nagawa ang backup."
-            : "Failed to create backup.";
+        lang === "fil"
+          ? error instanceof Error
+            ? error.message
+            : "Hindi nagawa ang backup."
+          : "Failed to create backup.";
       setFeedback(message);
       showMessage(message);
     } finally {
@@ -147,18 +191,27 @@ export default function SettingsPage() {
     setFeedback("");
     try {
       const restored = await restoreCatchBackup(restoreFile);
+      try {
+        // The restored file is itself a backup of everything in the journal now.
+        localStorage.setItem(LAST_BACKUP_KEY, new Date().toISOString());
+      } catch {
+        /* The journal is restored; only the reminder cannot be updated. */
+      }
       const message = copy.restoreSuccess(restored);
       setFeedback(message);
       showMessage(message);
       setRestoreFile(null);
       setImportKey((value) => value + 1);
+      await refreshJournal();
     } catch (error) {
       const message =
-        error instanceof Error
-          ? error.message
-          : lang === "fil"
-            ? "Hindi na-restore ang backup."
-            : "Failed to restore backup.";
+        lang === "fil"
+          ? error instanceof Error
+            ? error.message
+            : "Hindi na-restore ang backup."
+          : error instanceof JournalNotEmptyError
+            ? "Your journal already has entries, so nothing was restored. Download a backup of it first."
+            : "This file could not be restored. Choose a Bangwit backup file.";
       setFeedback(message);
       showMessage(message);
       setRestoreFile(null);
@@ -181,6 +234,8 @@ export default function SettingsPage() {
         "bangwit.tour.done",
         "bangwit.theme",
         "bangwit.lang",
+        "bangwit.sidebar",
+        LAST_BACKUP_KEY,
         PUBLIC_ADVISORY_CACHE_KEY,
         MARINE_ACTIVITY_CACHE_KEY,
       ]) {
@@ -192,107 +247,60 @@ export default function SettingsPage() {
       window.setTimeout(() => window.location.assign("/"), 1400);
     } catch (error) {
       const message =
-        error instanceof Error
-          ? error.message
-          : lang === "fil"
-            ? "Hindi nabura ang local data."
-            : "Failed to erase local data.";
+        lang === "fil"
+          ? error instanceof Error
+            ? error.message
+            : "Hindi nabura ang local data."
+          : "Failed to erase local data.";
       setFeedback(message);
       showMessage(message);
       setBusy(false);
     }
   }
 
+  const locked = busy || eraseComplete;
+
   return (
     <main className="ui-page settings-page">
-      <header className="ui-page-header">
-        <h1 className="ui-page-title">{dict.settings.title}</h1>
+      <header className="settings-header">
+        <Link href="/catches" aria-label={dict.journal.backToJournal} className="settings-back">
+          <ChevronLeft aria-hidden="true" size={24} strokeWidth={1.75} />
+        </Link>
+        <h1>{dict.settings.title}</h1>
       </header>
 
-      {feedback && <p className="settings-feedback" role="status">{feedback}</p>}
+      {feedback && (
+        <p className="settings-feedback" role="status">
+          {feedback}
+        </p>
+      )}
 
-      <div className="settings-grid">
-        <section className="settings-card settings-card--language">
-          <div className="settings-card-heading">
-            <span className="settings-card-icon"><Languages aria-hidden="true" size={18} /></span>
-            <div>
-              <h2>{dict.settings.languageTitle}</h2>
-            </div>
-          </div>
-          <div className="settings-language-options">
-            {(["fil", "en"] as const).map((value) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setLang(value)}
-                aria-pressed={lang === value}
-                disabled={busy || eraseComplete}
-                className={`settings-language-button ${lang === value ? "is-selected" : ""}`}
-              >
-                <span>{value === "fil" ? "Filipino (Taglish)" : "English"}</span>
-                {lang === value && <Check aria-hidden="true" size={15} />}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="settings-card">
-          <div className="settings-card-heading">
-            <span className="settings-card-icon"><UserRound aria-hidden="true" size={18} /></span>
-            <div>
-              <h2>{dict.settings.profileTag}</h2>
-              <p>{profile ? getFisherTypeLabel(profile.type, lang) : dict.settings.profileUnset}</p>
-            </div>
-          </div>
-          <div className="settings-card-row">
-            <span>{profile ? getPreferredWaterLabel(profile.water, lang) : getPreferredWaterLabel(undefined, lang)}</span>
-            <button type="button" className="ui-button ui-button--secondary" onClick={openProfile} disabled={busy || eraseComplete}>
-              {dict.settings.editProfileBtn}
-            </button>
-          </div>
-        </section>
-
-        <section className="settings-card">
-          <div className="settings-card-heading">
-            <span className="settings-card-icon"><BookOpen aria-hidden="true" size={18} /></span>
-            <div>
-              <h2>{dict.tour.header}</h2>
-            </div>
-          </div>
-          <button type="button" className="ui-button ui-button--secondary" onClick={openWelcome} disabled={busy || eraseComplete}>
-            {dict.onboarding.openWelcome}
-          </button>
-        </section>
-
-        <section className="settings-card settings-card--backup" aria-busy={busy}>
-          <div className="settings-card-heading">
-            <span className="settings-card-icon"><Database aria-hidden="true" size={18} /></span>
-            <div>
-              <h2>{dict.settings.backupTitle}</h2>
-              <p>{lang === "fil" ? "Gumawa ng kopya o magbalik ng local catch log." : "Save a copy or restore your local catch log."}</p>
-            </div>
-          </div>
-          <div className="settings-card-actions">
-          <button
-            type="button"
-            disabled={busy || eraseComplete}
-            onClick={() => {
-              setFeedback("");
-              setBackupOpen(true);
-            }}
-            className="ui-button"
-          >
-              {busy ? <LoaderCircle className="settings-spinner" aria-hidden="true" size={15} /> : <Database aria-hidden="true" size={15} />}
+      <section className="settings-section" aria-labelledby="settings-backup-heading" aria-busy={busy}>
+        <h2 id="settings-backup-heading">{text.backup}</h2>
+        <div>
+          <p>{text.backupWhy}</p>
+          {journal && <BackupStatus journal={journal} />}
+          <div className="settings-actions">
+            <button
+              type="button"
+              className="ui-button"
+              disabled={locked}
+              onClick={() => {
+                setFeedback("");
+                setBackupOpen(true);
+              }}
+            >
+              <Download aria-hidden="true" size={20} strokeWidth={1.75} />
               {dict.settings.downloadBackupBtn}
             </button>
-            <label className={`ui-button ui-button--secondary settings-file-button ${busy || eraseComplete ? "is-disabled" : ""}`}>
-              {busy ? <LoaderCircle className="settings-spinner" aria-hidden="true" size={15} /> : <Upload aria-hidden="true" size={15} />}
+            <label className="ui-button ui-button--secondary settings-file-button" data-disabled={locked || undefined}>
+              <Upload aria-hidden="true" size={20} strokeWidth={1.75} />
               {dict.settings.restoreBackupBtn}
               <input
                 key={importKey}
                 type="file"
                 accept="application/json,.json"
-                disabled={busy || eraseComplete}
+                disabled={locked}
                 onChange={(event) => {
                   setFeedback("");
                   setRestoreFile(event.currentTarget.files?.[0] ?? null);
@@ -301,67 +309,75 @@ export default function SettingsPage() {
                 className="sr-only"
               />
             </label>
-
           </div>
-          <details className="settings-privacy-details">
-            <summary>{copy.privacyMore}</summary>
-            <p>{dict.settings.backupDesc} {dict.settings.backupNote}</p>
-          </details>
-        </section>
-
-        <section className="settings-card">
-          <div className="settings-card-heading">
-            <span className="settings-card-icon"><LockKeyhole aria-hidden="true" size={18} /></span>
-            <div>
-              <h2>{dict.settings.privacyTitle}</h2>
-              <p>{dict.settings.privacyDesc}</p>
-            </div>
-          </div>
-          <Link className="settings-inline-link" href="/privacy">
-            {copy.privacyLink}
-            <ArrowRight aria-hidden="true" size={14} />
-          </Link>
-        </section>
-
-        <section className="settings-card settings-card--policies">
-          <div className="settings-card-heading">
-            <span className="settings-card-icon"><FileText aria-hidden="true" size={18} /></span>
-            <div>
-              <h2>{dict.settings.policiesTitle}</h2>
-              <p>{dict.settings.policiesDesc}</p>
-            </div>
-          </div>
-          <Link className="settings-inline-link" href="/policies">
-            {dict.settings.policiesLink}
-            <ArrowRight aria-hidden="true" size={14} />
-          </Link>
-        </section>
-      </div>
-
-      <section className="settings-danger-zone" aria-labelledby="settings-danger-heading">
-        <header>
-          <Trash2 aria-hidden="true" size={17} />
-          <h2 id="settings-danger-heading">{copy.dangerHeading}</h2>
-        </header>
-        <div className="settings-danger-card">
-          <div>
-            <h3>{lang === "fil" ? "Burahin ang local data" : "Erase local data"}</h3>
-            <p>{lang === "fil" ? "Permanenteng alisin ang Bangwit data na naka-save sa browser na ito." : "Permanently remove Bangwit data saved in this browser."}</p>
-          </div>
-          <button
-            type="button"
-            className="settings-danger-button"
-            onClick={() => {
-              setFeedback("");
-              setEraseOpen(true);
-            }}
-            disabled={busy || eraseComplete}
-          >
-            <Trash2 aria-hidden="true" size={15} />
-            {dict.settings.eraseBtn}
-          </button>
+          <p className="settings-hint">{text.restoreRule}</p>
         </div>
       </section>
+
+      <section className="settings-section" aria-labelledby="settings-app-heading">
+        <h2 id="settings-app-heading">{dict.common.appName}</h2>
+        <div className="settings-rows">
+          <div className="settings-row">
+            <span>{dict.common.language}</span>
+            <DropdownSelect
+              id="settings-language"
+              label={dict.common.language}
+              value={lang}
+              options={[
+                { value: "fil", label: "Filipino", icon: Globe2 },
+                { value: "en", label: "English", icon: Globe2 },
+              ]}
+              onValueChange={(value) => setLang(value === "en" ? "en" : "fil")}
+            />
+          </div>
+          <div className="settings-row">
+            <span>{dict.common.theme}</span>
+            <DropdownSelect
+              id="settings-theme"
+              label={dict.common.theme}
+              value={themeChoice}
+              options={[
+                { value: "system", label: text.followDevice, icon: MonitorSmartphone },
+                { value: "light", label: dict.common.light, icon: Sun },
+                { value: "dark", label: dict.common.dark, icon: Moon },
+              ]}
+              onValueChange={(value) => setThemeChoice(value as ThemeChoice)}
+            />
+          </div>
+          <button type="button" className="settings-row" aria-haspopup="dialog" disabled={locked} onClick={openProfile}>
+            <span>
+              {dict.settings.profileTag}
+              <small>
+                {profile
+                  ? `${getFisherTypeLabel(profile.type, lang)} · ${getPreferredWaterLabel(profile.water, lang)}`
+                  : dict.settings.profileUnset}
+              </small>
+            </span>
+            <ChevronRight aria-hidden="true" size={20} strokeWidth={1.75} />
+          </button>
+          <button type="button" className="settings-row" disabled={locked} onClick={startTour}>
+            <span>{text.tour}</span>
+            <ChevronRight aria-hidden="true" size={20} strokeWidth={1.75} />
+          </button>
+          <Link href="/policies" className="settings-row">
+            <span>{dict.policy.title}</span>
+            <ChevronRight aria-hidden="true" size={20} strokeWidth={1.75} />
+          </Link>
+        </div>
+      </section>
+
+      <button
+        type="button"
+        className="settings-danger-button"
+        disabled={locked}
+        onClick={() => {
+          setFeedback("");
+          setEraseOpen(true);
+        }}
+      >
+        <Trash2 aria-hidden="true" size={20} strokeWidth={1.75} />
+        {dict.settings.eraseBtn}
+      </button>
 
       <dialog
         ref={backupDialogRef}
@@ -375,16 +391,27 @@ export default function SettingsPage() {
       >
         <div className="settings-dialog-content">
           <header>
-            <span className="settings-dialog-icon"><Database aria-hidden="true" size={19} /></span>
+            <span className="settings-dialog-icon">
+              <Database aria-hidden="true" size={19} />
+            </span>
             <button type="button" aria-label={copy.close} onClick={() => setBackupOpen(false)} disabled={busy}>
               <X aria-hidden="true" size={18} />
             </button>
           </header>
           <h2 id="settings-backup-title">{copy.backupTitle}</h2>
           <p id="settings-backup-description">{copy.backupText}</p>
-          {feedback && <p className="settings-dialog-feedback" role="alert">{feedback}</p>}
+          {feedback && (
+            <p className="settings-dialog-feedback" role="alert">
+              {feedback}
+            </p>
+          )}
           <div className="settings-dialog-actions">
-            <button type="button" className="ui-button ui-button--secondary" onClick={() => setBackupOpen(false)} disabled={busy}>
+            <button
+              type="button"
+              className="ui-button ui-button--secondary"
+              onClick={() => setBackupOpen(false)}
+              disabled={busy}
+            >
               {copy.backupCancel}
             </button>
             <button type="button" className="ui-button" onClick={() => void downloadBackup()} disabled={busy}>
@@ -407,7 +434,9 @@ export default function SettingsPage() {
       >
         <div className="settings-dialog-content">
           <header>
-            <span className="settings-dialog-icon"><Database aria-hidden="true" size={19} /></span>
+            <span className="settings-dialog-icon">
+              <Database aria-hidden="true" size={19} />
+            </span>
             <button type="button" aria-label={copy.close} onClick={() => setRestoreFile(null)} disabled={busy}>
               <X aria-hidden="true" size={18} />
             </button>
@@ -415,12 +444,26 @@ export default function SettingsPage() {
           <h2 id="settings-restore-title">{copy.restoreTitle}</h2>
           <p id="settings-restore-description">{copy.restoreText}</p>
           {restoreFile && <p className="settings-dialog-filename">{restoreFile.name}</p>}
-          {feedback && <p className="settings-dialog-feedback" role="alert">{feedback}</p>}
+          {feedback && (
+            <p className="settings-dialog-feedback" role="alert">
+              {feedback}
+            </p>
+          )}
           <div className="settings-dialog-actions">
-            <button type="button" className="ui-button ui-button--secondary" onClick={() => setRestoreFile(null)} disabled={busy}>
+            <button
+              type="button"
+              className="ui-button ui-button--secondary"
+              onClick={() => setRestoreFile(null)}
+              disabled={busy}
+            >
               {copy.restoreCancel}
             </button>
-            <button type="button" className="ui-button" onClick={() => void importBackup()} disabled={busy || !restoreFile}>
+            <button
+              type="button"
+              className="ui-button"
+              onClick={() => void importBackup()}
+              disabled={busy || !restoreFile}
+            >
               {busy && <LoaderCircle className="settings-spinner" aria-hidden="true" size={15} />}
               {busy ? copy.saving : copy.restoreConfirm}
             </button>
@@ -442,7 +485,9 @@ export default function SettingsPage() {
       >
         <div className="settings-dialog-content">
           <header>
-            <span className="settings-dialog-icon"><Trash2 aria-hidden="true" size={19} /></span>
+            <span className="settings-dialog-icon">
+              <Trash2 aria-hidden="true" size={19} />
+            </span>
             {!eraseComplete && (
               <button type="button" aria-label={copy.close} onClick={() => setEraseOpen(false)} disabled={busy}>
                 <X aria-hidden="true" size={18} />
@@ -451,14 +496,32 @@ export default function SettingsPage() {
           </header>
           <h2 id="settings-erase-title">{eraseComplete ? dict.settings.eraseDone : copy.eraseTitle}</h2>
           <p id="settings-erase-description">{eraseComplete ? copy.eraseSuccess : copy.eraseText}</p>
-          {feedback && !eraseComplete && <p className="settings-dialog-feedback" role="alert">{feedback}</p>}
+          {feedback && !eraseComplete && (
+            <p className="settings-dialog-feedback" role="alert">
+              {feedback}
+            </p>
+          )}
           {!eraseComplete && (
             <div className="settings-dialog-actions">
-              <button type="button" className="ui-button ui-button--secondary" onClick={() => setEraseOpen(false)} disabled={busy}>
+              <button
+                type="button"
+                className="ui-button ui-button--secondary"
+                onClick={() => setEraseOpen(false)}
+                disabled={busy}
+              >
                 {copy.eraseCancel}
               </button>
-              <button type="button" className="settings-danger-button" onClick={() => void eraseLocalData()} disabled={busy}>
-                {busy ? <LoaderCircle className="settings-spinner" aria-hidden="true" size={15} /> : <Trash2 aria-hidden="true" size={15} />}
+              <button
+                type="button"
+                className="settings-danger-button"
+                onClick={() => void eraseLocalData()}
+                disabled={busy}
+              >
+                {busy ? (
+                  <LoaderCircle className="settings-spinner" aria-hidden="true" size={15} />
+                ) : (
+                  <Trash2 aria-hidden="true" size={15} />
+                )}
                 {busy ? copy.saving : copy.eraseConfirm}
               </button>
             </div>
@@ -466,5 +529,29 @@ export default function SettingsPage() {
         </div>
       </dialog>
     </main>
+  );
+}
+
+function BackupStatus({ journal }: { journal: JournalSize }) {
+  const { dict, lang } = useBangwit();
+  const text = dict.settingsPage;
+  if (journal.catches + journal.trips === 0) return <p className="settings-backup-status">{text.nothingToBackup}</p>;
+  const date =
+    journal.lastBackup &&
+    new Intl.DateTimeFormat(lang === "fil" ? "fil-PH" : "en-US", { dateStyle: "long" }).format(
+      new Date(journal.lastBackup),
+    );
+  const due = !date || journal.newSince > 0;
+  return (
+    <p className="settings-backup-status" data-due={due || undefined}>
+      {due ? (
+        <Clock3 aria-hidden="true" size={18} strokeWidth={1.75} />
+      ) : (
+        <CircleCheck aria-hidden="true" size={18} strokeWidth={1.75} />
+      )}
+      {date
+        ? [text.lastBackup(date), journal.newSince > 0 && text.newSince(journal.newSince)].filter(Boolean).join(" · ")
+        : text.noBackup(`${dict.journal.catches(journal.catches)}, ${dict.journal.trips(journal.trips)}`)}
+    </p>
   );
 }
